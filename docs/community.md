@@ -1,0 +1,64 @@
+# Community API
+
+Stage 1 joins the existing modular monolith. Community uses existing Balamandian application UUIDs and bearer sessions. `community.routes.ts` validates HTTP inputs, and the repository, feed, social, media and notifications units own their transactions and data operations. Profile follows remain at their existing endpoint.
+
+## Data and eligibility
+
+`0004_community.sql` adds preferences, follow requests, bilateral block and one-way mute relationships, post and story entries, owned media records and derivatives, likes, saves, impressions, comments and replies, reports and durable activity. `0005_community_visibility.sql` adds a committed access revision and PostgreSQL invalidation signals. `0006_community_notification_dedup.sql` persists per-actor event deduplication for repeated engagement.
+
+Public means authenticated and institutionally verified Balamandian members without a bilateral block. A private account requires an approved follow for its posts, biography, follower/following lists and stories. Existing follows survive public-to-private changes. Private-to-public changes preserve pending requests for explicit approval, rejection or a new follow action. A block removes both follow directions and pending requests. Unblock lets the members interact again without restoring removed relationships. Mutes hide posts or stories from Home, leaving direct authorized access available. A follow or social mutation takes row locks on the relevant members in UUID order. Content mutations then lock the authorized entry before changing engagement state. Story access also evaluates `expires_at`; archived posts are owner-only, and moderated/deleted entries are unavailable through normal reads.
+
+`community_entry_visible` is shared by feed, detail, profile counts, media, related comments and notification resource visibility. Member discovery and avatar access check bilateral blocks. Public author projections use the same broad role allowlist as profiles. Saved references have no independent visibility grant. Notification payloads and shared links contain identifiers solely for navigation. Client access revision revalidation limits stale presentation while a session stays active. Offline data is never treated as authorization.
+
+## HTTP surface
+
+Community paths are relative to `/api/v1/community`. The API uses the existing `{data: ...}` and `{error: {code, message}}` envelopes. Images are an authenticated binary WebP response. Requests and responses use no-store. Client-assigned UUIDs make entry and comment creation repeatable after a lost response. A pending upload can be reused until it is attached or expires.
+
+| Endpoint                                                                                                         | Behavior                                                                                                                                              |
+| ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /feed?mode=for-you&cursor=…` or `GET /feed?mode=following&cursor=…`                                         | Personalized snapshot or following-only chronological page.                                                                                           |
+| `GET /profiles/:id/posts`, `/saved`, `/archive`                                                                  | Profile, private saved list and owner-only archived list, each with `cursor`.                                                                         |
+| `GET /stories`, `/profiles/:id/stories`, `/stories/:id/viewers`                                                  | Home stories, direct authorized profile stories and owner-only viewer/reaction list. Viewer list paginates.                                           |
+| `GET`, `PUT`, `PATCH`, `DELETE /entries/:id`                                                                     | Authorized lookup, create with `{kind,caption,media}`, own post edit, and soft delete. Stories expire after 24 hours.                                 |
+| `PUT`, `DELETE /entries/:id/archive`                                                                             | Archive or restore own post.                                                                                                                          |
+| `PUT`, `DELETE /entries/:id/like`, `/save`, `/hide`                                                              | Idempotent reaction, save or feed hide. Story visibility and like policy are checked separately.                                                      |
+| `PUT /entries/:id/seen`                                                                                          | Record first eligible view for ranking or story viewer history.                                                                                       |
+| `GET /entries/:id/comments?parent=…&cursor=…`                                                                    | Root comments or one level of replies.                                                                                                                |
+| `PUT`, `DELETE /entries/:id/comments/:commentId`                                                                 | Post a `{text,parentId?}` comment/reply, or remove a comment and its replies. Author or entry owner may delete.                                       |
+| `PUT`, `DELETE /entries/:id/comments/:commentId/like`                                                            | Idempotent comment reaction.                                                                                                                          |
+| `POST /media`, `GET`, `DELETE /media/:id`                                                                        | Upload binary JPEG/PNG/WebP, fetch an authorized derivative (`size=full` for the large variant), or abandon an owned unattached upload.               |
+| `GET`, `PATCH /settings`                                                                                         | Account privacy, story audience and likes, post comments and two activity preference groups.                                                          |
+| `GET /requests`, `/blocked`, `/muted`; `PUT /requests/:id`                                                       | Paginated relationship lists and `{accept}` decision.                                                                                                 |
+| `GET /relationships/:id`; `PUT`, `DELETE /relationships/:id/block`; `PUT /relationships/:id/mute`                | Get own settings for a relationship, block/unblock, set `{posts,stories}` mute flags.                                                                 |
+| `POST /reports`                                                                                                  | Confidential report with `{kind,id,category,explanation?}`. Kinds are post, story, comment and profile. Duplicate reports resolve to the same record. |
+| `GET /notifications`, `/notifications/sync?revision=…`; `PUT /notifications/:id/read`, `/notifications/read-all` | History pages with unread count, conditional foreground sync and read state.                                                                          |
+
+`PUT /api/v1/users/:id/follow` returns `followRequested` when the target is private and approval is needed. `DELETE` cancels a request or unfollows. Backend identity and session validation apply before feature parsing. Mutations, upload and view endpoints have independent bounded process-local budgets. A distributed deployment will need a shared limit strategy.
+
+## Feed ranking
+
+First filter blocks, privacy, moderation, archives, hidden posts and muted authors. Candidate generation fetches at most 240 eligible posts from the last 30 days. Candidate statistics use bounded likes, distinct commenters and the viewer's recent likes for that author. Each post receives the following score.
+
+```
+24 × exp(−hours / 48) + 8 × follows + (seen ? −8 : 6)
++ 2 × ln(1 + min(20, likes + 2 × distinctCommenters))
++ 4 × ln(1 + min(8, viewerAuthorLikes30d))
+```
+
+Recency and unseen content provide cold-start signals. The relationship and affinity terms personalize without storing inferred demographic or academic interests. Bounded engagement limits dominance by already popular posts. The reranker prefers a new author in the next 12 results when possible and considers the previous two authors. UUID tie breaks make a candidate set reproducible. See [Meta's ranking pipeline explanation](https://engineering.fb.com/2021/01/26/ml-applications/news-feed-ranking/) and [discussion of recommendation diversity](https://engineering.fb.com/2020/12/17/ml-applications/diversified-recommendations/).
+
+For You holds at most 1,000 ten-minute viewer-bound ranking snapshots per process, each containing up to 240 UUIDs. Pages contain at most 18 items. The API rechecks eligibility when reading each page. Candidates may disappear after a change. Clients skip some emptied pages and can refresh expired cursors. The Following feed uses `(created_at,id)` keyset paging and authenticated current membership. Deployed multiple instances would need routing affinity or a shared snapshot store. Candidate limit bounds application work. Database cost still depends on eligibility density and community size. Fixtures verify affinity, seen penalties, diversity and authorization. Offline quality evaluation beyond those synthetic examples and representative query-plan profiling need real campus data.
+
+## Media and reports
+
+Local storage is PostgreSQL `bytea` under the same metadata and instance authorization model. To switch to R2, provision a private bucket and set `COMMUNITY_MEDIA_DRIVER=r2`, `R2_ACCOUNT_ID`, `R2_BUCKET`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` in the server environment. Use bucket-scoped object read/write credentials and disable public access. The backend uses the S3 endpoint in region `auto`. R2 keys and credentials are never returned to Flutter. This adapter uses AWS SDK v3 operations for object PUT, GET and DELETE. Objects stay private as the API streams content after authorization. [Cloudflare's SDK setup](https://developers.cloudflare.com/r2/examples/aws/aws-sdk-js-v3/)
+
+Request body cap is 8 MB. Sharp checks actual still format, rejects oversized decode dimensions and strips metadata. It produces 1,600-pixel maximum and 480-pixel preview WebP derivatives. Reservations survive partial R2 writes for retryable cleanup. The sweeper detaches expired/deleted media after 24 hours and processes at most 100 rows per batch, plus abandoned uploads. Attached assets referenced by a pending post/story report are held up to 30 days. Report evidence snapshots text, identity references and attached media UUIDs. Reports have no ordinary member read or review endpoint. An edited post can replace attached images, so older media can expire separately. A later moderator workflow needs explicit access, audit records and an evidence retention policy. Existing media must be migrated or the original driver kept available when changing drivers.
+
+## Activity durability and recovery
+
+Notifications are created in the same transactions as their underlying likes, comments, mentions and follow actions. Likes group by entry or comment. Comment and mention keys are derived from the idempotent content ID. Visible entry events can include `preview: {id,width,height}` for the first attached image. Fetching that preview still requires bearer authorization at the media endpoint. PostgreSQL `LISTEN/NOTIFY` on a dedicated connection wakes bounded authenticated conditional requests, with a short max wait for reconnection and missed-signal recovery. Clients always reread a durable inbox snapshot and compare revision and unread state. OS push is deferred. [PostgreSQL NOTIFY semantics](https://www.postgresql.org/docs/18/sql-notify.html)
+
+## Reproducible verification
+
+Use Node 24.22.2 and the locked dependencies. Run `npm run check`, `npm test`, and `npm run db:migrate` against the configured local development database. To run the new integration suite without destructive teardown, set `COMMUNITY_RETAIN_TEST_DB=1`, run `npm run build`, then `node --env-file=.env --test test/integration/community-retained.test.js`. It creates and migrates a uniquely named local fixture database, exercises the real HTTP and PostgreSQL paths, then reports the database name and closes handles. Existing integration scripts in `test/integration/` contain fixture database deletion in their teardown, so select the retained test file explicitly for preservation-sensitive verification.

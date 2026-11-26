@@ -6,6 +6,10 @@ import { createMarketplaceRouter } from './modules/marketplace/marketplace.route
 import type { MarketplaceService } from './modules/marketplace/marketplace.service.js';
 import { HttpError } from './shared/http-error.js';
 import { createProfileRouter } from './modules/profile/profile.routes.js';
+import {
+  createCommunityRouter,
+  type CommunityServices,
+} from './modules/community/community.routes.js';
 import type { ProfileService } from './modules/profile/profile.service.js';
 
 const errorHandler: ErrorRequestHandler = (
@@ -86,6 +90,7 @@ export function createApp(
   authService: AuthService,
   marketplaceService: MarketplaceService,
   profileService?: ProfileService,
+  community?: CommunityServices,
 ) {
   const app = express();
 
@@ -104,6 +109,8 @@ export function createApp(
   });
 
   app.use('/api/v1/auth', createAuthRouter(authService));
+  if (community)
+    app.use('/api/v1/community', createCommunityRouter(community, authService));
   if (profileService)
     app.use('/api/v1', createProfileRouter(profileService, authService));
   app.use(

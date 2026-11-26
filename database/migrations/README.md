@@ -7,6 +7,11 @@ opening hours, favorites, ratings and place posts. Use unique, positive,
 four-digit versions and lowercase snake_case descriptions. Gaps are allowed. Only
 `.sql` files are executed.
 
+`0003_user_profile.sql` adds institutional profile snapshots, avatars and follows.
+`0004_community.sql` adds community and activity data. `0005_community_visibility.sql`
+adds committed visibility revisions. `0006_community_notification_dedup.sql`
+adds persistent per-event deduplication. Apply them in order with the existing runner.
+
 Run `npm run db:migrate` explicitly from the repository root with PostgreSQL 18
 and migration-role credentials in the environment. Never run migrations implicitly
 on HTTP startup. The runner creates only `public.schema_migrations` for tracking.

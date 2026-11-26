@@ -105,7 +105,12 @@ test('profile upgrade, signup, hydration, avatars and social API in an isolated 
     'INSERT INTO public.marketplace_rating(user_id,place_id,rating) VALUES ($1,$2,4)',
     [legacy, place],
   );
-  assert.deepEqual(await runMigrations(pool), ['0003_user_profile.sql']);
+  assert.deepEqual(await runMigrations(pool), [
+    '0003_user_profile.sql',
+    '0004_community.sql',
+    '0005_community_visibility.sql',
+    '0006_community_notification_dedup.sql',
+  ]);
   assert.equal(
     (
       await pool.query(
