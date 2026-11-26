@@ -11,6 +11,10 @@ import {
   type CommunityServices,
 } from './modules/community/community.routes.js';
 import type { ProfileService } from './modules/profile/profile.service.js';
+import {
+  createMessagingRouter,
+  type MessagingServices,
+} from './modules/messaging/messaging.routes.js';
 
 const errorHandler: ErrorRequestHandler = (
   error: unknown,
@@ -91,6 +95,7 @@ export function createApp(
   marketplaceService: MarketplaceService,
   profileService?: ProfileService,
   community?: CommunityServices,
+  messaging?: MessagingServices,
 ) {
   const app = express();
 
@@ -111,6 +116,8 @@ export function createApp(
   app.use('/api/v1/auth', createAuthRouter(authService));
   if (community)
     app.use('/api/v1/community', createCommunityRouter(community, authService));
+  if (messaging)
+    app.use('/api/v1/messaging', createMessagingRouter(messaging, authService));
   if (profileService)
     app.use('/api/v1', createProfileRouter(profileService, authService));
   app.use(

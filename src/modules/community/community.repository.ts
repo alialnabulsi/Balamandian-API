@@ -83,6 +83,7 @@ export class CommunityRepository {
       if (edit && (!existing || kind !== 'post')) missing();
       const assets = await db.query(
         `SELECT id FROM public.community_media WHERE id=ANY($1::uuid[]) AND owner_id=$2 AND ready
+        AND chat_message_id IS NULL AND chat_group_id IS NULL
         AND (entry_id IS NULL OR entry_id=$3) ORDER BY id FOR UPDATE`,
         [media, owner, id],
       );

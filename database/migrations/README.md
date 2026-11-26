@@ -10,7 +10,9 @@ four-digit versions and lowercase snake_case descriptions. Gaps are allowed. Onl
 `0003_user_profile.sql` adds institutional profile snapshots, avatars and follows.
 `0004_community.sql` adds community and activity data. `0005_community_visibility.sql`
 adds committed visibility revisions. `0006_community_notification_dedup.sql`
-adds persistent per-event deduplication. Apply them in order with the existing runner.
+adds persistent per-event deduplication. `0007_messaging.sql` adds direct and group
+conversations, memberships, history and media authorization. `0008_messaging_receipts.sql`
+records delivery and reads for explicit message IDs. Apply them in order with the existing runner.
 
 Run `npm run db:migrate` explicitly from the repository root with PostgreSQL 18
 and migration-role credentials in the environment. Never run migrations implicitly

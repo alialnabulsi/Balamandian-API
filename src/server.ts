@@ -17,6 +17,9 @@ import {
 } from './modules/community/community.media.js';
 import { CommunitySocial } from './modules/community/community.social.js';
 import { CommunityNotifications } from './modules/community/community.notifications.js';
+import { MessagingRepository } from './modules/messaging/messaging.repository.js';
+import { MessagingGroups } from './modules/messaging/messaging.groups.js';
+import { MessagingPresence } from './modules/messaging/messaging.presence.js';
 
 async function startServer() {
   const { host, port } = readServerConfig();
@@ -37,7 +40,12 @@ async function startServer() {
   let cleanup: NodeJS.Timeout | undefined;
   const server = createServer(
     { headersTimeout: 10_000, requestTimeout: 30_000 },
-    createApp(auth.service, marketplace.service, profile.service, community),
+    createApp(auth.service, marketplace.service, profile.service, community, {
+      repository: new MessagingRepository(pool),
+      groups: new MessagingGroups(pool),
+      presence: new MessagingPresence(),
+      signals: notifications,
+    }),
   );
   let shutdownPromise: Promise<void> | undefined;
 

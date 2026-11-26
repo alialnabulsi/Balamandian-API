@@ -21,6 +21,9 @@ import { CommunityMedia } from '../../dist/modules/community/community.media.js'
 import { CommunitySocial } from '../../dist/modules/community/community.social.js';
 import { CommunityNotifications } from '../../dist/modules/community/community.notifications.js';
 import { HttpError } from '../../dist/shared/http-error.js';
+import { MessagingRepository } from '../../dist/modules/messaging/messaging.repository.js';
+import { MessagingGroups } from '../../dist/modules/messaging/messaging.groups.js';
+import { MessagingPresence } from '../../dist/modules/messaging/messaging.presence.js';
 
 assert.equal(
   process.env.COMMUNITY_DEMO,
@@ -370,11 +373,139 @@ if (!repliesSeeded.rowCount) {
   );
 }
 
+const chats = new MessagingRepository(pool);
+const groups = new MessagingGroups(pool);
+const campusGroup = 'e2000000-0000-4000-8000-000000000001';
+const studioGroup = 'e2000000-0000-4000-8000-000000000002';
+const chatSeed = async (sender, id, number, message = {}) =>
+  chats.send(
+    sender,
+    id,
+    `e3000000-0000-4000-8000-${String(number).padStart(12, '0')}`,
+    {
+      text: '',
+      images: [],
+      replyId: null,
+      referenceId: null,
+      referenceKind: null,
+      forwardId: null,
+      ...message,
+    },
+  );
+if (
+  !(
+    await pool.query('SELECT 1 FROM public.chat_message WHERE id=$1', [
+      'e3000000-0000-4000-8000-000000000001',
+    ])
+  ).rowCount
+) {
+  const direct = (await chats.direct(aya, rami)).id;
+  if ((await chats.queries.thread(aya, direct)).requestState === 'pending') {
+    await chatSeed(aya, direct, 40, {
+      text: 'Could we plan a photo walk this week?',
+    });
+    await chats.request(rami, direct, true);
+  }
+  const opening = await chatSeed(rami, direct, 11, {
+    text: 'Hey Aya! Did you find a place to meet for the photo walk?',
+  });
+  await chatSeed(aya, direct, 12, {
+    text: 'Let’s meet outside the library after the last lecture. The light is best there.',
+  });
+  await chatSeed(aya, direct, 13, {
+    text: 'This is the corner I meant.',
+    referenceId: carousel,
+    referenceKind: 'post',
+  });
+  await chatSeed(rami, direct, 14, {
+    text: 'Perfect. I’ll bring the small tripod.',
+    replyId: opening.id,
+  });
+  const libraryImage = await fixturePhoto(rami, library, 1032, 720);
+  await chatSeed(rami, direct, 1, {
+    text: 'I passed by on the way home. Look at the library lights!',
+    images: [libraryImage],
+  });
+  await chats.messageAction(
+    aya,
+    direct,
+    'e3000000-0000-4000-8000-000000000014',
+    'react',
+    '❤️',
+  );
+  await chats.configure(aya, direct, { pinned: true });
+
+  const lab = (await chats.direct(aya, nour)).id;
+  if ((await chats.queries.thread(aya, lab)).requestState === 'pending') {
+    await chatSeed(aya, lab, 41, {
+      text: 'A quick question about the book exchange.',
+    });
+    await chats.request(nour, lab, true);
+  }
+  await chatSeed(nour, lab, 21, {
+    text: 'The book exchange table is still open at four.',
+  });
+  await chatSeed(aya, lab, 22, {
+    text: 'Thanks! I’ll bring my copy after class.',
+  });
+  await chats.configure(aya, lab, { muted: true });
+
+  const request = (await chats.direct(lina, aya)).id;
+  await chatSeed(lina, request, 31, {
+    text: 'Hi Aya! I’m helping with the campus fair. Would you mind sharing the club schedule?',
+  });
+
+  const badge = await fixturePhoto(aya, campus, 840, 840);
+  await groups.create(
+    aya,
+    campusGroup,
+    {
+      title: 'Campus Photo Walk',
+      description:
+        'Photo walks, warm light and a place to share our favorite corners of Al Koura.',
+      image: badge,
+    },
+    [rami, nour],
+  );
+  await groups.respond(rami, campusGroup, true);
+  await groups.respond(nour, campusGroup, true);
+  await groups.manage(aya, campusGroup, rami, 'admin');
+  const plan = await chatSeed(aya, campusGroup, 51, {
+    text: 'Thursday at 4:30 outside the library. Bring a camera or your phone.',
+  });
+  await chats.messageAction(aya, campusGroup, plan.id, 'pin', true);
+  await chatSeed(rami, campusGroup, 52, {
+    text: 'I can show everyone the courtyard before we head out.',
+  });
+  await chatSeed(nour, campusGroup, 53, {
+    text: 'Count me in! @demo.aya should we get a few photos for the student society too?',
+  });
+  await chatSeed(aya, campusGroup, 54, {
+    text: 'Yes. I’ll share the best shots with the group afterwards.',
+  });
+  await groups.create(
+    rami,
+    studioGroup,
+    {
+      title: 'Friday Studio',
+      description: 'A small group for the student photography exhibition.',
+      image: null,
+    },
+    [aya],
+  );
+}
+
 const app = createApp(
   auth,
   createMarketplaceDependencies(pool).service,
   createProfileDependencies(pool, sis).service,
   { repository: repo, media, social, notifications },
+  {
+    repository: chats,
+    groups,
+    presence: new MessagingPresence(),
+    signals: notifications,
+  },
 );
 const server = createServer(app);
 notifications.start();

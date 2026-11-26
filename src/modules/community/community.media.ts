@@ -138,7 +138,8 @@ export class CommunityMedia {
       const id = await transaction(this.pool, async (db) => {
         await lockMembers(db, owner);
         const quota = await db.query(
-          `SELECT 1 FROM public.community_media WHERE owner_id=$1 AND entry_id IS NULL OFFSET 23 LIMIT 1`,
+          `SELECT 1 FROM public.community_media WHERE owner_id=$1 AND entry_id IS NULL
+          AND chat_message_id IS NULL AND chat_group_id IS NULL OFFSET 23 LIMIT 1`,
           [owner],
         );
         if (quota.rowCount)
@@ -189,7 +190,8 @@ export class CommunityMedia {
 
   async discard(owner: string, id: string) {
     await this.pool.query(
-      `UPDATE public.community_media SET owner_id=NULL WHERE id=$2 AND owner_id=$1 AND entry_id IS NULL`,
+      `UPDATE public.community_media SET owner_id=NULL WHERE id=$2 AND owner_id=$1 AND entry_id IS NULL
+      AND chat_message_id IS NULL AND chat_group_id IS NULL`,
       [owner, id],
     );
   }
@@ -197,7 +199,13 @@ export class CommunityMedia {
   async read(viewer: string, id: string, thumbnail: boolean) {
     const query = `SELECT m.provider,${thumbnail ? 'm.thumbnail' : 'm.original'} AS content
       FROM public.community_media m LEFT JOIN public.community_entry e ON e.id=m.entry_id
-      WHERE m.id=$2 AND m.ready AND ((m.entry_id IS NULL AND m.owner_id=$1) OR public.community_entry_visible($1,e,true))`;
+      LEFT JOIN public.chat_message msg ON msg.id=m.chat_message_id
+      LEFT JOIN public.chat_conversation grp ON grp.id=m.chat_group_id
+      WHERE m.id=$2 AND m.ready AND (
+        (num_nonnulls(m.entry_id,m.chat_message_id,m.chat_group_id)=0 AND m.owner_id=$1)
+        OR public.community_entry_visible($1,e,true)
+        OR (msg.deleted_at IS NULL AND public.chat_message_visible($1,msg))
+        OR public.chat_thread_visible($1,grp))`;
     const access = await this.pool.query<{
       provider: string;
       content: Buffer | null;
@@ -236,16 +244,25 @@ export class CommunityMedia {
           WHERE (e.deleted_at < now()-interval '24 hours' OR e.expires_at < now()-interval '24 hours')
             AND NOT EXISTS(SELECT 1 FROM public.community_report r WHERE r.target_kind=e.kind AND r.target_id=e.id
               AND r.state IN ('pending','reviewing') AND r.created_at>now()-interval '30 days') LIMIT 100)`);
+      await this.pool
+        .query(`UPDATE public.community_media SET chat_message_id=NULL,chat_group_id=NULL,owner_id=NULL,position=NULL
+        WHERE id IN (SELECT media.id FROM public.community_media media
+          LEFT JOIN public.chat_message msg ON msg.id=media.chat_message_id
+          LEFT JOIN public.chat_conversation grp ON grp.id=media.chat_group_id
+          WHERE (msg.deleted_at < now()-interval '24 hours' OR grp.closed_at < now()-interval '24 hours')
+          AND NOT EXISTS(SELECT 1 FROM public.community_report r
+            WHERE ((r.target_kind='message' AND r.target_id=msg.id) OR (r.target_kind='group' AND r.target_id=grp.id))
+              AND r.state IN ('pending','reviewing') AND r.created_at>now()-interval '30 days') LIMIT 100)`);
       const rows = await this.pool.query<{
         id: string;
         provider: string;
       }>(`SELECT id,provider FROM public.community_media
-        WHERE entry_id IS NULL AND (owner_id IS NULL OR created_at < now()-interval '24 hours') LIMIT 100`);
+        WHERE num_nonnulls(entry_id,chat_message_id,chat_group_id)=0 AND (owner_id IS NULL OR created_at < now()-interval '24 hours') LIMIT 100`);
       for (const row of rows.rows) {
         // Claim the reservation before external deletion so publication cannot race cleanup.
         const claimed = await this.pool.query(
           `UPDATE public.community_media SET owner_id=NULL
-          WHERE id=$1 AND entry_id IS NULL AND (owner_id IS NULL OR created_at < now()-interval '24 hours')`,
+          WHERE id=$1 AND num_nonnulls(entry_id,chat_message_id,chat_group_id)=0 AND (owner_id IS NULL OR created_at < now()-interval '24 hours')`,
           [row.id],
         );
         if (!claimed.rowCount) continue;
@@ -259,7 +276,7 @@ export class CommunityMedia {
           }
         }
         await this.pool.query(
-          'DELETE FROM public.community_media WHERE id=$1 AND entry_id IS NULL AND owner_id IS NULL',
+          'DELETE FROM public.community_media WHERE id=$1 AND num_nonnulls(entry_id,chat_message_id,chat_group_id)=0 AND owner_id IS NULL',
           [row.id],
         );
       }

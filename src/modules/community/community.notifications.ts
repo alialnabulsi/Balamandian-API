@@ -42,9 +42,7 @@ export class CommunityNotifications {
       };
       client.on('error', release);
       client.on('notification', (event) => {
-        for (const waiter of this.pending.values())
-          if (waiter.viewer === event.payload || event.payload === '*')
-            waiter.wake();
+        if (event.payload) this.wake(event.payload);
       });
       await client.query('LISTEN community_inbox');
       if (this.stopped) {
@@ -77,6 +75,11 @@ export class CommunityNotifications {
     for (const waiter of this.pending.values()) waiter.wake();
   }
 
+  wake(viewer: string) {
+    for (const waiter of this.pending.values())
+      if (waiter.viewer === viewer || viewer === '*') waiter.wake();
+  }
+
   async inbox(viewer: string, before: string | null) {
     const result = await this.pool.query<{
       items: { id: string }[];
@@ -88,8 +91,14 @@ export class CommunityNotifications {
       SELECT n.* FROM public.community_notification n LEFT JOIN public.community_entry e ON e.id=n.entry_id
       WHERE n.recipient_id=$1 AND public.community_member_visible($1,n.actor_id)
       AND (n.entry_id IS NULL OR public.community_entry_visible($1,e))
+      AND n.kind<>'direct_message'
+      AND (n.conversation_id IS NULL OR EXISTS (
+        SELECT 1 FROM public.chat_conversation c JOIN public.chat_member cm ON cm.conversation_id=c.id
+        WHERE c.id=n.conversation_id AND cm.user_id=$1 AND
+          (public.chat_thread_visible($1,c) OR c.closed_at IS NULL AND cm.state='invited'
+            AND public.community_member_visible($1,cm.invited_by))))
     ), slice AS (
-      SELECT n.id,n.kind,n.events,n.entry_id AS "entryId",n.updated_at AS "updatedAt",n.read_at IS NOT NULL AS read,
+      SELECT n.id,n.kind,n.events,n.entry_id AS "entryId",n.conversation_id AS "conversationId",n.updated_at AS "updatedAt",n.read_at IS NOT NULL AS read,
       ${identity('p', 'a')} AS actor,
       (SELECT jsonb_build_object('id',m.id,'width',m.width,'height',m.height)
        FROM public.community_media m WHERE m.entry_id=n.entry_id AND m.ready
@@ -115,25 +124,37 @@ export class CommunityNotifications {
   }
 
   async sync(viewer: string, revision: string, signal: AbortSignal) {
-    const initial = await this.inbox(viewer, null);
+    return this.waitForChange(viewer, revision, signal, () =>
+      this.inbox(viewer, null),
+    );
+  }
+
+  async waitForChange<T extends { revision: string }>(
+    viewer: string,
+    revision: string,
+    signal: AbortSignal,
+    snapshot: () => Promise<T>,
+    timeout = 15_000,
+  ) {
+    const initial = await snapshot();
     if (
       initial.revision !== revision ||
       signal.aborted ||
       this.stopped ||
       this.pending.size >= 200 ||
-      [...this.pending.values()].filter((v) => v.viewer === viewer).length >= 2
+      [...this.pending.values()].filter((v) => v.viewer === viewer).length >= 4
     )
       return initial;
     const id = randomUUID();
     const wake = new AbortController();
     this.pending.set(id, { viewer, wake: () => wake.abort() });
     try {
-      const safety = await this.inbox(viewer, null);
+      const safety = await snapshot();
       if (safety.revision !== revision) return safety;
-      await delay(15_000, undefined, {
+      await delay(timeout, undefined, {
         signal: AbortSignal.any([signal, wake.signal]),
       }).catch(() => {});
-      return signal.aborted || this.stopped ? safety : this.inbox(viewer, null);
+      return signal.aborted || this.stopped ? safety : snapshot();
     } finally {
       this.pending.delete(id);
     }
