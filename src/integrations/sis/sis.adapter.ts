@@ -57,9 +57,28 @@ export class SisAdapter implements SisGateway {
     return this.request(`/api/v1/catalog/${kind}${suffix}`);
   }
 
+  academicRecords(sisUserId: string) {
+    return this.request(
+      `/api/v1/members/${encodeURIComponent(sisUserId)}/academics/results`,
+      undefined,
+      true,
+    );
+  }
+  academicSemesters() {
+    return this.request('/api/v1/academics/semesters', undefined, true);
+  }
+  academicSnapshot(sisUserId: string, semesterId: string) {
+    return this.request(
+      `/api/v1/members/${encodeURIComponent(sisUserId)}/academics/semesters/${encodeURIComponent(semesterId)}/snapshot`,
+      undefined,
+      true,
+    );
+  }
+
   private async request(
     path: string,
     credentials?: Credentials,
+    academic = false,
   ): Promise<Record<string, unknown>> {
     // Timeout includes response headers and bounded body consumption. Never retry credentials.
     const controller = new AbortController();
@@ -84,6 +103,18 @@ export class SisAdapter implements SisGateway {
           ...(credentials ? { body: JSON.stringify(credentials) } : {}),
         },
       );
+      if (academic && [404, 501].includes(response.status))
+        throw new HttpError(
+          503,
+          'ACADEMICS_UNAVAILABLE',
+          'University academic endpoints are not available yet. Saved data was preserved.',
+        );
+      if (academic && response.status === 401)
+        throw new HttpError(
+          503,
+          'SIS_UNAVAILABLE',
+          'The institutional service is temporarily unavailable.',
+        );
       if (response.status === 429) {
         throw new HttpError(
           429,
@@ -116,7 +147,8 @@ export class SisAdapter implements SisGateway {
           const { done, value } = await reader.read();
           if (done) break;
           size += value.byteLength;
-          if (size > MAX_RESPONSE_BYTES) throw malformed();
+          if (size > (academic ? 4 * 1024 * 1024 : MAX_RESPONSE_BYTES))
+            throw malformed();
           chunks.push(value);
         }
       } finally {

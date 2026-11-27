@@ -65,6 +65,12 @@ test(
       '0009_academic_spaces.sql',
       '0010_platform_moderation.sql',
       '0011_voice_calls.sql',
+      '0012_tasks.sql',
+      '0013_notes.sql',
+      '0014_lost_found.sql',
+      '0015_calendar.sql',
+      '0016_scheduler.sql',
+      '0017_academic_profile_cache.sql',
     ]);
     assert.deepEqual(await runMigrations(pool), []);
     const sis = {

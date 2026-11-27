@@ -70,6 +70,29 @@ export function unavailable(): never {
 
 export class ProfileRepository {
   constructor(private readonly pool: Pool) {}
+  async academics(id: string) {
+    return (
+      (
+        await this.pool.query<{
+          payload:
+            | import('../../integrations/sis/sis.academics.js').AcademicResults
+            | null;
+        }>(
+          'SELECT academic_results AS payload FROM public.user_profile WHERE user_id=$1',
+          [id],
+        )
+      ).rows[0]?.payload ?? null
+    );
+  }
+  async saveAcademics(
+    id: string,
+    payload: import('../../integrations/sis/sis.academics.js').AcademicResults,
+  ) {
+    await this.pool.query(
+      'UPDATE public.user_profile SET academic_results=$2,academic_results_synced_at=CURRENT_TIMESTAMP WHERE user_id=$1',
+      [id, payload],
+    );
+  }
 
   private async transaction<T>(run: (client: PoolClient) => Promise<T>) {
     const client = await this.pool.connect();

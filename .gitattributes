@@ -1,1 +1,5 @@
 * text=auto eol=lf
+
+# Historical migration bytes include original line endings used by SHA-256 ledgers.
+database/legacy-tools/*.sql -text whitespace=cr-at-eol
+database/migrations/001[2-7]_*.sql -text whitespace=cr-at-eol

@@ -1,3 +1,4 @@
+import { prepareLegacyTools, restoreLegacyTools } from './tools-legacy.js';
 import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 
@@ -55,11 +56,22 @@ export async function runMigrations(
         applied_at timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP
       )
     `);
-    const history = await client.query<
+    let history = await client.query<
       Pick<Migration, 'version' | 'name' | 'checksum'>
     >(
       'SELECT version, name, checksum FROM public.schema_migrations ORDER BY version',
     );
+    const legacyTables = await prepareLegacyTools(
+      client,
+      history.rows,
+      migrations,
+    );
+    if (legacyTables)
+      history = await client.query<
+        Pick<Migration, 'version' | 'name' | 'checksum'>
+      >(
+        'SELECT version,name,checksum FROM public.schema_migrations ORDER BY version',
+      );
     for (const [index, applied] of history.rows.entries()) {
       const local = migrations[index];
       if (
@@ -81,6 +93,7 @@ export async function runMigrations(
         [migration.version, migration.name, migration.checksum],
       );
     }
+    if (legacyTables) await restoreLegacyTools(client, legacyTables);
     await client.query('COMMIT');
     committed = true;
     return pending.map((migration) => migration.name);

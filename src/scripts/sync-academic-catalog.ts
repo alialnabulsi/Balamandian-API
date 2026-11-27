@@ -30,7 +30,7 @@ try {
   );
 } catch {
   console.error(
-    'Catalog refresh failed. Verify the SIS catalog endpoint, connection, and application migrations, then retry.',
+    'Catalog refresh failed. Verify SIS catalog records, the authenticated SIS HTTP source, and application migrations. The previous catalog was preserved.',
   );
   process.exitCode = 1;
 } finally {

@@ -1,3 +1,13 @@
+import { createTaskRouter } from './modules/tasks/tasks.routes.js';
+import type { TaskService } from './modules/tasks/tasks.service.js';
+import { createNotesRouter } from './modules/notes/notes.routes.js';
+import type { NotesService } from './modules/notes/notes.service.js';
+import { createLostFoundRouter } from './modules/lost-found/lost-found.routes.js';
+import type { LostFoundService } from './modules/lost-found/lost-found.service.js';
+import { createCalendarRouter } from './modules/calendar/calendar.routes.js';
+import type { CalendarService } from './modules/calendar/calendar.service.js';
+import { createSchedulerRouter } from './modules/scheduler/scheduler.routes.js';
+import type { SchedulerService } from './modules/scheduler/scheduler.service.js';
 import express, { type ErrorRequestHandler } from 'express';
 
 import { createAuthRouter } from './modules/auth/auth.routes.js';
@@ -96,6 +106,13 @@ export function createApp(
   profileService?: ProfileService,
   community?: CommunityServices,
   messaging?: MessagingServices,
+  tools?: {
+    tasks?: TaskService;
+    notes?: NotesService;
+    lostFound?: LostFoundService;
+    calendar?: CalendarService;
+    scheduler?: SchedulerService;
+  },
 ) {
   const app = express();
 
@@ -113,6 +130,25 @@ export function createApp(
     response.json({ status: 'ok' });
   });
 
+  if (tools?.tasks)
+    app.use('/api/v1/tasks', createTaskRouter(tools.tasks, authService));
+  if (tools?.notes)
+    app.use('/api/v1/notes', createNotesRouter(tools.notes, authService));
+  if (tools?.lostFound)
+    app.use(
+      '/api/v1/lost-found',
+      createLostFoundRouter(tools.lostFound, authService),
+    );
+  if (tools?.calendar)
+    app.use(
+      '/api/v1/calendar',
+      createCalendarRouter(tools.calendar, authService),
+    );
+  if (tools?.scheduler)
+    app.use(
+      '/api/v1/scheduler',
+      createSchedulerRouter(tools.scheduler, authService),
+    );
   app.use('/api/v1/auth', createAuthRouter(authService));
   if (community)
     app.use('/api/v1/community', createCommunityRouter(community, authService));

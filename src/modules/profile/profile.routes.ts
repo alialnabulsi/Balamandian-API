@@ -22,6 +22,13 @@ export function createProfileRouter(
     new ProfileRateLimiter(300, 60000).middleware(),
   );
   router.get('/profile/me', controller.own);
+  router.get('/profile/me/academics', noBody, controller.academics);
+  router.post(
+    '/profile/me/academics/sync',
+    new ProfileRateLimiter(5, 60000).middleware(),
+    noBody,
+    controller.syncAcademics,
+  );
   router.patch(
     '/profile/me',
     mutation,

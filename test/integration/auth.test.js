@@ -79,6 +79,12 @@ test('authentication integration using mocked SIS/email and a new isolated Postg
     '0009_academic_spaces.sql',
     '0010_platform_moderation.sql',
     '0011_voice_calls.sql',
+    '0012_tasks.sql',
+    '0013_notes.sql',
+    '0014_lost_found.sql',
+    '0015_calendar.sql',
+    '0016_scheduler.sql',
+    '0017_academic_profile_cache.sql',
   ]);
   assert.deepEqual(await runMigrations(pool), []);
   assert.equal(
@@ -95,7 +101,7 @@ test('authentication integration using mocked SIS/email and a new isolated Postg
        public.community_reaction, public.community_media, public.community_entry, public.community_mute,
        public.community_block, public.community_follow_request, public.community_preferences,
        public.user_avatar, public.user_follow, public.user_profile, public.marketplace_favorite,
-       public.marketplace_rating, public.app_session, public.pending_registration, public.app_user`,
+       public.marketplace_rating, public.app_session, public.pending_registration, public.app_user CASCADE`,
     );
     let now = new Date();
     const emails = [];

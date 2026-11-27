@@ -24,6 +24,8 @@ They are never interpreted as application administrative permissions.
 ```text
 HTTP router/controller -> MarketplaceService -> MarketplaceRepository -> PostgreSQL
 HTTP router/controller -> ProfileService -> ProfileRepository -> PostgreSQL
+HTTP router/controller -> TaskService -> TaskRepository -> PostgreSQL
+HTTP router/controller -> NotesService -> NotesRepository -> PostgreSQL
 HTTP router/controller -> AuthService -> AuthRepository -> PostgreSQL
                               |-> SisGateway -> SisAdapter -> HTTPS SIS
                               |-> OtpMailer -> ResendMailer -> Resend HTTPS API
@@ -33,6 +35,14 @@ These are project conventions, not Express requirements. Services have no Expres
 objects; repositories own parameterized SQL/transactions; adapters own external
 operations. Constructor/factory injection composes them without a DI framework,
 base repository or speculative infrastructure.
+
+`src/modules/tasks/` adds private planner CRUD through `/api/v1/tasks`, composed
+with the existing auth/profile services. Session authentication runs first; the
+task eligibility middleware delegates to `TaskService` and uses the owner profile's
+persisted institutional roles. Student or advisor membership grants planner access
+only. Every task query/mutation uses the session owner UUID. Migration 0004 adds
+`user_task` without changing applied migrations. See [tasks](tasks.md) for the
+complete contract, limits, snapshot-consistent progress, pagination and tests.
 
 | Location                                          | Responsibility                                                         |
 | ------------------------------------------------- | ---------------------------------------------------------------------- |
@@ -244,3 +254,22 @@ Additional official references consulted for marketplace implementation:
 - [PostgreSQL 18 transaction isolation](https://www.postgresql.org/docs/18/transaction-iso.html): statement snapshots for lists, repeatable-read detail collections and post-lock statements for mutation statistics.
 - [OWASP REST security](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html): authenticated access, input validation and safe errors.
 - [npm test](https://docs.npmjs.com/cli/v11/commands/npm-test/), [ESLint CLI](https://eslint.org/docs/latest/use/command-line-interface), [typed linting](https://typescript-eslint.io/getting-started/typed-linting/) and [Prettier CLI](https://prettier.io/docs/cli): existing verification commands without dependency changes.
+
+## Remaining tools
+
+Lost & Found, Calendar and Scheduler follow controller/router, service, repository
+boundaries and normal session authentication. Shared tool authorization uses
+persisted institutional profiles; explicit server allowlists independently gate
+operator actions. Calendar publication and semester configuration use the local
+session-authenticated operator CLI, not public admin endpoints. Scheduler cache
+writes come from an injected SIS gateway; the production gateway uses authenticated SIS HTTP endpoints. See the feature contracts in this documentation folder.
+
+## Institutional HTTP boundary
+
+All institutional reads follow Flutter -> Balamandian-API -> authenticated SIS-API
+-> SIS PostgreSQL. Balamandian-API connects only to its own application database.
+The earlier direct read-only SIS database exception is revoked; its pool and SQL
+have been removed. Identity remains on the existing SIS HTTP member endpoint;
+GPA, study-plan and timetable imports use the academic HTTP handoff described in
+[sis-tools-contract.md](sis-tools-contract.md). Missing endpoints preserve caches
+and report unavailability. No SIS infrastructure is changed by the client fix.

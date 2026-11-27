@@ -115,6 +115,12 @@ test('profile upgrade, signup, hydration, avatars and social API in an isolated 
     '0009_academic_spaces.sql',
     '0010_platform_moderation.sql',
     '0011_voice_calls.sql',
+    '0012_tasks.sql',
+    '0013_notes.sql',
+    '0014_lost_found.sql',
+    '0015_calendar.sql',
+    '0016_scheduler.sql',
+    '0017_academic_profile_cache.sql',
   ]);
   assert.equal(
     (
@@ -165,7 +171,8 @@ test('profile upgrade, signup, hydration, avatars and social API in an isolated 
       sessionLifetimeSeconds: 86400,
     },
   );
-  const profile = new ProfileService(profileRepo, sis);
+  const academicSource = {};
+  const profile = new ProfileService(profileRepo, sis, academicSource);
   server = createServer(
     createApp(auth, createMarketplaceDependencies(pool).service, profile),
   );
@@ -218,6 +225,162 @@ test('profile upgrade, signup, hydration, avatars and social API in an isolated 
     },
   );
   let signed;
+  await t.test(
+    'academic read is private, student-only, read-only and never refreshes SIS',
+    async () => {
+      const calls = memberCalls;
+      const before = (
+        await pool.query(
+          'SELECT academic, identity_synced_at FROM public.user_profile WHERE user_id=$1',
+          [legacy],
+        )
+      ).rows[0];
+      offline = true;
+      for (let i = 0; i < 2; i++) {
+        const result = await request('/profile/me/academics');
+        assert.equal(result.status, 200);
+        assert.deepEqual(result.data.data, {
+          availability: 'unavailable',
+          reason: 'SIS_RESULTS_NOT_PROVIDED',
+          source: 'sis',
+          syncedAt: null,
+          summary: null,
+        });
+      }
+      assert.equal((await request('/profile/me/academics', null)).status, 401);
+      assert.equal(
+        (await request('/profile/me/academics?userId=other')).status,
+        400,
+      );
+      for (const method of ['POST', 'PATCH', 'PUT', 'DELETE'])
+        assert.equal(
+          (
+            await request('/profile/me/academics', legacyToken, method, {
+              average: 99,
+            })
+          ).status,
+          404,
+        );
+      assert.equal(
+        (
+          await request('/profile/me', legacyToken, 'PATCH', {
+            biography: 'test',
+            academic: { average: 99 },
+          })
+        ).status,
+        400,
+      );
+      for (const roles of [['advisor'], ['staff'], ['student', 'advisor']]) {
+        await pool.query(
+          'UPDATE public.user_profile SET roles=$2 WHERE user_id=$1',
+          [legacy, roles],
+        );
+        assert.equal(
+          (await request('/profile/me/academics')).status,
+          roles.includes('student') ? 200 : 403,
+        );
+      }
+      await pool.query(
+        'UPDATE public.user_profile SET roles=$2 WHERE user_id=$1',
+        [legacy, identity.roles],
+      );
+      assert.deepEqual(
+        (
+          await pool.query(
+            'SELECT academic, identity_synced_at FROM public.user_profile WHERE user_id=$1',
+            [legacy],
+          )
+        ).rows[0],
+        before,
+      );
+      assert.equal(memberCalls, calls);
+      offline = false;
+    },
+  );
+  await t.test(
+    'academic import persists privately; cache reads avoid SIS and failed imports retain saved values',
+    async () => {
+      let academicCalls = 0,
+        fail = false;
+      const metric = {
+        average: 80,
+        equivalent: 3,
+        countedCredits: 30,
+        weightedTotal: 2400,
+      };
+      const payload = {
+        availability: 'available',
+        source: 'sis',
+        syncedAt: new Date().toISOString(),
+        summary: {
+          semesterId: '1',
+          semesterLabel: 'Test term',
+          gpa: metric,
+          cgpa: metric,
+          earnedCredits: 27,
+        },
+      };
+      academicSource.results = async (id) => {
+        academicCalls++;
+        assert.equal(id, 'LEGACY');
+        if (fail)
+          throw new (await import('../../dist/shared/http-error.js')).HttpError(
+            503,
+            'ACADEMICS_UNAVAILABLE',
+            'Please retry.',
+          );
+        return payload;
+      };
+      try {
+        assert.equal(
+          (await request('/profile/me/academics')).data.data.reason,
+          'NOT_IMPORTED',
+        );
+        assert.equal(academicCalls, 0);
+        assert.equal(
+          (await request('/profile/me/academics/sync', legacyToken, 'POST'))
+            .status,
+          200,
+        );
+        assert.deepEqual(
+          (await request('/profile/me/academics')).data.data,
+          payload,
+        );
+        assert.equal(academicCalls, 1);
+        assert.deepEqual(await profileRepo.academics(legacy), payload);
+        fail = true;
+        assert.equal(
+          (await request('/profile/me/academics/sync', legacyToken, 'POST'))
+            .status,
+          503,
+        );
+        assert.deepEqual(
+          (await request('/profile/me/academics')).data.data,
+          payload,
+        );
+        await pool.query(
+          'UPDATE public.user_profile SET roles=$2 WHERE user_id=$1',
+          [legacy, ['advisor']],
+        );
+        assert.equal(
+          (await request('/profile/me/academics/sync', legacyToken, 'POST'))
+            .status,
+          403,
+        );
+        assert.equal(academicCalls, 2);
+        assert.equal(
+          (await request('/profile/me/academics/sync', null, 'POST')).status,
+          401,
+        );
+      } finally {
+        delete academicSource.results;
+        await pool.query(
+          'UPDATE public.user_profile SET roles=$2 WHERE user_id=$1',
+          [legacy, identity.roles],
+        );
+      }
+    },
+  );
   await t.test(
     'OTP atomically persists profile, consumes snapshot and creates session; no account before OTP',
     async () => {

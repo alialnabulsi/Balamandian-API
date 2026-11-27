@@ -58,7 +58,10 @@ test(
       await Promise.all([pool.end(), listener.end()]);
       t.diagnostic(`Retained isolated fixture database ${database}`);
     });
-    assert.equal((await runMigrations(pool)).at(-1), '0011_voice_calls.sql');
+    assert.equal(
+      (await runMigrations(pool)).at(-1),
+      '0017_academic_profile_cache.sql',
+    );
     assert.deepEqual(await runMigrations(pool), []);
     const sis = {
       verify: async () => assert.fail('No SIS fixture calls'),
