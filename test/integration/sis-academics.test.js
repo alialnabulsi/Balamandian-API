@@ -1,3 +1,4 @@
+import { syncCatalog } from '../../dist/modules/academic/academic.catalog.js';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
@@ -88,6 +89,36 @@ test('read-only adapter works against the original 25-table SIS schema and app c
  INSERT INTO semester(term,academic_year,starts_on,ends_on)VALUES('fall',2026,'2026-09-01','2026-12-31'),('spring',2027,'2027-01-04','2027-05-31');INSERT INTO section(course_code,semester_id,campus_id,section_number,instructor_user_id,capacity)VALUES('OLD',1,1,'L01','TEACHER',20),('NEW',2,1,'L01','TEACHER',20),('NEW',2,1,'L02','TEACHER',20);INSERT INTO section_meeting(section_id,campus_id,weekday,starts_at,ends_at)VALUES(1,1,'monday','09:00','10:00'),(2,1,'monday','10:00','11:00'),(3,1,'tuesday','10:00','11:00');INSERT INTO enrollment(student_user_id,section_id,enrollment_status,final_grade)VALUES('FIRST',1,'completed','90');`);
   const api = new SisAcademicsAdapter(reader);
   await t.test(
+    'shared department/course catalog uses original tables and bounded stable pages',
+    async () => {
+      assert.deepEqual(await api.catalog('departments', null), {
+        items: [{ id: 1, code: 'TEST', name: 'Test', faculty: 'TEST' }],
+        next: null,
+      });
+      const courses = await api.catalog('courses', null);
+      assert.deepEqual(
+        courses.items.map((c) => c.code),
+        ['NEW', 'OLD'],
+      );
+      assert.deepEqual(courses.items[0].departmentIds, [1]);
+      assert.deepEqual(
+        (await api.catalog('courses', 'NEW')).items.map((c) => c.code),
+        ['OLD'],
+      );
+      assert.deepEqual((await api.catalog('departments', '1')).items, []);
+      await pool.query(
+        "INSERT INTO course(course_code,name,credits) SELECT 'PAGE'||lpad(n::text,3,'0'),'Page test',3 FROM generate_series(1,81) n",
+      );
+      const first = await api.catalog('courses', 'OLD');
+      assert.equal(first.items.length, 80);
+      assert.equal(first.next, 'PAGE080');
+      const second = await api.catalog('courses', first.next);
+      assert.equal(second.items.length, 1);
+      assert.equal(second.next, null);
+      await assert.rejects(api.catalog('departments', 'invalid'));
+    },
+  );
+  await t.test(
     'GPA/CGPA derive from owned numeric grades and missing data stays empty',
     async () => {
       const r = await api.results('FIRST');
@@ -137,6 +168,18 @@ test('read-only adapter works against the original 25-table SIS schema and app c
     'app semester refresh preserves trusted registration dates and stable versions',
     async () => {
       await runMigrations(pool);
+      assert.deepEqual(await syncCatalog(pool, api), {
+        departments: 1,
+        courses: 83,
+      });
+      assert.equal(
+        (
+          await pool.query(
+            'SELECT count(*) FROM public.academic_course_department',
+          )
+        ).rows[0].count,
+        '2',
+      );
       const repo = new SchedulerRepository(pool),
         terms = await api.semesters();
       await repo.importSemesters(terms);

@@ -329,6 +329,52 @@ export class SisAcademicsAdapter implements AcademicGateway {
       ).rows[0] ?? null
     );
   }
+  // Same bounded catalog contract as the shared HTTP adapter, using original SIS tables.
+  async catalog(
+    kind: 'courses' | 'departments',
+    after: string | null,
+  ): Promise<Record<string, unknown>> {
+    if (
+      after !== null &&
+      (after.length < 1 ||
+        after.length > 20 ||
+        (kind === 'departments' && !/^[1-9][0-9]{0,9}$/.test(after)))
+    )
+      unavailable();
+    return this.read(async (c) => {
+      const rows =
+        kind === 'departments'
+          ? (
+              await c.query<{
+                id: number;
+                code: string;
+                name: string;
+                faculty: string;
+              }>(
+                `SELECT d.department_id AS id,d.department_code AS code,d.name,f.faculty_code AS faculty FROM public.department d JOIN public.faculty f ON f.faculty_id=d.faculty_id WHERE ($1::bigint IS NULL OR d.department_id>$1) ORDER BY d.department_id LIMIT 81`,
+                [after],
+              )
+            ).rows
+          : (
+              await c.query<{
+                code: string;
+                name: string;
+                departmentIds: number[];
+              }>(
+                `SELECT c.course_code AS code,c.name,coalesce(array_agg(DISTINCT p.department_id ORDER BY p.department_id) FILTER(WHERE p.department_id IS NOT NULL),'{}'::integer[]) AS "departmentIds" FROM public.course c LEFT JOIN public.program_course pc ON pc.course_code=c.course_code LEFT JOIN public.program p ON p.program_id=pc.program_id WHERE ($1::text IS NULL OR c.course_code>$1) GROUP BY c.course_code,c.name ORDER BY c.course_code LIMIT 81`,
+                [after],
+              )
+            ).rows;
+      const more = rows.length > 80,
+        items = rows.slice(0, 80),
+        last = items.at(-1);
+      return {
+        items,
+        next:
+          more && last ? ('id' in last ? String(last.id) : last.code) : null,
+      };
+    });
+  }
   async results(user: string): Promise<AcademicResults> {
     return this.read(async (c) => {
       if (!(await this.student(c, user)))
