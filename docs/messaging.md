@@ -1,5 +1,7 @@
 # Messaging API
 
+Stage 4 adds voice calls, call history and missed-call Activity. [Voice calling setup and contract](voice-calls.md)
+
 Stage 2 runs inside the existing API process and PostgreSQL database. Apply `0007_messaging.sql` and `0008_messaging_receipts.sql` with `npm run db:migrate`. The existing `.env`, Flutter `dev-config.json` and port 3000 workflow still apply. An isolated demo uses the existing fictional server on port 3101.
 
 Stage 3 uses the same endpoints and sync for two more conversation kinds, `channel` and `study`. Inboxes accept `kind`, and history, sending and acknowledgements accept a `section` of `discussion` or `announcement`. The announcement cursor is separate from the discussion cursor. [Academic spaces and operator contract](academic-spaces.md)

@@ -25,6 +25,10 @@ import type { MessagingRepository } from './messaging.repository.js';
 import type { MessagingGroups } from './messaging.groups.js';
 import type { MessagingPresence } from './messaging.presence.js';
 import {
+  createCallingRouter,
+  type CallingServices,
+} from '../calling/calling.routes.js';
+import {
   createAcademicRouter,
   type AcademicServices,
 } from '../academic/academic.routes.js';
@@ -35,6 +39,7 @@ export interface MessagingServices {
   presence: MessagingPresence;
   signals: CommunityNotifications;
   academic?: AcademicServices;
+  calling?: CallingServices;
 }
 
 const payload = [
@@ -52,7 +57,14 @@ const optional = <T>(value: unknown, convert: (value: unknown) => T) =>
 const infoKeys = ['title', 'description', 'image'];
 
 export function createMessagingRouter(
-  { repository: repo, groups, presence, signals, academic }: MessagingServices,
+  {
+    repository: repo,
+    groups,
+    presence,
+    signals,
+    academic,
+    calling,
+  }: MessagingServices,
   auth: AuthService,
 ) {
   const router = Router();
@@ -64,6 +76,8 @@ export function createMessagingRouter(
     new ProfileRateLimiter(380, 60_000).middleware(),
   );
   if (academic) router.use('/academic', createAcademicRouter(academic));
+  if (calling)
+    router.use('/calls', createCallingRouter(calling, signals, auth));
   router.get('/conversations', async (req, res) => {
     send(
       res,
@@ -361,6 +375,7 @@ export function createMessagingRouter(
       'presence',
       'receipts',
       'notifications',
+      'calling',
     ]);
     send(
       res,
@@ -370,6 +385,9 @@ export function createMessagingRouter(
         presence: optional(input.presence, flag),
         receipts: optional(input.receipts, flag),
         notifications: optional(input.notifications, flag),
+        calling: optional(input.calling, (v) =>
+          selected(v, ['everyone', 'directs', 'nobody']),
+        ),
       }),
     );
   });

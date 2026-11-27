@@ -29,9 +29,20 @@ export function configuredStorage(
     R2_ACCESS_KEY_ID,
     R2_SECRET_ACCESS_KEY,
   } = env;
-  if (!COMMUNITY_MEDIA_DRIVER || COMMUNITY_MEDIA_DRIVER === 'postgres') return;
+  const options = [
+    R2_ACCOUNT_ID,
+    R2_BUCKET,
+    R2_ACCESS_KEY_ID,
+    R2_SECRET_ACCESS_KEY,
+  ];
   if (
-    COMMUNITY_MEDIA_DRIVER !== 'r2' ||
+    (!COMMUNITY_MEDIA_DRIVER || COMMUNITY_MEDIA_DRIVER === 'postgres') &&
+    options.every((v) => !v)
+  )
+    return;
+  if (
+    (COMMUNITY_MEDIA_DRIVER &&
+      !['postgres', 'r2'].includes(COMMUNITY_MEDIA_DRIVER)) ||
     !R2_ACCOUNT_ID ||
     !/^[a-f0-9]{32}$/i.test(R2_ACCOUNT_ID) ||
     !R2_BUCKET ||
@@ -123,10 +134,22 @@ export class CommunityMedia {
   constructor(
     private readonly pool: Pool,
     private readonly objects?: ObjectStorage,
+    private readonly writeObjects = objects !== undefined,
   ) {}
 
+  async verifyStorage() {
+    if (this.objects) return;
+    const existing = await this.pool
+      .query(`SELECT 1 WHERE EXISTS(SELECT 1 FROM public.community_media WHERE provider='r2' AND ready)
+       OR EXISTS(SELECT 1 FROM public.academic_item WHERE file_key IS NOT NULL AND deleted_at IS NULL)`);
+    if (existing.rowCount)
+      throw new Error(
+        'Retain the private R2 configuration to serve existing media.',
+      );
+  }
+
   async storeDocument(bytes: Buffer, mime: string) {
-    if (!this.objects) return { key: null, bytes };
+    if (!this.writeObjects || !this.objects) return { key: null, bytes };
     const key = `academic/${randomUUID()}`;
     await this.objects.put(key, bytes, mime);
     return { key, bytes: null };
@@ -180,7 +203,7 @@ export class CommunityMedia {
             'MEDIA_LIMIT',
             'Finish or discard existing uploads before adding more.',
           );
-        const local = !this.objects;
+        const local = !this.writeObjects;
         const result = await db.query<{ id: string }>(
           `INSERT INTO public.community_media(owner_id,provider,ready,original,thumbnail,width,height)
           VALUES($1,$2,$3,$4,$5,$6,$7) RETURNING id`,
@@ -196,7 +219,7 @@ export class CommunityMedia {
         );
         return result.rows[0]!.id;
       });
-      if (this.objects) {
+      if (this.writeObjects && this.objects) {
         try {
           await this.objects.put(key(id, false), image.original);
           await this.objects.put(key(id, true), image.thumbnail);

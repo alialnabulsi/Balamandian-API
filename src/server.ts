@@ -22,6 +22,8 @@ import { MessagingGroups } from './modules/messaging/messaging.groups.js';
 import { MessagingPresence } from './modules/messaging/messaging.presence.js';
 import { AcademicSpaces } from './modules/academic/academic.spaces.js';
 import { AcademicItems } from './modules/academic/academic.items.js';
+import { CallingRepository } from './modules/calling/calling.repository.js';
+import { callingIce } from './modules/calling/calling.routes.js';
 
 async function startServer() {
   const { host, port } = readServerConfig();
@@ -30,7 +32,12 @@ async function startServer() {
   const auth = createAuthDependencies(pool, authConfig);
   const marketplace = createMarketplaceDependencies(pool);
   const profile = createProfileDependencies(pool, new SisAdapter(authConfig));
-  const media = new CommunityMedia(pool, configuredStorage());
+  const media = new CommunityMedia(
+    pool,
+    configuredStorage(),
+    process.env.COMMUNITY_MEDIA_DRIVER === 'r2',
+  );
+  const calls = new CallingRepository(pool);
   const academics = new AcademicItems(pool, media);
   const listenerPool = createDatabasePool({ ...readDatabaseConfig(), max: 1 });
   const notifications = new CommunityNotifications(pool, listenerPool);
@@ -41,6 +48,7 @@ async function startServer() {
     notifications,
   };
   let cleanup: NodeJS.Timeout | undefined;
+  let callMaintenance: NodeJS.Timeout | undefined;
   const server = createServer(
     { headersTimeout: 10_000, requestTimeout: 30_000 },
     createApp(auth.service, marketplace.service, profile.service, community, {
@@ -49,6 +57,7 @@ async function startServer() {
       presence: new MessagingPresence(),
       signals: notifications,
       academic: { spaces: new AcademicSpaces(pool), items: academics },
+      calling: { repository: calls, ice: callingIce() },
     }),
   );
   let shutdownPromise: Promise<void> | undefined;
@@ -57,6 +66,7 @@ async function startServer() {
     if (shutdownPromise) return shutdownPromise;
     shutdownPromise = (async () => {
       clearInterval(cleanup);
+      clearInterval(callMaintenance);
       notifications.close();
       console.info('Stopping HTTP server and database pool.');
 
@@ -118,6 +128,7 @@ async function startServer() {
 
   try {
     await verifyDatabase(pool);
+    await media.verifyStorage();
     if (!shutdownPromise) {
       notifications.start();
       cleanup = setInterval(() => {
@@ -129,6 +140,18 @@ async function startServer() {
           .catch(() => console.error('Academic item maintenance will retry.'));
       }, 60_000);
       cleanup.unref();
+      let sweeping = false;
+      callMaintenance = setInterval(() => {
+        if (sweeping) return;
+        sweeping = true;
+        void calls
+          .maintain()
+          .catch(() => console.error('Call maintenance will retry.'))
+          .finally(() => {
+            sweeping = false;
+          });
+      }, 5000);
+      callMaintenance.unref();
       server.listen(port, host);
     }
   } catch {

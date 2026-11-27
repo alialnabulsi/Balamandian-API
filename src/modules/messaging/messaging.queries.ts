@@ -66,6 +66,9 @@ const threadProjection = `c.id,c.kind,c.title,c.description,c.request_state AS "
   own.marked_unread AS "markedUnread",c.activity_at AS "activityAt",c.version::text,
   own.read_seq::text AS "readSeq",c.last_seq::text AS "lastSeq",
   own.announcement_read_seq::text AS "announcementReadSeq",
+  CASE WHEN public.voice_member_eligible($1,c) THEN (SELECT v.id FROM public.voice_call v
+    WHERE v.conversation_id=c.id AND v.ended_at IS NULL AND NOT EXISTS(SELECT 1 FROM public.voice_participant vp
+      WHERE vp.call_id=v.id AND vp.state='joined' AND NOT public.community_member_visible($1,vp.user_id))) END AS "activeCallId",
   ad.name AS "departmentName",ac.code AS "courseCode",ac.name AS "courseName",
   jsonb_build_object('announcements',c.kind IN ('channel','study'),'academicTools',c.kind='study',
     'openMembership',c.kind IN ('channel','study')) AS capabilities,
@@ -220,8 +223,9 @@ export class MessagingQueries {
       presence: boolean;
       receipts: boolean;
       notifications: boolean;
+      calling: string;
     }>(
-      'SELECT messages,invitations,presence,receipts,notifications FROM public.chat_preferences WHERE user_id=$1',
+      'SELECT messages,invitations,presence,receipts,notifications,calling FROM public.chat_preferences WHERE user_id=$1',
       [viewer],
     );
     return (
@@ -231,6 +235,7 @@ export class MessagingQueries {
         presence: true,
         receipts: true,
         notifications: true,
+        calling: 'everyone',
       }
     );
   }

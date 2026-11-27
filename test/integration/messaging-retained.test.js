@@ -26,6 +26,8 @@ import { MessagingPresence } from '../../dist/modules/messaging/messaging.presen
 import { AcademicSpaces } from '../../dist/modules/academic/academic.spaces.js';
 import { AcademicItems } from '../../dist/modules/academic/academic.items.js';
 import { syncCatalog } from '../../dist/modules/academic/academic.catalog.js';
+import { CallingRepository } from '../../dist/modules/calling/calling.repository.js';
+import { callingIce } from '../../dist/modules/calling/calling.routes.js';
 
 const { fetch } = globalThis;
 
@@ -56,10 +58,7 @@ test(
       await Promise.all([pool.end(), listener.end()]);
       t.diagnostic(`Retained isolated fixture database ${database}`);
     });
-    assert.equal(
-      (await runMigrations(pool)).at(-1),
-      '0010_platform_moderation.sql',
-    );
+    assert.equal((await runMigrations(pool)).at(-1), '0011_voice_calls.sql');
     assert.deepEqual(await runMigrations(pool), []);
     const sis = {
       verify: async () => assert.fail('No SIS fixture calls'),
@@ -78,6 +77,7 @@ test(
     const community = new CommunityRepository(pool);
     const media = new CommunityMedia(pool);
     const academics = new AcademicItems(pool, media);
+    const calls = new CallingRepository(pool);
     const social = new CommunitySocial(pool);
     server = createServer(
       createApp(
@@ -91,6 +91,7 @@ test(
           presence: new MessagingPresence(),
           signals: notifications,
           academic: { spaces: new AcademicSpaces(pool), items: academics },
+          calling: { repository: calls, ice: callingIce({}) },
         },
       ),
     );
@@ -186,6 +187,148 @@ test(
     let dm;
 
     await t.test(
+      'group voice reserves four places and invalidates removed members',
+      async () => {
+        const owner = await user('voiceowner');
+        const members = await Promise.all(
+          ['voicealpha', 'voicebravo', 'voicecharlie', 'voicedelta'].map(user),
+        );
+        const thread = randomUUID();
+        await put(owner, 'groups/' + thread, {
+          title: 'Study group practice',
+          members: members.map((m) => m.id),
+        });
+        for (const member of members)
+          await put(member, 'groups/' + thread + '/invitation', {
+            accept: true,
+          });
+        const id = randomUUID(),
+          state = 'calls/' + id + '/state';
+        await put(owner, 'calls/start/' + thread + '/' + id, {
+          invite: members.slice(0, 3).map((m) => m.id),
+        });
+        await put(members[3], state, { action: 'join' }, 409);
+        await put(members[0], state, { action: 'join' });
+        await put(members[1], state, { action: 'decline' });
+        await put(members[3], state, { action: 'join' });
+        await put(owner, 'groups/' + thread + '/members/' + members[0].id, {
+          action: 'remove',
+        });
+        assert.equal(
+          (await api(members[0], 'calls/sync?call=' + id)).call,
+          null,
+        );
+        await put(members[0], state, { action: 'join' }, 404);
+        await calls.maintain();
+        assert.equal(
+          (
+            await pool.query(
+              'SELECT state FROM voice_participant WHERE call_id=$1 AND user_id=$2',
+              [id, members[0].id],
+            )
+          ).rows[0].state,
+          'revoked',
+        );
+      },
+    );
+
+    await t.test(
+      'voice consent, private audio signaling, media acknowledgements and durable history',
+      async () => {
+        const first = await user('callfirst'),
+          second = await user('callsecond'),
+          outsider = await user('calloutsider');
+        const thread = (await put(first, 'direct/' + second.id, {})).id;
+        const id = randomUUID(),
+          start = 'calls/start/' + thread + '/' + id,
+          state = 'calls/' + id + '/state';
+        await put(first, start, {}, 404);
+        await send(first, thread, { text: 'May I call?' });
+        await put(second, c(thread) + '/request', { accept: true });
+        await patch(second, 'settings', { calling: 'nobody' });
+        await put(first, start, {}, 403);
+        await patch(second, 'settings', { calling: 'directs' });
+        assert.equal((await put(first, start, {})).id, id);
+        assert.equal((await put(first, start, {})).id, id);
+        assert.equal((await api(second, 'calls/sync')).call.state, 'invited');
+        assert.equal((await api(outsider, 'calls/sync?call=' + id)).call, null);
+        await put(outsider, state, { action: 'join' }, 404);
+        await api(second, 'calls/' + id + '/ice', { status: 400 });
+        await put(second, state, { action: 'join' });
+        const a = (await api(first, 'calls/sync?call=' + id)).call;
+        const b = (await api(second, 'calls/sync?call=' + id)).call;
+        const offer = {
+          to: second.id,
+          fromEpoch: a.epoch,
+          toEpoch: b.epoch,
+          kind: 'offer',
+          payload: {
+            sdp: 'v=0\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\na=fingerprint:sha-256 AA:BB\r\n',
+          },
+        };
+        const signal = 'calls/' + id + '/signals/';
+        const path = signal + randomUUID();
+        await put(
+          first,
+          path,
+          {
+            ...offer,
+            payload: {
+              sdp: offer.payload.sdp + 'm=video 9 UDP/TLS/RTP/SAVPF 96\r\n',
+            },
+          },
+          400,
+        );
+        await put(first, path, offer);
+        await put(first, path, offer);
+        const relay = await api(second, 'calls/sync?call=' + id);
+        assert.equal(relay.signals.length, 1);
+        assert.equal(relay.signals[0].payload.sdp, offer.payload.sdp);
+        assert.equal(
+          (await api(first, 'calls/sync?call=' + id)).signals.length,
+          0,
+        );
+        await put(second, state, { action: 'restart' });
+        await put(first, signal + randomUUID(), offer, 404);
+        await put(first, state, { action: 'connected' });
+        assert.equal(
+          (await api(first, 'calls/history/' + thread)).items[0].connectedAt,
+          null,
+        );
+        await put(second, state, { action: 'connected' });
+        await put(second, state, { action: 'leave' });
+        const history = (await api(first, 'calls/history/' + thread)).items[0];
+        assert.ok(history.connectedAt);
+        assert.equal(history.endReason, 'ended');
+        assert.ok(
+          (await api(first, c(thread) + '/messages')).items.some((m) =>
+            m.systemEvent?.startsWith('Audio call'),
+          ),
+        );
+        const missedId = randomUUID();
+        await put(first, 'calls/start/' + thread + '/' + missedId, {});
+        await pool.query(
+          "UPDATE public.voice_participant SET updated_at=now()-interval '36 seconds' WHERE call_id=$1 AND user_id=$2",
+          [missedId, second.id],
+        );
+        await calls.maintain();
+        assert.equal(
+          (await api(second, 'calls/history/' + thread)).items[0].endReason,
+          'missed',
+        );
+        assert.equal(
+          (
+            await pool.query(
+              "SELECT 1 FROM public.community_notification WHERE recipient_id=$1 AND kind='missed_call'",
+              [second.id],
+            )
+          ).rowCount,
+          1,
+        );
+      },
+    );
+
+    await t.test(
       'official spaces use SIS catalog, public membership and distinct announcement authorization',
       async () => {
         const catalog = {
@@ -241,6 +384,13 @@ test(
         );
         assert.equal(found.items[0].id, official);
         assert.equal(found.items[0].audioEligible, false);
+        await put(
+          rami,
+          'calls/start/' + official + '/' + randomUUID(),
+          {},
+          404,
+        );
+        await api(rami, 'calls/history/' + official, { status: 404 });
         assert.equal(found.items[0].joined, false);
         for (const path of [
           'channel',

@@ -61,7 +61,10 @@ test(
       '0005_community_visibility.sql',
       '0006_community_notification_dedup.sql',
       '0007_messaging.sql',
+      '0008_messaging_receipts.sql',
+      '0009_academic_spaces.sql',
       '0010_platform_moderation.sql',
+      '0011_voice_calls.sql',
     ]);
     assert.deepEqual(await runMigrations(pool), []);
     const sis = {
@@ -177,6 +180,59 @@ test(
       });
     const post = randomUUID();
     let image;
+
+    await t.test(
+      'switching writes to PostgreSQL retains private object reads',
+      async () => {
+        const saved = new Map();
+        const objects = {
+          async put(key, bytes) {
+            saved.set(key, bytes);
+          },
+          async get(key) {
+            assert.ok(saved.has(key));
+            return saved.get(key);
+          },
+          async remove(key) {
+            saved.delete(key);
+          },
+        };
+        await media.verifyStorage();
+        const previously = new CommunityMedia(pool, objects);
+        const remoteImage = await previously.upload(
+          author.id,
+          png,
+          'image/png',
+        );
+        const document = await previously.storeDocument(
+          Buffer.from('fixture'),
+          'application/pdf',
+        );
+        await assert.rejects(
+          () => media.verifyStorage(),
+          /Retain the private R2/,
+        );
+        const mixed = new CommunityMedia(pool, objects, false);
+        await mixed.verifyStorage();
+        const localImage = await mixed.upload(author.id, png, 'image/png');
+        assert.deepEqual(
+          await mixed.read(author.id, remoteImage.id, false),
+          await mixed.read(author.id, localImage.id, false),
+        );
+        await assert.rejects(
+          () => mixed.read(reader.id, remoteImage.id, false),
+          { status: 404 },
+        );
+        assert.deepEqual(
+          await mixed.readDocument(document.key),
+          Buffer.from('fixture'),
+        );
+        assert.deepEqual(
+          await mixed.storeDocument(Buffer.from('local'), 'application/pdf'),
+          { key: null, bytes: Buffer.from('local') },
+        );
+      },
+    );
 
     await t.test(
       'authenticated publishing, retry, isolated drafts, ranking, profile and saved media',

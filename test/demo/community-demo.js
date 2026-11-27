@@ -27,6 +27,8 @@ import { MessagingGroups } from '../../dist/modules/messaging/messaging.groups.j
 import { MessagingPresence } from '../../dist/modules/messaging/messaging.presence.js';
 import { AcademicSpaces } from '../../dist/modules/academic/academic.spaces.js';
 import { AcademicItems } from '../../dist/modules/academic/academic.items.js';
+import { CallingRepository } from '../../dist/modules/calling/calling.repository.js';
+import { callingIce } from '../../dist/modules/calling/calling.routes.js';
 
 assert.equal(
   process.env.COMMUNITY_DEMO,
@@ -643,6 +645,7 @@ if (
   );
 }
 
+const calls = new CallingRepository(pool);
 const app = createApp(
   auth,
   createMarketplaceDependencies(pool).service,
@@ -654,6 +657,7 @@ const app = createApp(
     presence: new MessagingPresence(),
     signals: notifications,
     academic: { spaces, items: academic },
+    calling: { repository: calls, ice: callingIce() },
   },
 );
 const server = createServer(app);
@@ -672,8 +676,17 @@ const cleanup = setInterval(() => {
     .catch(() => console.error('Demo academic maintenance will retry.'));
 }, 60_000);
 cleanup.unref();
+const checkCalls = setInterval(
+  () =>
+    void calls
+      .maintain()
+      .catch(() => console.error('Demo call maintenance will retry.')),
+  5000,
+);
+checkCalls.unref();
 function stop() {
   clearInterval(cleanup);
+  clearInterval(checkCalls);
   notifications.close();
   server.closeAllConnections();
   server.close(() => void Promise.all([pool.end(), listener.end()]));

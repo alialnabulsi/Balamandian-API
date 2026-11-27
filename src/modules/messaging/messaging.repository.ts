@@ -585,7 +585,7 @@ export class MessagingRepository {
       );
       await db.query(
         `UPDATE public.chat_preferences SET messages=COALESCE($2,messages),invitations=COALESCE($3,invitations),
-        presence=COALESCE($4,presence),receipts=COALESCE($5,receipts),notifications=COALESCE($6,notifications) WHERE user_id=$1`,
+        presence=COALESCE($4,presence),receipts=COALESCE($5,receipts),notifications=COALESCE($6,notifications),calling=COALESCE($7,calling) WHERE user_id=$1`,
         [
           viewer,
           patch.messages,
@@ -593,6 +593,7 @@ export class MessagingRepository {
           patch.presence,
           patch.receipts,
           patch.notifications,
+          patch.calling,
         ],
       );
       await db.query(
