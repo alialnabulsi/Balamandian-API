@@ -134,3 +134,119 @@ The API `createApp` has independent `knowledge.guide` and `knowledge.ai` `Router
 Use the assigned slots in `src/server.ts` and Flutter `lib/app.dart`. Coordinate edits to `src/app.ts`, `lib/routing/app_router.dart`, `.env.example`, dependency manifests and lockfiles, shared routing helpers, wire types and this contract. Reserve later migration numbers centrally starting at `0022`. Acceptance covers Guide without OpenAI, AI against seeded PostgreSQL without Guide endpoints, bilingual search, owner isolation, citation resolution after update or withdrawal, and stream completion, stop, logout and reconnect. Exercise cross-feature links together before enabling them.
 
 For future hosting, select PostgreSQL 18 with `vector` supported and a runtime role restricted to required queries. Keep migration, curator/import, runtime and indexing privileges scoped to their actual operations. The current config supports loopback with TLS off. Add explicit hosted host and verified TLS policy appropriate to the selected endpoint before deployment. Keep the Community listener on a direct or session-preserving connection. Place API and database in the same region if available. Check edge response buffering, idle timeouts, and disconnect propagation for SSE. Size pools and generation concurrency together and measure retrieval and first-token latency before adding infrastructure.
+
+## Parallel Development and Collaboration Protocol
+
+### Authority and consistency
+
+Both developers and their AI development assistants must follow:
+
+- All applicable repository `AGENTS.md` instructions.
+- Existing project architecture and engineering conventions.
+- Repository documentation.
+- The Guide and AI foundation contract.
+- Previously approved project requirements and architectural decisions.
+
+If any requirement conflicts with another, report the conflict before implementation. Never silently redefine an agreed contract.
+
+### Developer ownership
+
+Mohammad owns `feature/guide` in both repositories.
+
+
+
+Ali owns `feature/ai-assistant` in both repositories.
+
+
+
+Both development tracks originate from the same approved foundation commits on `dev`.
+
+
+
+Neither developer may independently redesign shared components or modify functionality owned by the other developer.
+
+### Shared changes
+
+The following changes require coordination and approval:
+
+- Database schema changes and new migrations.
+- Shared API request and response contracts.
+- Shared Flutter models and navigation contracts.
+- Knowledge dataset format and publication lifecycle.
+- Shared dependencies and dependency versions.
+- Authentication and session behavior.
+- Global application composition.
+- Changes to this contract.
+
+Migrations `0001`–`0021` are immutable. Additional migration numbers must be coordinated centrally, beginning with `0022`.
+
+
+
+Mohammad owns the Flutter Markdown dependency selection. Ali must coordinate with Mohammad before introducing or changing any shared Markdown rendering dependency.
+
+
+
+Preserve the reproducibility of the original eight-article foundation seed when expanding the production Guide dataset. Content updates must follow the approved revision lifecycle.
+
+### Independent development
+
+The Guide must function without the AI module or OpenAI availability.
+
+
+
+The AI Assistant must function against the seeded PostgreSQL knowledge base without requiring the Guide HTTP endpoints.
+
+
+
+Cross-feature actions must follow the agreed navigation contracts and remain conditional on the corresponding destination being available.
+
+
+
+Do not introduce temporary incompatible interfaces merely to bypass unfinished work on the other branch.
+
+### Implementation workflow
+
+For every development task:
+
+1. Read applicable repository instructions and the latest shared contract.
+2. Verify the current branch and relevant repository state.
+3. Understand existing implementations before modifying them.
+4. Implement only the authorized feature scope.
+5. Preserve accepted functionality and existing application data.
+6. Run focused verification appropriate to the changes.
+7. Report actual results, limitations, blockers and shared integration impacts.
+8. Leave commits, pushes and merges to the developer unless explicitly authorized.
+
+### Cross-developer change reporting
+
+Every implementation report must identify:
+
+- Developer and branch.
+- Implemented functionality.
+- Modified shared files.
+- Database or migration changes.
+- Dependency changes.
+- Changes affecting the other developer.
+- Verification performed.
+- Remaining limitations and blockers.
+- Required synchronization actions.
+
+Explicitly state when no changes affect the other development track.
+
+### Integration
+
+Merge the completed Guide feature first, then synchronize and merge the AI Assistant feature.
+
+
+
+Validate the complete knowledge import, publication, indexing, retrieval, citation and navigation lifecycle.
+
+
+
+Neither feature is considered fully integrated until the shared acceptance requirements have been verified.
+
+
+
+Do not merge either feature into `main` without separate approval."
+
+Can I just add this at the end myself?
