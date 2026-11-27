@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "sections": [
+    {
+      "id": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "slug": "academics",
+      "parentId": null,
+      "labels": {
+        "en": "Academics",
+        "ar": "الشؤون الأكاديمية"
+      },
+      "sortOrder": 10
+    },
+    {
+      "id": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "slug": "student-services",
+      "parentId": null,
+      "labels": {
+        "en": "Student Services",
+        "ar": "الخدمات الطلابية"
+      },
+      "sortOrder": 20
+    },
+    {
+      "id": "1321750c-7367-4515-89b5-55a9f701691f",
+      "slug": "library",
+      "parentId": null,
+      "labels": {
+        "en": "Library",
+        "ar": "المكتبة"
+      },
+      "sortOrder": 30
+    },
+    {
+      "id": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "slug": "library-services",
+      "parentId": "1321750c-7367-4515-89b5-55a9f701691f",
+      "labels": {
+        "en": "Library Services",
+        "ar": "خدمات المكتبة"
+      },
+      "sortOrder": 10
+    }
+  ],
+  "articles": [
+    {
+      "id": "688cc525-e178-49e7-8bdb-826d272a62ab",
+      "slug": "academic-calendar",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "locale": "en",
+      "translationKey": "academic-calendar",
+      "version": 1,
+      "title": "Finding the academic calendar",
+      "summary": "Find the official student calendar for the academic year you need.",
+      "markdownPath": "articles/academic-calendar.md",
+      "tags": ["calendar", "academic year", "registration", "drop periods"],
+      "sources": [
+        {
+          "key": "uob-calendar",
+          "label": "University of Balamand Academic Calendar",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/AcademicCalendar.aspx"
+        },
+        {
+          "key": "uob-registrar",
+          "label": "Office of the Registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx"
+        }
+      ],
+      "verifiedOn": "2026-11-27",
+      "publication": "published"
+    },
+    {
+      "id": "5907c792-3c3b-4086-a87c-fa7143be4afd",
+      "slug": "academic-calendar-ar",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "locale": "ar",
+      "translationKey": "academic-calendar",
+      "version": 1,
+      "title": "العثور على التقويم الأكاديمي",
+      "summary": "أين تجد التقويم الرسمي للطلاب بحسب السنة الأكاديمية.",
+      "markdownPath": "articles/academic-calendar-ar.md",
+      "tags": ["التقويم الأكاديمي", "التسجيل", "السنة الأكاديمية"],
+      "sources": [
+        {
+          "key": "uob-calendar",
+          "label": "University of Balamand Academic Calendar",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/AcademicCalendar.aspx"
+        },
+        {
+          "key": "uob-registrar",
+          "label": "Office of the Registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx"
+        }
+      ],
+      "verifiedOn": "2026-11-27",
+      "publication": "published"
+    },
+    {
+      "id": "a7085842-1a42-4795-97a8-fd6b92190045",
+      "slug": "university-catalogue",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "locale": "en",
+      "translationKey": null,
+      "version": 1,
+      "title": "Finding the university catalogue",
+      "summary": "Find the general catalogue and the relevant faculty, campus and level.",
+      "markdownPath": "articles/university-catalogue.md",
+      "tags": ["catalogue", "undergraduate", "graduate", "programs"],
+      "sources": [
+        {
+          "key": "uob-catalogue",
+          "label": "University of Balamand Catalogue",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Catalogue.aspx"
+        }
+      ],
+      "verifiedOn": "2026-11-27",
+      "publication": "published"
+    },
+    {
+      "id": "40b9a8bb-3c1d-46d1-8f56-13869d22bb30",
+      "slug": "registrar-services",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "locale": "en",
+      "translationKey": null,
+      "version": 1,
+      "title": "Registrar documents and academic services",
+      "summary": "Find the university’s route for requesting a transcript or certificate.",
+      "markdownPath": "articles/registrar-services.md",
+      "tags": ["registrar", "transcript", "certificate", "diploma"],
+      "sources": [
+        {
+          "key": "uob-registrar",
+          "label": "Office of the Registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx"
+        }
+      ],
+      "verifiedOn": "2026-11-27",
+      "publication": "published"
+    },
+    {
+      "id": "6d2d5aef-a5a6-4e75-9c44-2bee43e193d6",
+      "slug": "student-forms",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "locale": "en",
+      "translationKey": null,
+      "version": 1,
+      "title": "Where to find student forms",
+      "summary": "Use the university’s official directory to find student forms by purpose.",
+      "markdownPath": "articles/student-forms.md",
+      "tags": ["forms", "petitions", "financial aid", "student work"],
+      "sources": [
+        {
+          "key": "uob-forms",
+          "label": "University of Balamand Forms",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Forms.aspx"
+        }
+      ],
+      "verifiedOn": "2026-11-27",
+      "publication": "published"
+    },
+    {
+      "id": "fd2e0702-4bb7-4297-8cad-e0586c3b07bd",
+      "slug": "student-affairs",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "locale": "en",
+      "translationKey": null,
+      "version": 1,
+      "title": "Finding Office of Student Affairs services",
+      "summary": "Find the appropriate Student Affairs division and your campus office.",
+      "markdownPath": "articles/student-affairs.md",
+      "tags": [
+        "student affairs",
+        "campus life",
+        "counseling",
+        "athletics",
+        "housing"
+      ],
+      "sources": [
+        {
+          "key": "uob-student-affairs",
+          "label": "Office of Student Affairs",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/StudentAffairs.aspx"
+        }
+      ],
+      "verifiedOn": "2026-11-27",
+      "publication": "published"
+    },
+    {
+      "id": "3dfd4d3f-91a6-4b73-b42a-87597d3cb580",
+      "slug": "library-borrowing",
+      "sectionId": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "locale": "en",
+      "translationKey": null,
+      "version": 1,
+      "title": "Borrowing and renewing library materials",
+      "summary": "Learn where to check out, renew or reserve library materials.",
+      "markdownPath": "articles/library-borrowing.md",
+      "tags": [
+        "library",
+        "borrowing",
+        "renewal",
+        "reservations",
+        "circulation"
+      ],
+      "sources": [
+        {
+          "key": "uob-library-borrowing",
+          "label": "University of Balamand Library Borrowing Services",
+          "url": "https://www.balamand.edu.lb/Library/Services/Pages/BorrowingServices.aspx"
+        }
+      ],
+      "verifiedOn": "2026-11-27",
+      "publication": "published"
+    },
+    {
+      "id": "a84fbcab-ce7e-47f7-82f8-86624f94c161",
+      "slug": "library-opening-hours",
+      "sectionId": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "locale": "en",
+      "translationKey": null,
+      "version": 1,
+      "title": "Finding library opening hours",
+      "summary": "Find the correct library schedule by campus and season.",
+      "markdownPath": "articles/library-opening-hours.md",
+      "tags": ["library", "opening hours", "campus", "summer", "circulation"],
+      "sources": [
+        {
+          "key": "uob-library-hours",
+          "label": "University of Balamand Library Opening Hours",
+          "url": "https://www.balamand.edu.lb/Library/AboutUs/Pages/OpeningHours.aspx"
+        }
+      ],
+      "verifiedOn": "2026-11-27",
+      "publication": "published"
+    }
+  ]
+}

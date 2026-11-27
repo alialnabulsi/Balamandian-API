@@ -57,7 +57,7 @@ test('private notes, nested folders, revisions and binary attachments in isolate
   );
   assert.equal(
     (await runMigrations(pool)).at(-1),
-    '0017_academic_profile_cache.sql',
+    '0021_ai_knowledge_index.sql',
   );
   assert.deepEqual(await runMigrations(pool), []);
   async function account(label, roles) {

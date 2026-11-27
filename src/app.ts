@@ -8,8 +8,9 @@ import { createCalendarRouter } from './modules/calendar/calendar.routes.js';
 import type { CalendarService } from './modules/calendar/calendar.service.js';
 import { createSchedulerRouter } from './modules/scheduler/scheduler.routes.js';
 import type { SchedulerService } from './modules/scheduler/scheduler.service.js';
-import express, { type ErrorRequestHandler } from 'express';
+import express, { type ErrorRequestHandler, type Router } from 'express';
 
+import { sessionAuthentication } from './modules/auth/auth.middleware.js';
 import { createAuthRouter } from './modules/auth/auth.routes.js';
 import type { AuthService } from './modules/auth/auth.service.js';
 import { createMarketplaceRouter } from './modules/marketplace/marketplace.routes.js';
@@ -113,6 +114,7 @@ export function createApp(
     calendar?: CalendarService;
     scheduler?: SchedulerService;
   },
+  knowledge?: { guide?: Router; ai?: Router },
 ) {
   const app = express();
 
@@ -149,6 +151,14 @@ export function createApp(
       '/api/v1/scheduler',
       createSchedulerRouter(tools.scheduler, authService),
     );
+  if (knowledge?.guide)
+    app.use(
+      '/api/v1/guide',
+      sessionAuthentication(authService),
+      knowledge.guide,
+    );
+  if (knowledge?.ai)
+    app.use('/api/v1/ai', sessionAuthentication(authService), knowledge.ai);
   app.use('/api/v1/auth', createAuthRouter(authService));
   if (community)
     app.use('/api/v1/community', createCommunityRouter(community, authService));
