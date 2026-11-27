@@ -121,6 +121,10 @@ test('profile upgrade, signup, hydration, avatars and social API in an isolated 
     '0015_calendar.sql',
     '0016_scheduler.sql',
     '0017_academic_profile_cache.sql',
+    '0018_guide_knowledge.sql',
+    '0019_ai_conversations.sql',
+    '0020_enable_vector.sql',
+    '0021_ai_knowledge_index.sql',
   ]);
   assert.equal(
     (

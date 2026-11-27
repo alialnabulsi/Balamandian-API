@@ -64,7 +64,7 @@ test('Scheduler ownership, caches and draft revalidation in isolated PostgreSQL'
   );
   assert.equal(
     (await runMigrations(pool)).at(-1),
-    '0017_academic_profile_cache.sql',
+    '0021_ai_knowledge_index.sql',
   );
   assert.deepEqual(await runMigrations(pool), []);
   async function account(label, roles) {

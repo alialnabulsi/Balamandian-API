@@ -71,6 +71,11 @@ for that invocation (maximum 120000); do not disable timeouts.
 - `0015_calendar.sql`: published/private events, owner reminder opt-ins, trusted-operation audit and verified 2026-2027 date seed.
 - `0016_scheduler.sql`: authoritative semester configuration, versioned academic caches and private proposals. No academic fixtures are seeded.
 
+The Guide and AI foundation adds `0018`–`0021`. Install the PostgreSQL 18
+pgvector binaries before running the migration batch. See the
+[Guide and AI contract](../../docs/guide-ai-contract.md) for Windows setup,
+backup verification and the explicit starter seed.
+
 ## Original Tools development database transition
 
 Accepted migrations 0001?0011 are unchanged. Tools use 0012?0017. Before an

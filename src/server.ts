@@ -98,6 +98,10 @@ async function startServer() {
           new SisScheduleAdapter(sisAcademics, true),
         ),
       },
+      {
+        // Guide composition slot.
+        // AI Assistant composition slot.
+      },
     ),
   );
   let shutdownPromise: Promise<void> | undefined;
