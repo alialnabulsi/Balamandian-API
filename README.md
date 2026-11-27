@@ -6,6 +6,8 @@ monolith. SIS owns institutional passwords/data; this API owns verified
 application accounts, OTP registration and sessions. No application password exists.
 
 Authentication, profiles/social identity and the authenticated marketplace are implemented.
+The [Community API contract](docs/community.md) covers Stage 1 posts, stories, media,
+privacy, ranking, moderation foundations and durable activity delivery.
 See [profiles](docs/profile.md) for identity ownership, avatars, follows, all eleven
 new endpoint contracts, username policy, legacy hydration and database synchronization.
 See the

@@ -10,6 +10,20 @@ import { createMarketplaceDependencies } from './modules/marketplace/marketplace
 import { createProfileDependencies } from './modules/profile/profile.composition.js';
 import { SisAdapter } from './integrations/sis/sis.adapter.js';
 import { createDatabasePool, verifyDatabase } from './shared/database/pool.js';
+import { CommunityRepository } from './modules/community/community.repository.js';
+import {
+  CommunityMedia,
+  configuredStorage,
+} from './modules/community/community.media.js';
+import { CommunitySocial } from './modules/community/community.social.js';
+import { CommunityNotifications } from './modules/community/community.notifications.js';
+import { MessagingRepository } from './modules/messaging/messaging.repository.js';
+import { MessagingGroups } from './modules/messaging/messaging.groups.js';
+import { MessagingPresence } from './modules/messaging/messaging.presence.js';
+import { AcademicSpaces } from './modules/academic/academic.spaces.js';
+import { AcademicItems } from './modules/academic/academic.items.js';
+import { CallingRepository } from './modules/calling/calling.repository.js';
+import { callingIce } from './modules/calling/calling.routes.js';
 
 async function startServer() {
   const { host, port } = readServerConfig();
@@ -18,15 +32,42 @@ async function startServer() {
   const auth = createAuthDependencies(pool, authConfig);
   const marketplace = createMarketplaceDependencies(pool);
   const profile = createProfileDependencies(pool, new SisAdapter(authConfig));
+  const media = new CommunityMedia(
+    pool,
+    configuredStorage(),
+    process.env.COMMUNITY_MEDIA_DRIVER === 'r2',
+  );
+  const calls = new CallingRepository(pool);
+  const academics = new AcademicItems(pool, media);
+  const listenerPool = createDatabasePool({ ...readDatabaseConfig(), max: 1 });
+  const notifications = new CommunityNotifications(pool, listenerPool);
+  const community = {
+    repository: new CommunityRepository(pool),
+    media,
+    social: new CommunitySocial(pool),
+    notifications,
+  };
+  let cleanup: NodeJS.Timeout | undefined;
+  let callMaintenance: NodeJS.Timeout | undefined;
   const server = createServer(
     { headersTimeout: 10_000, requestTimeout: 30_000 },
-    createApp(auth.service, marketplace.service, profile.service),
+    createApp(auth.service, marketplace.service, profile.service, community, {
+      repository: new MessagingRepository(pool),
+      groups: new MessagingGroups(pool),
+      presence: new MessagingPresence(),
+      signals: notifications,
+      academic: { spaces: new AcademicSpaces(pool), items: academics },
+      calling: { repository: calls, ice: callingIce() },
+    }),
   );
   let shutdownPromise: Promise<void> | undefined;
 
   function shutdown(): Promise<void> {
     if (shutdownPromise) return shutdownPromise;
     shutdownPromise = (async () => {
+      clearInterval(cleanup);
+      clearInterval(callMaintenance);
+      notifications.close();
       console.info('Stopping HTTP server and database pool.');
 
       const deadline = setTimeout(() => {
@@ -52,7 +93,7 @@ async function startServer() {
             resolve();
           });
         });
-        await pool.end();
+        await Promise.all([pool.end(), listenerPool.end()]);
         console.info('HTTP server and database pool stopped.');
       } catch {
         console.error('Database pool shutdown failed.');
@@ -87,7 +128,32 @@ async function startServer() {
 
   try {
     await verifyDatabase(pool);
-    if (!shutdownPromise) server.listen(port, host);
+    await media.verifyStorage();
+    if (!shutdownPromise) {
+      notifications.start();
+      cleanup = setInterval(() => {
+        void media
+          .cleanup()
+          .catch(() => console.error('Community media cleanup will retry.'));
+        void academics
+          .maintain()
+          .catch(() => console.error('Academic item maintenance will retry.'));
+      }, 60_000);
+      cleanup.unref();
+      let sweeping = false;
+      callMaintenance = setInterval(() => {
+        if (sweeping) return;
+        sweeping = true;
+        void calls
+          .maintain()
+          .catch(() => console.error('Call maintenance will retry.'))
+          .finally(() => {
+            sweeping = false;
+          });
+      }, 5000);
+      callMaintenance.unref();
+      server.listen(port, host);
+    }
   } catch {
     if (shutdownPromise) {
       await shutdownPromise;

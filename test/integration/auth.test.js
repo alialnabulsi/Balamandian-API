@@ -71,6 +71,14 @@ test('authentication integration using mocked SIS/email and a new isolated Postg
     '0001_authentication.sql',
     '0002_marketplace.sql',
     '0003_user_profile.sql',
+    '0004_community.sql',
+    '0005_community_visibility.sql',
+    '0006_community_notification_dedup.sql',
+    '0007_messaging.sql',
+    '0008_messaging_receipts.sql',
+    '0009_academic_spaces.sql',
+    '0010_platform_moderation.sql',
+    '0011_voice_calls.sql',
   ]);
   assert.deepEqual(await runMigrations(pool), []);
   assert.equal(
@@ -82,7 +90,12 @@ test('authentication integration using mocked SIS/email and a new isolated Postg
   async function fixture() {
     // This pool only connects to the generated test database, never the development database.
     await pool.query(
-      'TRUNCATE public.user_avatar, public.user_follow, public.user_profile, public.marketplace_favorite, public.marketplace_rating, public.app_session, public.pending_registration, public.app_user',
+      `TRUNCATE public.community_notification_event, public.community_notification, public.community_report,
+       public.community_comment_like, public.community_comment, public.community_impression, public.community_saved,
+       public.community_reaction, public.community_media, public.community_entry, public.community_mute,
+       public.community_block, public.community_follow_request, public.community_preferences,
+       public.user_avatar, public.user_follow, public.user_profile, public.marketplace_favorite,
+       public.marketplace_rating, public.app_session, public.pending_registration, public.app_user`,
     );
     let now = new Date();
     const emails = [];

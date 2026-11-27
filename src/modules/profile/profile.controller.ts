@@ -50,7 +50,12 @@ export class ProfileController {
     if (fields.v !== undefined) validate.userId(fields.v);
     res
       .type('image/webp')
-      .send(await this.service.avatar(validate.userId(req.params.userId)));
+      .send(
+        await this.service.avatar(
+          validate.userId(req.params.userId),
+          authenticatedSession(res.locals).user.id,
+        ),
+      );
   };
   follow(value: boolean): RequestHandler {
     return async (req, res) => {
