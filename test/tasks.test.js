@@ -270,7 +270,9 @@ test('tasks HTTP authenticates and checks eligibility before parsing, bounds bod
       },
     },
   );
-  const server = createServer(createApp(auth, {}, undefined, tasks));
+  const server = createServer(
+    createApp(auth, {}, undefined, undefined, undefined, { tasks }),
+  );
   t.after(async () => {
     server.closeAllConnections();
     await new Promise((resolve) => server.close(resolve));

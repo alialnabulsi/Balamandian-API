@@ -29,7 +29,7 @@ same trusted owner. Foreign-owned and missing task IDs return the identical
 
 ## Schema and persistence
 
-Forward migration `0004_tasks.sql` creates `public.user_task`:
+Forward migration `0012_tasks.sql` creates `public.user_task`:
 
 | Column       | Definition                                                             |
 | ------------ | ---------------------------------------------------------------------- |
@@ -204,7 +204,7 @@ The configured development target reported `127.0.0.1:5432`, database
 `balamandian`, PostgreSQL 18.0 (the older setup report describes a different
 historical port/version). Preflight matched all three applied checksums and
 confirmed only 0004 was pending. `npm run db:migrate` applied exactly
-`0004_tasks.sql`; postflight matched all four checksums, preserved existing
+`0012_tasks.sql`; postflight matched all four checksums, preserved existing
 account/session/profile/place row counts and confirmed an empty task table.
 No generated integration-test databases remained. Private configuration was
 loaded through the existing workflow without printing credentials.

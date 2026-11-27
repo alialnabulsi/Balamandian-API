@@ -57,7 +57,7 @@ test('private notes, nested folders, revisions and binary attachments in isolate
   );
   assert.equal(
     (await runMigrations(pool)).at(-1),
-    '0009_academic_profile_cache.sql',
+    '0017_academic_profile_cache.sql',
   );
   assert.deepEqual(await runMigrations(pool), []);
   async function account(label, roles) {
@@ -107,7 +107,8 @@ test('private notes, nested folders, revisions and binary attachments in isolate
       createMarketplaceDependencies(pool).service,
       profile,
       undefined,
-      notes,
+      undefined,
+      { notes },
     ),
   );
   server.listen(0, '127.0.0.1');

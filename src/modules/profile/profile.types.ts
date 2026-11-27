@@ -11,6 +11,8 @@ export interface IdentitySnapshot {
   academic: AcademicIdentity;
 }
 export interface PublicProfile {
+  privateAccount?: boolean;
+  followRequested?: boolean;
   id: string;
   username: string;
   displayName: string;

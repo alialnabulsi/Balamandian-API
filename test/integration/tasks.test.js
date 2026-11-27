@@ -126,12 +126,20 @@ test('private tasks persist with roles and ownership in an isolated PostgreSQL 1
     'only the forward migration applies and preserves existing users/sessions/history',
     async () => {
       assert.deepEqual(await runMigrations(pool), [
-        '0004_tasks.sql',
-        '0005_notes.sql',
-        '0006_lost_found.sql',
-        '0007_calendar.sql',
-        '0008_scheduler.sql',
-        '0009_academic_profile_cache.sql',
+        '0004_community.sql',
+        '0005_community_visibility.sql',
+        '0006_community_notification_dedup.sql',
+        '0007_messaging.sql',
+        '0008_messaging_receipts.sql',
+        '0009_academic_spaces.sql',
+        '0010_platform_moderation.sql',
+        '0011_voice_calls.sql',
+        '0012_tasks.sql',
+        '0013_notes.sql',
+        '0014_lost_found.sql',
+        '0015_calendar.sql',
+        '0016_scheduler.sql',
+        '0017_academic_profile_cache.sql',
       ]);
       assert.deepEqual(await runMigrations(pool), []);
       const historyAfter = (
@@ -188,7 +196,9 @@ test('private tasks persist with roles and ownership in an isolated PostgreSQL 1
       auth,
       createMarketplaceDependencies(pool).service,
       profile,
-      tasks,
+      undefined,
+      undefined,
+      { tasks },
     ),
   );
   server.listen(0, '127.0.0.1');

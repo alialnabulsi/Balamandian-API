@@ -14,6 +14,7 @@
     "start": "node --env-file-if-exists=.env --enable-source-maps dist/server.js",
     "build": "tsc --project tsconfig.json",
     "db:migrate": "npm run build && node --env-file-if-exists=.env --enable-source-maps dist/scripts/migrate.js",
+    "academic:sync": "node --env-file-if-exists=.env dist/scripts/sync-academic-catalog.js",
     "test": "npm run build && node --test test/*.test.js",
     "test:integration": "npm run build && node --env-file-if-exists=.env --test --test-concurrency=1 test/integration/*.test.js",
     "typecheck": "tsc --project tsconfig.json --noEmit",
@@ -35,6 +36,7 @@
     "typescript-eslint": "8.72.1"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "3.1178.0",
     "express": "5.3.0",
     "pg": "8.23.1",
     "resend": "6.37.0",

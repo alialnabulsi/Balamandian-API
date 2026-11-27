@@ -1,7 +1,13 @@
-import type { SchedulerService } from './modules/scheduler/scheduler.service.js';
-import { createSchedulerRouter } from './modules/scheduler/scheduler.routes.js';
-import type { CalendarService } from './modules/calendar/calendar.service.js';
+import { createTaskRouter } from './modules/tasks/tasks.routes.js';
+import type { TaskService } from './modules/tasks/tasks.service.js';
+import { createNotesRouter } from './modules/notes/notes.routes.js';
+import type { NotesService } from './modules/notes/notes.service.js';
+import { createLostFoundRouter } from './modules/lost-found/lost-found.routes.js';
+import type { LostFoundService } from './modules/lost-found/lost-found.service.js';
 import { createCalendarRouter } from './modules/calendar/calendar.routes.js';
+import type { CalendarService } from './modules/calendar/calendar.service.js';
+import { createSchedulerRouter } from './modules/scheduler/scheduler.routes.js';
+import type { SchedulerService } from './modules/scheduler/scheduler.service.js';
 import express, { type ErrorRequestHandler } from 'express';
 
 import { createAuthRouter } from './modules/auth/auth.routes.js';
@@ -10,14 +16,15 @@ import { createMarketplaceRouter } from './modules/marketplace/marketplace.route
 import type { MarketplaceService } from './modules/marketplace/marketplace.service.js';
 import { HttpError } from './shared/http-error.js';
 import { createProfileRouter } from './modules/profile/profile.routes.js';
+import {
+  createCommunityRouter,
+  type CommunityServices,
+} from './modules/community/community.routes.js';
 import type { ProfileService } from './modules/profile/profile.service.js';
-import { createTaskRouter } from './modules/tasks/tasks.routes.js';
-import type { TaskService } from './modules/tasks/tasks.service.js';
-import type { NotesService } from './modules/notes/notes.service.js';
-import { createNotesRouter } from './modules/notes/notes.routes.js';
-
-import type { LostFoundService } from './modules/lost-found/lost-found.service.js';
-import { createLostFoundRouter } from './modules/lost-found/lost-found.routes.js';
+import {
+  createMessagingRouter,
+  type MessagingServices,
+} from './modules/messaging/messaging.routes.js';
 
 const errorHandler: ErrorRequestHandler = (
   error: unknown,
@@ -97,11 +104,15 @@ export function createApp(
   authService: AuthService,
   marketplaceService: MarketplaceService,
   profileService?: ProfileService,
-  taskService?: TaskService,
-  notesService?: NotesService,
-  lostFoundService?: LostFoundService,
-  calendarService?: CalendarService,
-  schedulerService?: SchedulerService,
+  community?: CommunityServices,
+  messaging?: MessagingServices,
+  tools?: {
+    tasks?: TaskService;
+    notes?: NotesService;
+    lostFound?: LostFoundService;
+    calendar?: CalendarService;
+    scheduler?: SchedulerService;
+  },
 ) {
   const app = express();
 
@@ -119,26 +130,30 @@ export function createApp(
     response.json({ status: 'ok' });
   });
 
-  if (lostFoundService)
+  if (tools?.tasks)
+    app.use('/api/v1/tasks', createTaskRouter(tools.tasks, authService));
+  if (tools?.notes)
+    app.use('/api/v1/notes', createNotesRouter(tools.notes, authService));
+  if (tools?.lostFound)
     app.use(
       '/api/v1/lost-found',
-      createLostFoundRouter(lostFoundService, authService),
+      createLostFoundRouter(tools.lostFound, authService),
     );
-  if (calendarService)
+  if (tools?.calendar)
     app.use(
       '/api/v1/calendar',
-      createCalendarRouter(calendarService, authService),
+      createCalendarRouter(tools.calendar, authService),
     );
-  if (schedulerService)
+  if (tools?.scheduler)
     app.use(
       '/api/v1/scheduler',
-      createSchedulerRouter(schedulerService, authService),
+      createSchedulerRouter(tools.scheduler, authService),
     );
   app.use('/api/v1/auth', createAuthRouter(authService));
-  if (notesService)
-    app.use('/api/v1/notes', createNotesRouter(notesService, authService));
-  if (taskService)
-    app.use('/api/v1/tasks', createTaskRouter(taskService, authService));
+  if (community)
+    app.use('/api/v1/community', createCommunityRouter(community, authService));
+  if (messaging)
+    app.use('/api/v1/messaging', createMessagingRouter(messaging, authService));
   if (profileService)
     app.use('/api/v1', createProfileRouter(profileService, authService));
   app.use(

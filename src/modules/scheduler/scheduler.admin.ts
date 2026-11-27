@@ -71,7 +71,7 @@ export async function configureSemester(
       [id, label, f.phase, opens, closes, source, version],
     );
     await c.query(
-      "INSERT INTO public.tools_admin_audit(actor_id,action,record_id) VALUES($1,'semester_configuration',$2)",
+      "INSERT INTO moderation.audit(subject,action,reason,details) VALUES($1,'semester_configuration','Tools operator semester configuration',jsonb_build_object('record',$2::text))",
       [actor, id],
     );
     await c.query('COMMIT');

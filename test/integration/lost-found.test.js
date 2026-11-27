@@ -59,7 +59,7 @@ test('Lost & Found private lifecycle and uploads in isolated PostgreSQL', async 
   );
   assert.equal(
     (await runMigrations(pool)).at(-1),
-    '0009_academic_profile_cache.sql',
+    '0017_academic_profile_cache.sql',
   );
   assert.deepEqual(await runMigrations(pool), []);
   async function account(label, roles) {
@@ -110,7 +110,7 @@ test('Lost & Found private lifecycle and uploads in isolated PostgreSQL', async 
       profile,
       undefined,
       undefined,
-      lost,
+      { lostFound: lost },
     ),
   );
   server.listen(0, '127.0.0.1');

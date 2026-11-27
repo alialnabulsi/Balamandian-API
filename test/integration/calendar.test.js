@@ -64,7 +64,7 @@ test('Calendar privacy, dates and reminder persistence in isolated PostgreSQL', 
   );
   assert.equal(
     (await runMigrations(pool)).at(-1),
-    '0009_academic_profile_cache.sql',
+    '0017_academic_profile_cache.sql',
   );
   assert.deepEqual(await runMigrations(pool), []);
   async function account(label, roles) {
@@ -115,8 +115,10 @@ test('Calendar privacy, dates and reminder persistence in isolated PostgreSQL', 
       profile,
       undefined,
       undefined,
-      lost,
-      new CalendarService(new CalendarRepository(pool), profile),
+      {
+        lostFound: lost,
+        calendar: new CalendarService(new CalendarRepository(pool), profile),
+      },
     ),
   );
   server.listen(0, '127.0.0.1');
@@ -158,13 +160,24 @@ test('Calendar privacy, dates and reminder persistence in isolated PostgreSQL', 
     requestKey: 'a'.repeat(32),
   };
   await t.test(
-    'official guest academic dates are structured, multi-day and read only',
+    'authenticated academic dates are structured, multi-day and read only',
     async () => {
+      assert.equal(
+        (
+          await req(
+            '/academic?from=2026-12-01&to=2027-02-01',
+            'GET',
+            undefined,
+            null,
+          )
+        ).status,
+        401,
+      );
       const academic = await req(
         '/academic?from=2026-12-01&to=2027-02-01',
         'GET',
         undefined,
-        null,
+        one,
       );
       assert.equal(academic.status, 200);
       assert.ok(academic.data.data.length > 5);
@@ -187,7 +200,7 @@ test('Calendar privacy, dates and reminder persistence in isolated PostgreSQL', 
             '/academic?from=2027-02-30&to=2027-03-01',
             'GET',
             undefined,
-            null,
+            one,
           )
         ).status,
         400,
@@ -297,7 +310,7 @@ test('Calendar privacy, dates and reminder persistence in isolated PostgreSQL', 
           '/academic?from=2027-04-01&to=2027-06-01',
           'GET',
           undefined,
-          null,
+          one,
         )
       ).data.data[0];
       assert.equal(
@@ -371,7 +384,7 @@ test('Calendar privacy, dates and reminder persistence in isolated PostgreSQL', 
               '/academic?from=2027-04-01&to=2027-04-03',
               'GET',
               undefined,
-              null,
+              one,
             )
           ).data.data.some((e) => e.category === 'university'),
         );

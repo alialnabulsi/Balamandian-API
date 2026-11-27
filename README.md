@@ -12,6 +12,8 @@ authenticated binary attachments. See [Notes](docs/notes.md) for the contract,
 limits, atomic rehoming, revision conflicts and cleanup.
 See [the tasks API contract](docs/tasks.md) for schema, access policy, request
 limits, deterministic pagination and global completion progress.
+The [Community API contract](docs/community.md) covers Stage 1 posts, stories, media,
+privacy, ranking, moderation foundations and durable activity delivery.
 See [profiles](docs/profile.md) for identity ownership, avatars, follows, all eleven
 new endpoint contracts, username policy, legacy hydration and database synchronization.
 See [academic results](docs/academics.md) for the student-only saved read,
@@ -147,7 +149,7 @@ node --env-file-if-exists=.env --test test/integration/*.test.js
 Tests never use deployed SIS or send real email. Real PostgreSQL tests cover all
 authentication flows, OTP expiry/limits/replay/resend/concurrency, rollback, email
 failure/in-flight delivery, account status and session restoration/expiry/logout.
-They apply all four real migrations and verify an idempotent repeat. Tasks tests
+They apply the complete integrated migration sequence and verify an idempotent repeat. Tasks tests
 also verify upgrade from 0001–0003, persistence, statuses and two-user isolation.
 Marketplace tests
 cover user ownership, scheduling, ordering, search and concurrent mutations using

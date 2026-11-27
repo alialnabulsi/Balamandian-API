@@ -85,8 +85,8 @@ export class ProfileService {
     await this.repository.biography(user.id, biography);
     return this.own(user);
   }
-  async avatar(id: string) {
-    return (await this.repository.avatar(id)) ?? unavailable();
+  async avatar(id: string, viewer: string) {
+    return (await this.repository.avatar(id, viewer)) ?? unavailable();
   }
   async upload(user: AppUser, bytes: Buffer) {
     await this.own(user);

@@ -13,6 +13,7 @@ import type { CalendarService } from './calendar.service.js';
 export function createCalendarRouter(s: CalendarService, auth: AuthService) {
   const r = Router(),
     body = json({ limit: '16kb', strict: true, inflate: false });
+  r.use(sessionAuthentication(auth));
   r.get('/meta', noBody, (_q, res) =>
     res.json({
       data: {
@@ -28,14 +29,10 @@ export function createCalendarRouter(s: CalendarService, auth: AuthService) {
   r.get('/academic/:id', noBody, async (q, res) =>
     res.json({ data: await s.repository.read(null, v.uuid(q.params.id)) }),
   );
-  r.use(
-    sessionAuthentication(auth),
-    async (_q, res, next) => {
-      await s.eligible(authenticatedSession(res.locals).user);
-      next();
-    },
-    new ProfileRateLimiter(180, 60000).middleware(),
-  );
+  r.use(async (_q, res, next) => {
+    await s.eligible(authenticatedSession(res.locals).user);
+    next();
+  }, new ProfileRateLimiter(180, 60000).middleware());
   const owner = (locals: Record<string, unknown>) =>
     authenticatedSession(locals).user.id;
   r.get('/events', noBody, async (q, res) => {

@@ -1,6 +1,6 @@
 # SQL migrations
 
-`0005_notes.sql` adds private folders, revisioned notes and binary attachments.
+`0013_notes.sql` adds private folders, revisioned notes and binary attachments.
 Existing applied SQL/checksums remain unchanged. See [Notes](../../docs/notes.md).
 
 The feature migrations currently begin with `0001_authentication.sql`, containing
@@ -11,8 +11,16 @@ four-digit versions and lowercase snake_case descriptions. Gaps are allowed. Onl
 `.sql` files are executed.
 
 `0003_user_profile.sql` adds institutional profile snapshots, avatars and follows.
-`0004_tasks.sql` adds private account-owned planner tasks and their owner/order
+`0012_tasks.sql` adds private account-owned planner tasks and their owner/order
 index. These are forward-only additions; versions 0001–0003 remain unchanged.
+`0004_community.sql` adds community and activity data. `0005_community_visibility.sql`
+adds committed visibility revisions. `0006_community_notification_dedup.sql`
+adds persistent per-event deduplication. `0007_messaging.sql` adds direct and group
+conversations, memberships, history and media authorization. `0008_messaging_receipts.sql`
+records delivery and reads for explicit message IDs. `0009_academic_spaces.sql`
+adds the institutional catalog, academic conversations, announcement cursors,
+study tools and reminders. `0010_platform_moderation.sql` adds restricted operator
+commands and the administrative audit log. Apply them in order with the existing runner.
 
 Run `npm run db:migrate` explicitly from the repository root with PostgreSQL 18
 and migration-role credentials in the environment. Never run migrations implicitly
@@ -46,8 +54,10 @@ applied migration. Fresh databases must use `npm run db:migrate` from the start.
 Migration SQL is trusted, reviewed repository code. Files must be transactional
 PostgreSQL SQL: do not include transaction control (`BEGIN`, `COMMIT`, `ROLLBACK`),
 psql commands, or commands prohibited inside transactions (such as
-`CREATE INDEX CONCURRENTLY`). The runner does not parse or sandbox SQL. Keep files
-UTF-8 with LF endings so checksums remain stable. Authentication tables are
+`CREATE INDEX CONCURRENTLY`). The runner does not parse or sandbox SQL. Keep new files
+UTF-8 with LF endings so checksums remain stable. Original Tools checkpoint SQL
+retains its exact applied bytes, including historical line endings, through
+explicit Git attributes. Never normalize an already-applied migration. Authentication tables are
 authorized by the complete authentication implementation task.
 
 Use a schema-owning migration role and a separate runtime role with only the
@@ -57,6 +67,22 @@ override `PGUSER` and `PGPASSWORD` in the migration process, rather than committ
 credentials. For a reviewed longer migration, raise `DB_STATEMENT_TIMEOUT_MS`
 for that invocation (maximum 120000); do not disable timeouts.
 
-- `0006_lost_found.sql`: private reports/uploads and transactional pending OSA events.
-- `0007_calendar.sql`: published/private events, owner reminder opt-ins, trusted-operation audit and verified 2026-2027 date seed.
-- `0008_scheduler.sql`: authoritative semester configuration, versioned academic caches and private proposals. No academic fixtures are seeded.
+- `0014_lost_found.sql`: private reports/uploads and transactional pending OSA events.
+- `0015_calendar.sql`: published/private events, owner reminder opt-ins, trusted-operation audit and verified 2026-2027 date seed.
+- `0016_scheduler.sql`: authoritative semester configuration, versioned academic caches and private proposals. No academic fixtures are seeded.
+
+## Original Tools development database transition
+
+Accepted migrations 0001?0011 are unchanged. Tools use 0012?0017. Before an
+existing original Tools 0001?0009 database runs `npm run db:migrate`, stop its
+API and make a private `pg_dump` backup. Use the normal migration command.
+The runner recognizes only the exact checksum-verified original history, retained
+in `database/legacy-tools/`. Within the migration transaction it archives the
+original ledger and Tools tables in `tools_legacy_checkpoint`, preserves the
+three genuinely shared applied rows, executes the accepted and new Tools SQL,
+and copies the original data after comparing schema definitions and every row.
+Profile academic cache values are preserved. Calendar seed UUIDs and deletions
+are preserved. A mismatch rolls back the whole transition. The archive remains
+as a recovery checkpoint; it is never used by the app. Do not relabel ledger
+rows, remove the archive manually, disable checksums or reset the database.
+Fresh and accepted Community databases follow the ordinary forward-only path.

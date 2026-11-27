@@ -33,17 +33,34 @@ export class SisAdapter implements SisGateway {
   ) {}
 
   async verify(credentials: Credentials): Promise<SisIdentity> {
-    return this.request('/api/v1/auth/verify', credentials);
+    return parseSisIdentity(
+      await this.request('/api/v1/auth/verify', credentials),
+    );
   }
 
   async member(sisUserId: string): Promise<SisIdentity> {
-    return this.request(`/api/v1/members/${encodeURIComponent(sisUserId)}`);
+    const data = await this.request(
+      `/api/v1/members/${encodeURIComponent(sisUserId)}`,
+    );
+    if (data.accountStatus !== 'active') {
+      throw new HttpError(
+        503,
+        'PROFILE_UNAVAILABLE',
+        'University identity is currently unavailable. Please retry later.',
+      );
+    }
+    return parseSisIdentity(data);
+  }
+
+  catalog(kind: 'courses' | 'departments', after: string | null) {
+    const suffix = after === null ? '' : `?after=${encodeURIComponent(after)}`;
+    return this.request(`/api/v1/catalog/${kind}${suffix}`);
   }
 
   private async request(
     path: string,
     credentials?: Credentials,
-  ): Promise<SisIdentity> {
+  ): Promise<Record<string, unknown>> {
     // Timeout includes response headers and bounded body consumption. Never retry credentials.
     const controller = new AbortController();
     const timeout = setTimeout(
@@ -142,14 +159,7 @@ export class SisAdapter implements SisGateway {
       }
       if (response.status !== 200) throw malformed();
       if (!record(payload) || !record(payload.data)) throw malformed();
-      if (!credentials && payload.data.accountStatus !== 'active') {
-        throw new HttpError(
-          503,
-          'PROFILE_UNAVAILABLE',
-          'University identity is currently unavailable. Please retry later.',
-        );
-      }
-      return parseSisIdentity(payload.data);
+      return payload.data;
     } catch (error) {
       if (error instanceof HttpError) throw error;
       throw new HttpError(

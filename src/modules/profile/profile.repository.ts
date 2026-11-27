@@ -1,6 +1,7 @@
 import type { Pool, PoolClient } from 'pg';
 import { HttpError } from '../../shared/http-error.js';
 import { persistIdentity } from './profile.identity.js';
+import { notify } from '../community/community.shared.js';
 import type {
   IdentitySnapshot,
   AcademicIdentity,
@@ -21,13 +22,20 @@ interface ProfileRow {
   followers: string;
   following: string;
   is_following: boolean;
+  requested: boolean;
+  private_account: boolean;
+  posts: string;
 }
-const publicColumns = `u.id, p.username, p.first_name, p.last_name, p.biography, p.roles,
+const publicColumns = `u.id, p.username, p.first_name, p.last_name, p.roles,
+  COALESCE(pref.private_account,false) AS private_account,
+  CASE WHEN NOT COALESCE(pref.private_account,false) OR u.id=$2 OR EXISTS(SELECT 1 FROM public.user_follow f WHERE f.follower_id=$2 AND f.following_id=u.id) THEN p.biography ELSE '' END AS biography,
   a.version,
-  (SELECT count(*) FROM public.user_follow f JOIN public.app_user m ON m.id=f.follower_id AND m.status='active' WHERE f.following_id=u.id) AS followers,
-  (SELECT count(*) FROM public.user_follow f JOIN public.app_user m ON m.id=f.following_id AND m.status='active' WHERE f.follower_id=u.id) AS following,
+  (SELECT count(*) FROM public.community_entry e WHERE e.author_id=u.id AND e.kind='post' AND public.community_entry_visible($2,e)) AS posts,
+  (SELECT count(*) FROM public.user_follow f WHERE f.following_id=u.id AND public.community_member_visible($2,f.follower_id)) AS followers,
+  (SELECT count(*) FROM public.user_follow f WHERE f.follower_id=u.id AND public.community_member_visible($2,f.following_id)) AS following,
+  EXISTS(SELECT 1 FROM public.community_follow_request r WHERE r.requester_id=$2 AND r.target_id=u.id) AS requested,
   EXISTS(SELECT 1 FROM public.user_follow f WHERE f.follower_id=$2 AND f.following_id=u.id) AS is_following`;
-const profileFrom = `FROM public.app_user u JOIN public.user_profile p ON p.user_id=u.id LEFT JOIN public.user_avatar a ON a.user_id=u.id`;
+const profileFrom = `FROM public.app_user u JOIN public.user_profile p ON p.user_id=u.id LEFT JOIN public.user_avatar a ON a.user_id=u.id LEFT JOIN public.community_preferences pref ON pref.user_id=u.id`;
 const available = `u.status='active' AND u.email_verified_at IS NOT NULL`;
 
 function publicDto(row: ProfileRow, viewer: string): PublicProfile {
@@ -43,7 +51,9 @@ function publicDto(row: ProfileRow, viewer: string): PublicProfile {
     roles: row.roles.filter((r) =>
       ['student', 'instructor', 'advisor', 'staff'].includes(r),
     ),
-    postsCount: 0,
+    postsCount: Number(row.posts),
+    ...(row.requested ? { followRequested: true } : {}),
+    ...(row.private_account ? { privateAccount: true } : {}),
     followersCount: Number(row.followers),
     followingCount: Number(row.following),
     isFollowing: row.is_following,
@@ -120,7 +130,7 @@ export class ProfileRepository {
     viewer: string,
   ): Promise<PublicProfile | undefined> {
     const result = await this.pool.query<ProfileRow>(
-      `SELECT ${publicColumns} ${profileFrom} WHERE u.id=$1 AND ${available}`,
+      `SELECT ${publicColumns} ${profileFrom} WHERE u.id=$1 AND public.community_member_visible($2,u.id)`,
       [id, viewer],
     );
     return result.rows[0] ? publicDto(result.rows[0], viewer) : undefined;
@@ -161,10 +171,10 @@ export class ProfileRepository {
     );
     if (!result.rowCount) unavailable();
   }
-  async avatar(id: string): Promise<Buffer | undefined> {
+  async avatar(id: string, viewer = id): Promise<Buffer | undefined> {
     const result = await this.pool.query<{ content: Buffer }>(
-      `SELECT a.content FROM public.user_avatar a JOIN public.app_user u ON u.id=a.user_id WHERE a.user_id=$1 AND ${available}`,
-      [id],
+      `SELECT a.content FROM public.user_avatar a WHERE a.user_id=$1 AND public.community_member_visible($2,a.user_id)`,
+      [id, viewer],
     );
     return result.rows[0]?.content;
   }
@@ -187,16 +197,58 @@ export class ProfileRepository {
         [[viewer, target]],
       );
       if (users.rowCount !== 2) unavailable();
-      if (following)
-        await client.query(
+      const policy = await client.query<{ private_account: boolean }>(
+        `SELECT COALESCE((SELECT private_account FROM public.community_preferences WHERE user_id=$2),false) AS private_account WHERE public.community_member_visible($1,$2)`,
+        [viewer, target],
+      );
+      if (!policy.rowCount) unavailable();
+      if (following && policy.rows[0]!.private_account) {
+        const inserted = await client.query(
+          `INSERT INTO public.community_follow_request(requester_id,target_id) SELECT $1,$2 WHERE NOT EXISTS (
+          SELECT 1 FROM public.user_follow WHERE follower_id=$1 AND following_id=$2) ON CONFLICT DO NOTHING`,
+          [viewer, target],
+        );
+        if (inserted.rowCount)
+          await notify(
+            client,
+            target,
+            viewer,
+            'follow_request',
+            null,
+            `request:${viewer}`,
+          );
+      } else if (following) {
+        const inserted = await client.query(
           `INSERT INTO public.user_follow(follower_id,following_id) VALUES ($1,$2) ON CONFLICT DO NOTHING`,
           [viewer, target],
         );
-      else
+        await client.query(
+          'DELETE FROM public.community_follow_request WHERE requester_id=$1 AND target_id=$2',
+          [viewer, target],
+        );
+        if (inserted.rowCount)
+          await notify(
+            client,
+            target,
+            viewer,
+            'follow',
+            null,
+            `follow:${viewer}`,
+          );
+      } else {
         await client.query(
           'DELETE FROM public.user_follow WHERE follower_id=$1 AND following_id=$2',
           [viewer, target],
         );
+        await client.query(
+          'DELETE FROM public.community_follow_request WHERE requester_id=$1 AND target_id=$2',
+          [viewer, target],
+        );
+        await client.query(
+          `UPDATE public.community_notification SET read_at=COALESCE(read_at,now()) WHERE recipient_id=$1 AND group_key=$2`,
+          [target, `request:${viewer}`],
+        );
+      }
       const rows = await client.query<ProfileRow>(
         `SELECT ${publicColumns} ${profileFrom} WHERE u.id=$1`,
         [target, viewer],
@@ -210,20 +262,32 @@ export class ProfileRepository {
     target?: string,
     direction?: 'followers' | 'following',
   ): Promise<MemberPage> {
-    if (target && !(await this.profile(target, viewer))) unavailable();
+    if (target) {
+      const profile = await this.profile(target, viewer);
+      if (
+        !profile ||
+        (profile.privateAccount && !profile.isSelf && !profile.isFollowing)
+      )
+        unavailable();
+    }
     // One statement snapshot for count and page, including out-of-range pages. No per-row requests.
     const filter = target
       ? direction === 'followers'
         ? 'AND EXISTS(SELECT 1 FROM public.user_follow f WHERE f.following_id=$5 AND f.follower_id=u.id)'
         : 'AND EXISTS(SELECT 1 FROM public.user_follow f WHERE f.follower_id=$5 AND f.following_id=u.id)'
       : 'AND u.id<>$2';
+    const targetAccess = target
+      ? `AND public.community_member_visible($2,$5) AND (
+      $5=$2 OR NOT EXISTS(SELECT 1 FROM public.community_preferences privacy WHERE privacy.user_id=$5 AND privacy.private_account)
+      OR EXISTS(SELECT 1 FROM public.user_follow f WHERE f.follower_id=$2 AND f.following_id=$5))`
+      : '';
     const result = await this.pool.query<{
       total: string;
       items: ProfileRow[];
     }>(
       `WITH members AS (
-      SELECT ${publicColumns} ${profileFrom} WHERE ${available}
-      AND ($1='' OR strpos(lower(p.username),lower($1))>0 OR strpos(lower(p.first_name || ' ' || p.last_name),lower($1))>0) ${filter}
+      SELECT ${publicColumns} ${profileFrom} WHERE public.community_member_visible($2,u.id)
+      AND ($1='' OR strpos(lower(p.username),lower($1))>0 OR strpos(lower(p.first_name || ' ' || p.last_name),lower($1))>0) ${filter} ${targetAccess}
     ), page AS (SELECT * FROM members ORDER BY username,id LIMIT $3 OFFSET $4)
     SELECT (SELECT count(*) FROM members) AS total, COALESCE((SELECT jsonb_agg(to_jsonb(page) ORDER BY username,id) FROM page),'[]'::jsonb) AS items`,
       target

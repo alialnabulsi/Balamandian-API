@@ -1,14 +1,14 @@
 # Calendar and device reminders
 
-Migration `0007_calendar.sql` adds `calendar_event`, per-owner published-event
-opt-ins (`calendar_reminder`), and `tools_admin_audit`. Categories: academic,
-university, personal. Only academic records are public. Personal records are
+Migration `0015_calendar.sql` adds `calendar_event`, per-owner published-event
+opt-ins (`calendar_reminder`), and the historical `tools_admin_audit` table. New operator commands use the shared `moderation.audit` log. Categories: academic,
+university, personal. All calendar routes require authentication; academic records are readable by signed-in members. Personal records are
 owner scoped; students/advisors may read published university events. All event
 writes through the mobile API are personal; no public publication endpoint.
 
 ## API contract
 
-Prefix `/api/v1/calendar`, normal data/error envelopes. Public:
+Prefix `/api/v1/calendar`, normal data/error envelopes. Authenticated:
 
 - GET `/meta`: `{timezone:"Asia/Beirut",today:"YYYY-MM-DD"}`.
 - GET `/academic?from=YYYY-MM-DD&to=YYYY-MM-DD`: structured academic events.
@@ -107,7 +107,7 @@ old occurrences. Past times are skipped. Delivered occurrences are removed.
 App-wide account lifecycle clears previous-owner alarms and ignores stale API
 responses. Boot, package update, wall-clock and timezone receivers restore future
 stored reminders. Notification taps route cold/warm starts to the event only if
-the owner matches the current session; otherwise they open the public calendar.
+the owner matches the current session; otherwise private content is withheld and the normal route authentication guard applies.
 
 These are **inexact** alarms: Android/Doze/Samsung battery settings can delay them.
 Force-stop suppresses alarms until the app is reopened, per Android behavior.

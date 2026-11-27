@@ -16,7 +16,7 @@ planning remains disabled until a trusted operator supplies those dates.
 
 ## Persistence and trusted configuration
 
-Forward migration `0008_scheduler.sql`: `scheduler_semester`, shared
+Forward migration `0016_scheduler.sql`: `scheduler_semester`, shared
 `scheduler_offering_cache`, owner/semester `scheduler_member_cache`, and
 `scheduler_draft`. Source, semester, version and sync timestamps are persisted.
 A draft stores selected complete section bundles, credits, all three source

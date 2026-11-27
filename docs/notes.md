@@ -8,7 +8,7 @@ Ownership is always the authenticated application UUID, never a request field.
 
 ## Database and hierarchy
 
-Forward migration `0005_notes.sql` adds `note_folder`, `personal_note` and
+Forward migration `0013_notes.sql` adds `note_folder`, `personal_note` and
 `note_attachment`. UUIDs, `timestamptz` timestamps, owner cascade foreign keys and
 owner/folder/title/attachment indexes follow existing conventions. Composite
 owner/id foreign keys prevent cross-account hierarchy and attachment references.
@@ -159,7 +159,7 @@ geometry and references fail. No HTML or arbitrary executable embed is accepted.
 
 The configured target was confirmed without credentials:
 `127.0.0.1:5432 / balamandian`, PostgreSQL 18.0. `npm run db:migrate` applied only
-`0005_notes.sql`; earlier migration SQL/checksums were preserved. No reset occurred.
+`0013_notes.sql`; earlier migration SQL/checksums were preserved. No reset occurred.
 
 `npm run check` passes, `npm test` passes 50 tests, and `npm run test:integration`
 passes 58 tests. Integration tests retain strictly validated random database names

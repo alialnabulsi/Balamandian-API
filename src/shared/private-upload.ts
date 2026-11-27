@@ -1,3 +1,4 @@
+import { normalizeImage } from '../modules/community/community.media.js';
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 import { HttpError } from './http-error.js';
@@ -67,11 +68,7 @@ export async function normalizePrivateUpload(
         meta.height > 4096
       )
         throw Error('image');
-      bytes = await image
-        .rotate()
-        .resize(2048, 2048, { fit: 'inside', withoutEnlargement: true })
-        .webp({ quality: 85 })
-        .toBuffer();
+      bytes = (await normalizeImage(raw, String(type))).original;
       mediaType = 'image/webp';
       name = safeName.replace(/\.[^.]*$/, '') + '.webp';
     }

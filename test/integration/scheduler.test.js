@@ -64,7 +64,7 @@ test('Scheduler ownership, caches and draft revalidation in isolated PostgreSQL'
   );
   assert.equal(
     (await runMigrations(pool)).at(-1),
-    '0009_academic_profile_cache.sql',
+    '0017_academic_profile_cache.sql',
   );
   assert.deepEqual(await runMigrations(pool), []);
   async function account(label, roles) {
@@ -117,9 +117,11 @@ test('Scheduler ownership, caches and draft revalidation in isolated PostgreSQL'
       profile,
       undefined,
       undefined,
-      lost,
-      new CalendarService(new CalendarRepository(pool), profile),
-      scheduler,
+      {
+        lostFound: lost,
+        calendar: new CalendarService(new CalendarRepository(pool), profile),
+        scheduler,
+      },
     ),
   );
   server.listen(0, '127.0.0.1');

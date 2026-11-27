@@ -76,7 +76,7 @@ export async function importPublished(
         v.conflict('This source key belongs to another published category.');
     }
     await c.query(
-      `INSERT INTO public.tools_admin_audit(actor_id,action,record_id) VALUES ($1,$2,$3)`,
+      `INSERT INTO moderation.audit(subject,action,reason,details) VALUES ($1,$2,'Tools operator calendar import',jsonb_build_object('record',$3::text))`,
       [actor, 'calendar_import_' + category, year ?? label],
     );
     await c.query('COMMIT');
@@ -105,7 +105,7 @@ export async function unpublish(pool: Pool, actor: string, id: string) {
     )
       v.missing();
     await c.query(
-      "INSERT INTO public.tools_admin_audit(actor_id,action,record_id) VALUES($1,'calendar_unpublish',$2)",
+      "INSERT INTO moderation.audit(subject,action,reason,details) VALUES($1,'calendar_unpublish','Tools operator unpublish',jsonb_build_object('record',$2::text))",
       [actor, id],
     );
     await c.query('COMMIT');
