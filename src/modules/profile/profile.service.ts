@@ -3,13 +3,43 @@ import { HttpError } from '../../shared/http-error.js';
 import { normalizeAvatar } from './profile.avatar.js';
 import { ProfileRepository, unavailable } from './profile.repository.js';
 import type { MemberQuery } from './profile.types.js';
+import type { AcademicGateway } from '../../integrations/sis/sis.academics.js';
+import { savedAcademicSummary } from './profile.academics.js';
 
 export class ProfileService {
   private readonly hydration = new Map<string, Promise<void>>();
   constructor(
     private readonly repository: ProfileRepository,
     private readonly sis: SisGateway,
+    private readonly academicSource?: AcademicGateway,
   ) {}
+  async academics(user: AppUser) {
+    const profile = await this.repository.own(user.id);
+    if (!profile) unavailable();
+    const empty = savedAcademicSummary(profile);
+    if (!this.academicSource?.results) return empty;
+    return (
+      (await this.repository.academics(user.id)) ?? {
+        availability: 'empty',
+        reason: 'NOT_IMPORTED',
+        source: 'sis',
+        syncedAt: null,
+        summary: null,
+      }
+    );
+  }
+  async syncAcademics(user: AppUser) {
+    await this.academics(user);
+    if (!this.academicSource?.results)
+      throw new HttpError(
+        503,
+        'ACADEMICS_UNAVAILABLE',
+        'University academic information could not be refreshed.',
+      );
+    const payload = await this.academicSource?.results(user.sisUserId);
+    await this.repository.saveAcademics(user.id, payload);
+    return payload;
+  }
   async own(user: AppUser) {
     let profile = await this.repository.own(user.id);
     if (!profile) {

@@ -51,6 +51,12 @@ test('marketplace integration in a newly generated isolated PostgreSQL 18 databa
     '0001_authentication.sql',
     '0002_marketplace.sql',
     '0003_user_profile.sql',
+    '0004_tasks.sql',
+    '0005_notes.sql',
+    '0006_lost_found.sql',
+    '0007_calendar.sql',
+    '0008_scheduler.sql',
+    '0009_academic_profile_cache.sql',
   ]);
   assert.deepEqual(await runMigrations(pool), []);
   assert.equal(

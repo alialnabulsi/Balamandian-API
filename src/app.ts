@@ -1,3 +1,7 @@
+import type { SchedulerService } from './modules/scheduler/scheduler.service.js';
+import { createSchedulerRouter } from './modules/scheduler/scheduler.routes.js';
+import type { CalendarService } from './modules/calendar/calendar.service.js';
+import { createCalendarRouter } from './modules/calendar/calendar.routes.js';
 import express, { type ErrorRequestHandler } from 'express';
 
 import { createAuthRouter } from './modules/auth/auth.routes.js';
@@ -7,6 +11,13 @@ import type { MarketplaceService } from './modules/marketplace/marketplace.servi
 import { HttpError } from './shared/http-error.js';
 import { createProfileRouter } from './modules/profile/profile.routes.js';
 import type { ProfileService } from './modules/profile/profile.service.js';
+import { createTaskRouter } from './modules/tasks/tasks.routes.js';
+import type { TaskService } from './modules/tasks/tasks.service.js';
+import type { NotesService } from './modules/notes/notes.service.js';
+import { createNotesRouter } from './modules/notes/notes.routes.js';
+
+import type { LostFoundService } from './modules/lost-found/lost-found.service.js';
+import { createLostFoundRouter } from './modules/lost-found/lost-found.routes.js';
 
 const errorHandler: ErrorRequestHandler = (
   error: unknown,
@@ -86,6 +97,11 @@ export function createApp(
   authService: AuthService,
   marketplaceService: MarketplaceService,
   profileService?: ProfileService,
+  taskService?: TaskService,
+  notesService?: NotesService,
+  lostFoundService?: LostFoundService,
+  calendarService?: CalendarService,
+  schedulerService?: SchedulerService,
 ) {
   const app = express();
 
@@ -103,7 +119,26 @@ export function createApp(
     response.json({ status: 'ok' });
   });
 
+  if (lostFoundService)
+    app.use(
+      '/api/v1/lost-found',
+      createLostFoundRouter(lostFoundService, authService),
+    );
+  if (calendarService)
+    app.use(
+      '/api/v1/calendar',
+      createCalendarRouter(calendarService, authService),
+    );
+  if (schedulerService)
+    app.use(
+      '/api/v1/scheduler',
+      createSchedulerRouter(schedulerService, authService),
+    );
   app.use('/api/v1/auth', createAuthRouter(authService));
+  if (notesService)
+    app.use('/api/v1/notes', createNotesRouter(notesService, authService));
+  if (taskService)
+    app.use('/api/v1/tasks', createTaskRouter(taskService, authService));
   if (profileService)
     app.use('/api/v1', createProfileRouter(profileService, authService));
   app.use(

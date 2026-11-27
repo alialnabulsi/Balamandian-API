@@ -1,11 +1,18 @@
 # SQL migrations
 
+`0005_notes.sql` adds private folders, revisioned notes and binary attachments.
+Existing applied SQL/checksums remain unchanged. See [Notes](../../docs/notes.md).
+
 The feature migrations currently begin with `0001_authentication.sql`, containing
 application users, pending registrations and opaque bearer sessions, followed by
 `0002_marketplace.sql`, containing marketplace categories, places, images,
 opening hours, favorites, ratings and place posts. Use unique, positive,
 four-digit versions and lowercase snake_case descriptions. Gaps are allowed. Only
 `.sql` files are executed.
+
+`0003_user_profile.sql` adds institutional profile snapshots, avatars and follows.
+`0004_tasks.sql` adds private account-owned planner tasks and their owner/order
+index. These are forward-only additions; versions 0001–0003 remain unchanged.
 
 Run `npm run db:migrate` explicitly from the repository root with PostgreSQL 18
 and migration-role credentials in the environment. Never run migrations implicitly
@@ -49,3 +56,7 @@ databases, roles, or grants. Both commands use the same validated configuration;
 override `PGUSER` and `PGPASSWORD` in the migration process, rather than committing
 credentials. For a reviewed longer migration, raise `DB_STATEMENT_TIMEOUT_MS`
 for that invocation (maximum 120000); do not disable timeouts.
+
+- `0006_lost_found.sql`: private reports/uploads and transactional pending OSA events.
+- `0007_calendar.sql`: published/private events, owner reminder opt-ins, trusted-operation audit and verified 2026-2027 date seed.
+- `0008_scheduler.sql`: authoritative semester configuration, versioned academic caches and private proposals. No academic fixtures are seeded.

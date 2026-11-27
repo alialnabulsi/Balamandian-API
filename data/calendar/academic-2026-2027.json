@@ -1,0 +1,367 @@
+{
+  "academicYear": "2026-2027",
+  "sourceUrl": "https://www.balamand.edu.lb/Style%20Library/PDFs/AcademicCalendar/AcademicCalendar26-27.pdf",
+  "sourceLabel": "University of Balamand student calendar 2026-2027",
+  "events": [
+    {
+      "key": "uob-2026-2027-00",
+      "title": "Medicine I/II pre-registration",
+      "start": "2026-08-03",
+      "end": "2026-08-04",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-01",
+      "title": "Medicine I/II year starts",
+      "start": "2026-08-17",
+      "end": "2026-08-18",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-02",
+      "title": "New student registration - Fall",
+      "start": "2026-08-19",
+      "end": "2026-08-22",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-03",
+      "title": "Late registration - Fall",
+      "start": "2026-08-24",
+      "end": "2026-08-29",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-04",
+      "title": "Prophet birthday holiday",
+      "start": "2026-08-25",
+      "end": "2026-08-26",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-05",
+      "title": "Fall classes start",
+      "start": "2026-08-26",
+      "end": "2026-08-27",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-06",
+      "title": "Fall add/drop",
+      "start": "2026-08-26",
+      "end": "2026-08-29",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-07",
+      "title": "Independence holiday",
+      "start": "2026-11-22",
+      "end": "2026-11-23",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-08",
+      "title": "Fall withdrawal deadline",
+      "start": "2026-11-27",
+      "end": "2026-11-28",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-09",
+      "title": "Spring pre-registration",
+      "start": "2026-11-30",
+      "end": "2026-12-05",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-10",
+      "title": "Fall reading days",
+      "start": "2026-12-08",
+      "end": "2026-12-10",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-11",
+      "title": "Fall exams",
+      "start": "2026-12-10",
+      "end": "2026-12-19",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-12",
+      "title": "Winter vacation",
+      "start": "2026-12-23",
+      "end": "2027-01-06",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-13",
+      "title": "Armenian Christmas holiday",
+      "start": "2027-01-06",
+      "end": "2027-01-07",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-14",
+      "title": "Spring late registration",
+      "start": "2027-01-11",
+      "end": "2027-01-16",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-15",
+      "title": "Spring classes start",
+      "start": "2027-01-13",
+      "end": "2027-01-14",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-16",
+      "title": "Spring add/drop",
+      "start": "2027-01-13",
+      "end": "2027-01-16",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-17",
+      "title": "Saint Maroun holiday",
+      "start": "2027-02-09",
+      "end": "2027-02-10",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-18",
+      "title": "Fitr holiday",
+      "start": "2027-03-09",
+      "end": "2027-03-12",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-19",
+      "title": "Annunciation holiday",
+      "start": "2027-03-25",
+      "end": "2027-03-26",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-20",
+      "title": "Western Easter holiday",
+      "start": "2027-03-25",
+      "end": "2027-03-30",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-21",
+      "title": "Medicine III/IV pre-registration",
+      "start": "2027-04-19",
+      "end": "2027-04-20",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-22",
+      "title": "Orthodox Easter holiday",
+      "start": "2027-04-29",
+      "end": "2027-05-04",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-23",
+      "title": "Labour holiday",
+      "start": "2027-05-01",
+      "end": "2027-05-02",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-24",
+      "title": "Summer pre-registration",
+      "start": "2027-05-04",
+      "end": "2027-05-07",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-25",
+      "title": "Spring withdrawal deadline",
+      "start": "2027-05-07",
+      "end": "2027-05-08",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-26",
+      "title": "Medicine III/IV year starts",
+      "start": "2027-05-10",
+      "end": "2027-05-11",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-27",
+      "title": "Fall pre-registration",
+      "start": "2027-05-10",
+      "end": "2027-05-15",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-28",
+      "title": "Adha holiday",
+      "start": "2027-05-16",
+      "end": "2027-05-19",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-29",
+      "title": "Spring reading days",
+      "start": "2027-05-19",
+      "end": "2027-05-21",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-30",
+      "title": "Spring exams",
+      "start": "2027-05-21",
+      "end": "2027-06-01",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-31",
+      "title": "Islamic New Year holiday",
+      "start": "2027-06-05",
+      "end": "2027-06-06",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-32",
+      "title": "Summer late registration",
+      "start": "2027-06-07",
+      "end": "2027-06-12",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-33",
+      "title": "Summer classes start",
+      "start": "2027-06-07",
+      "end": "2027-06-08",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-34",
+      "title": "Summer add/drop",
+      "start": "2027-06-09",
+      "end": "2027-06-12",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-35",
+      "title": "Ashoura holiday",
+      "start": "2027-06-14",
+      "end": "2027-06-15",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-36",
+      "title": "Summer withdrawal deadline",
+      "start": "2027-07-19",
+      "end": "2027-07-20",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-37",
+      "title": "Summer reading day",
+      "start": "2027-07-28",
+      "end": "2027-07-29",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-38",
+      "title": "Summer exams (year label requires confirmation)",
+      "start": "2027-07-29",
+      "end": "2027-08-01",
+      "allDay": true,
+      "details": "Dates apply to faculties other than Medicine unless identified. Lunar holidays are provisional. Source printed Summer 2026 against July 2027 dates; confirm that exam label with the university."
+    },
+    {
+      "key": "uob-2026-2027-39",
+      "title": "Medicine I/II pre-registration",
+      "start": "2027-08-02",
+      "end": "2027-08-03",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-40",
+      "title": "Prophet birthday holiday",
+      "start": "2027-08-14",
+      "end": "2027-08-15",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-41",
+      "title": "Assumption holiday",
+      "start": "2027-08-15",
+      "end": "2027-08-16",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-42",
+      "title": "Medicine I/II year starts",
+      "start": "2027-08-16",
+      "end": "2027-08-17",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-43",
+      "title": "New student registration - Fall",
+      "start": "2027-08-18",
+      "end": "2027-08-21",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    },
+    {
+      "key": "uob-2026-2027-44",
+      "title": "Fall late registration",
+      "start": "2027-08-23",
+      "end": "2027-08-28",
+      "allDay": true,
+      "details": "Faculties other than Medicine unless identified. Lunar holidays remain subject to moon sighting."
+    }
+  ]
+}

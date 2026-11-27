@@ -6,8 +6,16 @@ monolith. SIS owns institutional passwords/data; this API owns verified
 application accounts, OTP registration and sessions. No application password exists.
 
 Authentication, profiles/social identity and the authenticated marketplace are implemented.
+The private To-do Planner backend now provides student/advisor-owned task CRUD.
+My Notes adds private nested folders, revisioned documents, editable ink and
+authenticated binary attachments. See [Notes](docs/notes.md) for the contract,
+limits, atomic rehoming, revision conflicts and cleanup.
+See [the tasks API contract](docs/tasks.md) for schema, access policy, request
+limits, deterministic pagination and global completion progress.
 See [profiles](docs/profile.md) for identity ownership, avatars, follows, all eleven
 new endpoint contracts, username policy, legacy hydration and database synchronization.
+See [academic results](docs/academics.md) for the student-only saved read,
+GPA integration, real SIS import and the private profile cache. The user-approved reader uses existing SIS records without changing SIS-API.
 See the
 [marketplace contract](docs/marketplace.md) for categories, place search/details,
 news/advertisements, favorites and ratings. Real SIS verification and Resend email submission require
@@ -65,6 +73,8 @@ delivery. Ctrl+C or SIGINT/SIGTERM drains HTTP and ends the pool within
 the existing ten-second deadline.
 
 ## Configuration
+
+`SIS_DATABASE_URL` optionally configures the user-approved read-only academic reader. Keep it private in this backend only; see [academic data](docs/academics.md). Authentication/member identity continues through the existing SIS HTTP API.
 
 | Variable                             | Default                        | Purpose                                                                |
 | ------------------------------------ | ------------------------------ | ---------------------------------------------------------------------- |
@@ -137,7 +147,9 @@ node --env-file-if-exists=.env --test test/integration/*.test.js
 Tests never use deployed SIS or send real email. Real PostgreSQL tests cover all
 authentication flows, OTP expiry/limits/replay/resend/concurrency, rollback, email
 failure/in-flight delivery, account status and session restoration/expiry/logout.
-They apply all three real migrations and verify an idempotent repeat. Marketplace tests
+They apply all four real migrations and verify an idempotent repeat. Tasks tests
+also verify upgrade from 0001–0003, persistence, statuses and two-user isolation.
+Marketplace tests
 cover user ownership, scheduling, ordering, search and concurrent mutations using
 dedicated fictional fixtures; no development seed data is required.
 
@@ -170,3 +182,9 @@ No forced major override is applied. Keep lint patterns trusted and review
 compatible upstream fixes when maintaining that stack.
 
 Keep work uncommitted on `dev`; do not commit or push unless instructed.
+
+## Remaining campus tools
+
+See [Lost & Found](docs/lost-found.md), [Calendar/reminders](docs/calendar.md),
+and [Schedule/SIS capability audit](docs/scheduler.md) for APIs, forward migrations,
+trusted operator configuration, real delivery mechanisms and external blockers.

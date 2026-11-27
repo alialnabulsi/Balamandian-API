@@ -1,3 +1,14 @@
+import { SchedulerService } from './modules/scheduler/scheduler.service.js';
+import { SchedulerRepository } from './modules/scheduler/scheduler.repository.js';
+import {
+  SisAcademicsAdapter,
+  createSisAcademicPool,
+} from './integrations/sis/sis.academics.js';
+import { SisScheduleAdapter } from './integrations/sis/sis.schedule.js';
+import { CalendarService } from './modules/calendar/calendar.service.js';
+import { CalendarRepository } from './modules/calendar/calendar.repository.js';
+import { LostFoundService } from './modules/lost-found/lost-found.service.js';
+import { LostFoundRepository } from './modules/lost-found/lost-found.repository.js';
 import { createServer } from 'node:http';
 import process from 'node:process';
 
@@ -8,6 +19,8 @@ import { readServerConfig } from './config/server.js';
 import { createAuthDependencies } from './modules/auth/auth.composition.js';
 import { createMarketplaceDependencies } from './modules/marketplace/marketplace.composition.js';
 import { createProfileDependencies } from './modules/profile/profile.composition.js';
+import { createTaskDependencies } from './modules/tasks/tasks.composition.js';
+import { createNotesDependencies } from './modules/notes/notes.composition.js';
 import { SisAdapter } from './integrations/sis/sis.adapter.js';
 import { createDatabasePool, verifyDatabase } from './shared/database/pool.js';
 
@@ -15,12 +28,33 @@ async function startServer() {
   const { host, port } = readServerConfig();
   const authConfig = readAuthConfig();
   const pool = createDatabasePool(readDatabaseConfig());
+  const sisPool = createSisAcademicPool();
+  const academics = new SisAcademicsAdapter(sisPool);
   const auth = createAuthDependencies(pool, authConfig);
   const marketplace = createMarketplaceDependencies(pool);
-  const profile = createProfileDependencies(pool, new SisAdapter(authConfig));
+  const profile = createProfileDependencies(
+    pool,
+    new SisAdapter(authConfig),
+    academics,
+  );
+  const tasks = createTaskDependencies(pool, profile.service);
+  const notes = createNotesDependencies(pool, profile.service);
   const server = createServer(
     { headersTimeout: 10_000, requestTimeout: 30_000 },
-    createApp(auth.service, marketplace.service, profile.service),
+    createApp(
+      auth.service,
+      marketplace.service,
+      profile.service,
+      tasks.service,
+      notes.service,
+      new LostFoundService(new LostFoundRepository(pool), profile.service),
+      new CalendarService(new CalendarRepository(pool), profile.service),
+      new SchedulerService(
+        new SchedulerRepository(pool),
+        profile.service,
+        new SisScheduleAdapter(academics, sisPool !== null),
+      ),
+    ),
   );
   let shutdownPromise: Promise<void> | undefined;
 
@@ -52,7 +86,7 @@ async function startServer() {
             resolve();
           });
         });
-        await pool.end();
+        await Promise.all([pool.end(), sisPool?.end()]);
         console.info('HTTP server and database pool stopped.');
       } catch {
         console.error('Database pool shutdown failed.');

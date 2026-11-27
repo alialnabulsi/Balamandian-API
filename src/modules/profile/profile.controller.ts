@@ -5,6 +5,19 @@ import * as validate from './profile.validators.js';
 
 export class ProfileController {
   constructor(private readonly service: ProfileService) {}
+  syncAcademics: RequestHandler = async (_q, res) => {
+    res.json({
+      data: await this.service.syncAcademics(
+        authenticatedSession(res.locals).user,
+      ),
+    });
+  };
+  academics: RequestHandler = async (req, res) => {
+    validate.query(req.query);
+    res.json({
+      data: await this.service.academics(authenticatedSession(res.locals).user),
+    });
+  };
   own: RequestHandler = async (req, res) => {
     validate.query(req.query);
     res.json({
