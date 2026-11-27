@@ -61,7 +61,7 @@ test(
       '0005_community_visibility.sql',
       '0006_community_notification_dedup.sql',
       '0007_messaging.sql',
-      '0008_messaging_receipts.sql',
+      '0010_platform_moderation.sql',
     ]);
     assert.deepEqual(await runMigrations(pool), []);
     const sis = {

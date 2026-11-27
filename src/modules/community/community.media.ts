@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import {
   DeleteObjectCommand,
   GetObjectCommand,
@@ -13,7 +14,7 @@ export const mediaTypes = ['image/jpeg', 'image/png', 'image/webp'];
 export const maxUpload = 8_000_000;
 
 interface ObjectStorage {
-  put(key: string, bytes: Buffer): Promise<void>;
+  put(key: string, bytes: Buffer, type?: string): Promise<void>;
   get(key: string): Promise<Buffer>;
   remove(key: string): Promise<void>;
 }
@@ -52,13 +53,13 @@ export function configuredStorage(
     },
   });
   return {
-    async put(key, bytes) {
+    async put(key, bytes, type = 'image/webp') {
       await s3.send(
         new PutObjectCommand({
           Bucket: R2_BUCKET,
           Key: key,
           Body: bytes,
-          ContentType: 'image/webp',
+          ContentType: type,
         }),
         { abortSignal: AbortSignal.timeout(10_000) },
       );
@@ -123,6 +124,37 @@ export class CommunityMedia {
     private readonly pool: Pool,
     private readonly objects?: ObjectStorage,
   ) {}
+
+  async storeDocument(bytes: Buffer, mime: string) {
+    if (!this.objects) return { key: null, bytes };
+    const key = `academic/${randomUUID()}`;
+    await this.objects.put(key, bytes, mime);
+    return { key, bytes: null };
+  }
+
+  async readDocument(key: string) {
+    if (!this.objects)
+      throw new HttpError(
+        503,
+        'MEDIA_UNAVAILABLE',
+        'Document storage is temporarily unavailable.',
+      );
+    try {
+      return await this.objects.get(key);
+    } catch {
+      throw new HttpError(
+        503,
+        'MEDIA_UNAVAILABLE',
+        'Document storage is temporarily unavailable.',
+      );
+    }
+  }
+
+  async removeDocument(key: string) {
+    if (!this.objects)
+      throw new Error('Object storage is required to remove this document.');
+    await this.objects.remove(key);
+  }
 
   async upload(owner: string, bytes: Buffer, type: string) {
     if (this.active >= 3)
@@ -205,7 +237,8 @@ export class CommunityMedia {
         (num_nonnulls(m.entry_id,m.chat_message_id,m.chat_group_id)=0 AND m.owner_id=$1)
         OR public.community_entry_visible($1,e,true)
         OR (msg.deleted_at IS NULL AND public.chat_message_visible($1,msg))
-        OR public.chat_thread_visible($1,grp))`;
+        OR public.chat_thread_visible($1,grp)
+        OR (grp.kind IN ('channel','study') AND grp.closed_at IS NULL))`;
     const access = await this.pool.query<{
       provider: string;
       content: Buffer | null;
@@ -251,7 +284,7 @@ export class CommunityMedia {
           LEFT JOIN public.chat_conversation grp ON grp.id=media.chat_group_id
           WHERE (msg.deleted_at < now()-interval '24 hours' OR grp.closed_at < now()-interval '24 hours')
           AND NOT EXISTS(SELECT 1 FROM public.community_report r
-            WHERE ((r.target_kind='message' AND r.target_id=msg.id) OR (r.target_kind='group' AND r.target_id=grp.id))
+            WHERE ((r.target_kind IN ('message','announcement') AND r.target_id=msg.id) OR (r.target_kind IN ('group','study','channel') AND r.target_id=grp.id))
               AND r.state IN ('pending','reviewing') AND r.created_at>now()-interval '30 days') LIMIT 100)`);
       const rows = await this.pool.query<{
         id: string;

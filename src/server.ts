@@ -20,6 +20,8 @@ import { CommunityNotifications } from './modules/community/community.notificati
 import { MessagingRepository } from './modules/messaging/messaging.repository.js';
 import { MessagingGroups } from './modules/messaging/messaging.groups.js';
 import { MessagingPresence } from './modules/messaging/messaging.presence.js';
+import { AcademicSpaces } from './modules/academic/academic.spaces.js';
+import { AcademicItems } from './modules/academic/academic.items.js';
 
 async function startServer() {
   const { host, port } = readServerConfig();
@@ -29,6 +31,7 @@ async function startServer() {
   const marketplace = createMarketplaceDependencies(pool);
   const profile = createProfileDependencies(pool, new SisAdapter(authConfig));
   const media = new CommunityMedia(pool, configuredStorage());
+  const academics = new AcademicItems(pool, media);
   const listenerPool = createDatabasePool({ ...readDatabaseConfig(), max: 1 });
   const notifications = new CommunityNotifications(pool, listenerPool);
   const community = {
@@ -45,6 +48,7 @@ async function startServer() {
       groups: new MessagingGroups(pool),
       presence: new MessagingPresence(),
       signals: notifications,
+      academic: { spaces: new AcademicSpaces(pool), items: academics },
     }),
   );
   let shutdownPromise: Promise<void> | undefined;
@@ -120,6 +124,9 @@ async function startServer() {
         void media
           .cleanup()
           .catch(() => console.error('Community media cleanup will retry.'));
+        void academics
+          .maintain()
+          .catch(() => console.error('Academic item maintenance will retry.'));
       }, 60_000);
       cleanup.unref();
       server.listen(port, host);

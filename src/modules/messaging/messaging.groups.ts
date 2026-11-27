@@ -104,8 +104,13 @@ export class MessagingGroups {
   async configure(actor: string, id: string, info: GroupInfo) {
     return transaction(this.pool, async (db) => {
       const access = await lockThread(db, actor, id);
-      if (access.kind !== 'group' || !permitted(access, access.edit_policy))
+      if (access.kind === 'direct' || !permitted(access, access.edit_policy))
         restricted('You cannot edit group information.');
+      if (
+        (access.kind === 'group' && info.sendPolicy === 'locked') ||
+        (access.kind === 'channel' && info.editPolicy === 'members')
+      )
+        restricted('That policy is unavailable for this conversation.');
       if (
         access.role === 'member' &&
         [
@@ -196,7 +201,12 @@ export class MessagingGroups {
   ) {
     return transaction(this.pool, async (db) => {
       const access = await lockThread(db, actor, id);
-      if (access.kind !== 'group') missing();
+      if (access.kind === 'direct') missing();
+      if (
+        access.kind === 'channel' &&
+        ['transfer', 'admin', 'member', 'close'].includes(action)
+      )
+        restricted('Official roles are managed by a platform operator.');
       if (action === 'close') {
         if (access.role !== 'owner')
           restricted('Only the owner can close this group.');
@@ -267,11 +277,13 @@ export class MessagingGroups {
         )
           restricted('You cannot remove that member.');
         await db.query(
-          "UPDATE public.chat_member SET state='left',role='member' WHERE conversation_id=$1 AND user_id=$2",
-          [id, target],
+          `UPDATE public.chat_member SET state='left',role='member',
+           removed_at=CASE WHEN $3 AND $4 THEN clock_timestamp() ELSE removed_at END
+           WHERE conversation_id=$1 AND user_id=$2`,
+          [id, target, access.kind !== 'group', action === 'remove'],
         );
         if (other.state === 'active')
-          event = `${await name(db, target)} ${action === 'leave' ? 'left the group' : 'was removed'}`;
+          event = `${await name(db, target)} ${action === 'leave' ? 'left the conversation' : 'was removed'}`;
         await db.query("SELECT pg_notify('community_inbox',$1)", [target]);
       }
       if (event) await appendEvent(db, id, event);

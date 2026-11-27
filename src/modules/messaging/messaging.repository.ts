@@ -7,12 +7,14 @@ import {
   transaction,
 } from '../community/community.shared.js';
 import {
+  academicSpace,
   lockThread,
   mayContact,
   notifyChat,
   permitted,
   restricted,
   touchThread,
+  type ChatSection,
   type ThreadAccess,
 } from './messaging.policy.js';
 import { MessagingQueries } from './messaging.queries.js';
@@ -24,6 +26,7 @@ export interface MessageInput {
   referenceId: string | null;
   referenceKind: 'post' | 'story' | null;
   forwardId: string | null;
+  section?: ChatSection;
 }
 
 type VisibleMessage = {
@@ -34,6 +37,7 @@ type VisibleMessage = {
   reference_kind: 'post' | 'story' | null;
   deleted_at: Date | null;
   system_event: string | null;
+  section: ChatSection;
   created_at: Date;
 };
 
@@ -171,8 +175,19 @@ export class MessagingRepository {
         [id, thread, viewer, hash],
       );
       if (previous.rowCount) return;
-      if (!permitted(access, access.send_policy))
-        restricted('Only group administrators can send messages.');
+      const section = input.section ?? 'discussion';
+      if (section === 'announcement') {
+        if (!academicSpace(access.kind) || access.role === 'member')
+          restricted(
+            'Only academic space administrators can publish announcements.',
+          );
+      } else if (!permitted(access, access.send_policy)) {
+        restricted(
+          access.send_policy === 'locked'
+            ? 'Discussion is locked.'
+            : 'Only administrators can send messages.',
+        );
+      }
       if (access.request_state === 'pending') {
         if (
           !peer ||
@@ -194,7 +209,11 @@ export class MessagingRepository {
       let kind = input.referenceKind;
       if (input.replyId) {
         const parent = await visibleMessage(db, viewer, input.replyId, thread);
-        if (parent.deleted_at || parent.system_event)
+        if (
+          parent.deleted_at ||
+          parent.system_event ||
+          parent.section !== section
+        )
           invalid('That message is unavailable.');
       }
       if (input.forwardId) {
@@ -229,8 +248,8 @@ export class MessagingRepository {
       );
       const seq = allocation.rows[0]!.seq;
       const added = await db.query(
-        `INSERT INTO public.chat_message(id,conversation_id,seq,sender_id,body,reply_id,reference_id,reference_kind,forwarded,payload_hash)
-        VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT(id) DO NOTHING RETURNING id`,
+        `INSERT INTO public.chat_message(id,conversation_id,seq,sender_id,body,reply_id,reference_id,reference_kind,forwarded,payload_hash,section)
+        VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) ON CONFLICT(id) DO NOTHING RETURNING id`,
         [
           id,
           thread,
@@ -242,6 +261,7 @@ export class MessagingRepository {
           kind,
           input.forwardId !== null,
           hash,
+          section,
         ],
       );
       if (!added.rowCount)
@@ -254,13 +274,14 @@ export class MessagingRepository {
       const alerts = await db.query<{ user_id: string; kind: string }>(
         `SELECT m.user_id,CASE
           WHEN $7 THEN 'message_request'
+          WHEN $8 THEN 'academic_announcement'
           WHEN p.username=ANY($3::text[]) THEN 'chat_mention'
           WHEN m.user_id=(SELECT sender_id FROM public.chat_message WHERE id=$4) THEN 'chat_reply'
           WHEN $5='story' THEN 'story_reply' WHEN $5='post' THEN 'shared_post'
           ELSE 'direct_message' END AS kind
         FROM public.chat_member m JOIN public.user_profile p ON p.user_id=m.user_id
         WHERE m.conversation_id=$1 AND m.user_id<>$2 AND m.state='active' AND
-          ($6 OR $7 OR $5::text IS NOT NULL OR p.username=ANY($3::text[]) OR m.user_id=(SELECT sender_id FROM public.chat_message WHERE id=$4))`,
+          ($6 OR $7 OR $8 OR $5::text IS NOT NULL OR p.username=ANY($3::text[]) OR m.user_id=(SELECT sender_id FROM public.chat_message WHERE id=$4))`,
         [
           thread,
           viewer,
@@ -273,6 +294,7 @@ export class MessagingRepository {
           kind,
           Boolean(peer),
           access.request_state === 'pending',
+          section === 'announcement',
         ],
       );
       for (const alert of alerts.rows)
@@ -344,6 +366,7 @@ export class MessagingRepository {
     seq: string,
     read: boolean,
     messages: string[],
+    section: ChatSection = 'discussion',
   ) {
     return transaction(this.pool, async (db) => {
       const access = await lockThread(db, viewer, thread);
@@ -356,17 +379,25 @@ export class MessagingRepository {
         `INSERT INTO public.chat_receipt(conversation_id,message_id,user_id,read_at)
         SELECT m.conversation_id,m.id,$1,CASE WHEN $5 THEN clock_timestamp() END
         FROM public.chat_message m WHERE m.conversation_id=$2 AND m.id=ANY($3::uuid[]) AND m.seq<=$4
-          AND m.sender_id<>$1 AND m.deleted_at IS NULL AND public.chat_message_visible($1,m)
+          AND m.sender_id<>$1 AND m.deleted_at IS NULL AND public.chat_message_visible($1,m) AND m.section=$6
         ON CONFLICT(message_id,user_id) DO UPDATE SET read_at=excluded.read_at
         WHERE chat_receipt.read_at IS NULL AND excluded.read_at IS NOT NULL`,
-        [viewer, thread, messages, seq, read],
+        [viewer, thread, messages, seq, read, section],
       );
-      const update = await db.query(
-        `UPDATE public.chat_member SET delivered_seq=greatest(delivered_seq,$3),read_seq=CASE WHEN $4 THEN greatest(read_seq,$3) ELSE read_seq END,
+      const update =
+        section === 'announcement'
+          ? await db.query(
+              `UPDATE public.chat_member SET announcement_read_seq=greatest(announcement_read_seq,$3)
+            WHERE conversation_id=$2 AND user_id=$1 AND announcement_read_seq<$3 AND $4
+            AND EXISTS(SELECT 1 FROM public.chat_message WHERE conversation_id=$2 AND seq=$3 AND section='announcement' AND public.chat_message_visible($1,chat_message))`,
+              [viewer, thread, seq, read],
+            )
+          : await db.query(
+              `UPDATE public.chat_member SET delivered_seq=greatest(delivered_seq,$3),read_seq=CASE WHEN $4 THEN greatest(read_seq,$3) ELSE read_seq END,
          marked_unread=CASE WHEN $4 THEN false ELSE marked_unread END
          WHERE conversation_id=$1 AND user_id=$2 AND (delivered_seq<$3 OR ($4 AND (read_seq<$3 OR marked_unread)))`,
-        [thread, viewer, seq, read],
-      );
+              [thread, viewer, seq, read],
+            );
       if (update.rowCount || receipts.rowCount) await touchThread(db, thread);
       return { ok: true };
     });
@@ -389,9 +420,17 @@ export class MessagingRepository {
         missing();
       if (action !== 'hide' && access.request_state !== 'accepted')
         restricted('Accept the conversation first.');
+      const announcementAdmin =
+        message.section === 'announcement' && access.role !== 'member';
+      if (
+        message.section === 'announcement' &&
+        ['edit', 'delete', 'pin'].includes(action) &&
+        !announcementAdmin
+      )
+        restricted('Only administrators can manage announcements.');
       switch (action) {
         case 'edit':
-          if (!editable)
+          if (!editable && !announcementAdmin)
             restricted('You can edit your messages within 15 minutes.');
           await db.query(
             'UPDATE public.chat_message SET body=$2,edited_at=clock_timestamp() WHERE id=$1',
@@ -401,11 +440,7 @@ export class MessagingRepository {
         case 'delete':
           if (
             !editable &&
-            !(
-              access.kind === 'group' &&
-              permitted(access, access.pin_policy) &&
-              access.role !== 'member'
-            )
+            !(access.kind !== 'direct' && access.role !== 'member')
           )
             restricted(
               'You can remove your messages for everyone within 15 minutes.',
@@ -435,7 +470,10 @@ export class MessagingRepository {
             );
           break;
         case 'pin':
-          if (access.kind !== 'group' || !permitted(access, access.pin_policy))
+          if (
+            !announcementAdmin &&
+            (access.kind === 'direct' || !permitted(access, access.pin_policy))
+          )
             restricted('You cannot pin group messages.');
           await db.query(
             'UPDATE public.chat_message SET pinned=$2 WHERE id=$1',
@@ -451,7 +489,16 @@ export class MessagingRepository {
   async report(
     viewer: string,
     thread: string,
-    kind: 'message' | 'group' | 'message_request' | 'group_invitation',
+    kind:
+      | 'message'
+      | 'group'
+      | 'message_request'
+      | 'group_invitation'
+      | 'channel'
+      | 'study'
+      | 'announcement'
+      | 'academic_resource'
+      | 'academic_item',
     subject: string | null,
     category: string,
     explanation: string,
@@ -468,14 +515,15 @@ export class MessagingRepository {
       } else {
         const access = await lockThread(db, viewer, thread);
         if (
-          (kind === 'group' && access.kind !== 'group') ||
+          (['group', 'channel', 'study'].includes(kind) &&
+            kind !== access.kind) ||
           (kind === 'message_request' &&
             (access.request_state !== 'pending' ||
               access.initiator_id === viewer))
         )
           missing();
         evidence = { thread, kind: access.kind };
-        if (kind === 'group') {
+        if (kind === 'group' || kind === 'channel' || kind === 'study') {
           const details = await db.query<Record<string, unknown>>(
             `SELECT c.title,c.description,m.id AS image FROM public.chat_conversation c
             LEFT JOIN public.community_media m ON m.chat_group_id=c.id WHERE c.id=$1`,
@@ -483,9 +531,11 @@ export class MessagingRepository {
           );
           evidence = { ...evidence, ...details.rows[0] };
         }
-        if (kind === 'message') {
+        if (kind === 'message' || kind === 'announcement') {
           if (!subject) invalid();
           const message = await visibleMessage(db, viewer, subject, thread);
+          if (message.section === 'announcement') kind = 'announcement';
+          else if (kind === 'announcement') missing();
           if (message.deleted_at || message.system_event) missing();
           id = message.id;
           const imageIds = await db.query<{ id: string }>(
@@ -499,6 +549,22 @@ export class MessagingRepository {
             reference: message.reference_id,
             images: imageIds.rows.map((row) => row.id),
           };
+        }
+        if (kind === 'academic_resource' || kind === 'academic_item') {
+          if (access.kind !== 'study' || !subject) missing();
+          const item =
+            (
+              await db.query<Record<string, unknown> & { kind: string }>(
+                `SELECT kind,title,left(body,1500) AS body,author_id,filename
+            FROM public.academic_item WHERE id=$3 AND conversation_id=$2 AND deleted_at IS NULL
+              AND (author_id IS NULL OR public.community_member_visible($1,author_id))`,
+                [viewer, thread, subject],
+              )
+            ).rows[0] ?? missing();
+          kind =
+            item.kind === 'resource' ? 'academic_resource' : 'academic_item';
+          id = subject;
+          evidence = { thread, ...item };
         }
       }
       const result = await db.query<{ id: string }>(

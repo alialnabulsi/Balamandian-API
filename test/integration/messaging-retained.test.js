@@ -23,6 +23,9 @@ import { CommunityMedia } from '../../dist/modules/community/community.media.js'
 import { MessagingRepository } from '../../dist/modules/messaging/messaging.repository.js';
 import { MessagingGroups } from '../../dist/modules/messaging/messaging.groups.js';
 import { MessagingPresence } from '../../dist/modules/messaging/messaging.presence.js';
+import { AcademicSpaces } from '../../dist/modules/academic/academic.spaces.js';
+import { AcademicItems } from '../../dist/modules/academic/academic.items.js';
+import { syncCatalog } from '../../dist/modules/academic/academic.catalog.js';
 
 const { fetch } = globalThis;
 
@@ -55,7 +58,7 @@ test(
     });
     assert.equal(
       (await runMigrations(pool)).at(-1),
-      '0008_messaging_receipts.sql',
+      '0010_platform_moderation.sql',
     );
     assert.deepEqual(await runMigrations(pool), []);
     const sis = {
@@ -74,6 +77,7 @@ test(
     const repo = new MessagingRepository(pool);
     const community = new CommunityRepository(pool);
     const media = new CommunityMedia(pool);
+    const academics = new AcademicItems(pool, media);
     const social = new CommunitySocial(pool);
     server = createServer(
       createApp(
@@ -86,6 +90,7 @@ test(
           groups: new MessagingGroups(pool),
           presence: new MessagingPresence(),
           signals: notifications,
+          academic: { spaces: new AcademicSpaces(pool), items: academics },
         },
       ),
     );
@@ -147,7 +152,10 @@ test(
         status,
         `${method} ${path}: ${res.status === status ? '' : await res.text()}`,
       );
-      if (res.headers.get('content-type')?.startsWith('image/'))
+      if (
+        res.headers.has('content-disposition') ||
+        res.headers.get('content-type')?.startsWith('image/')
+      )
         return Buffer.from(await res.arrayBuffer());
       const json = await res.json();
       return status === 200 ? json.data : json.error;
@@ -176,6 +184,291 @@ test(
     const download = (who, id, status = 200) =>
       api(who, `media/${id}`, { prefix: 'community', status });
     let dm;
+
+    await t.test(
+      'official spaces use SIS catalog, public membership and distinct announcement authorization',
+      async () => {
+        const catalog = {
+          catalog: async (kind) => ({
+            next: null,
+            items:
+              kind === 'departments'
+                ? [
+                    {
+                      id: 42,
+                      code: 'CS',
+                      name: 'Computer Science',
+                      faculty: 'SCI',
+                    },
+                  ]
+                : [
+                    {
+                      code: 'CS201',
+                      name: 'Data Structures',
+                      departmentIds: [42],
+                    },
+                  ],
+          }),
+        };
+        assert.deepEqual(await syncCatalog(pool, catalog), {
+          departments: 1,
+          courses: 1,
+        });
+        await assert.rejects(
+          syncCatalog(pool, {
+            catalog: async () => ({ next: null, items: [] }),
+          }),
+        );
+        const courses = await api(aya, 'academic/courses?q=Computer');
+        assert.equal(courses.items[0].code, 'CS201');
+        const official = (
+          await pool.query(
+            "SELECT moderation.channel(42,'Computer Science','Official lab news','Provisioned test channel') AS id",
+          )
+        ).rows[0].id;
+        await pool.query(
+          "SELECT moderation.channel_role($1,$2,true,'Assign test publisher')",
+          [official, rami.id],
+        );
+        const visitor = await user('lecturer');
+        await pool.query(
+          "UPDATE public.user_profile SET roles=ARRAY['instructor'] WHERE user_id=$1",
+          [visitor.id],
+        );
+        const found = await api(
+          visitor,
+          'academic/spaces?kind=channel&q=Computer',
+        );
+        assert.equal(found.items[0].id, official);
+        assert.equal(found.items[0].audioEligible, false);
+        assert.equal(found.items[0].joined, false);
+        for (const path of [
+          'channel',
+          'channel_role',
+          'reports',
+          'decide',
+          'account',
+        ]) {
+          const response = await fetch(
+            `http://127.0.0.1:${server.address().port}/api/v1/moderation/${path}`,
+            {
+              method: path === 'reports' ? 'GET' : 'POST',
+              headers: { Authorization: `Bearer ${visitor.token}` },
+            },
+          );
+          assert.equal(response.status, 404);
+          await response.body?.cancel();
+        }
+        await api(visitor, `${c(official)}/messages`, { status: 404 });
+        assert.equal(
+          (await put(visitor, `academic/spaces/${official}/join`, {})).id,
+          official,
+        );
+        assert.equal((await api(visitor, c(official))).role, 'member');
+        await send(
+          visitor,
+          official,
+          { text: 'Cannot publish', section: 'announcement' },
+          randomUUID(),
+          403,
+        );
+        const announcement = await send(rami, official, {
+          text: 'Open lab at the library',
+          section: 'announcement',
+        });
+        assert.equal(
+          (await api(visitor, `${c(official)}/messages?section=announcement`))
+            .items[0].id,
+          announcement.id,
+        );
+        await patch(
+          visitor,
+          `${c(official)}/messages/${announcement.id}`,
+          { action: 'pin', value: true },
+          403,
+        );
+        await patch(rami, `${c(official)}/messages/${announcement.id}`, {
+          action: 'pin',
+          value: true,
+        });
+        const discussion = await send(visitor, official, {
+          text: 'Will there be a review?',
+        });
+        assert.deepEqual(
+          (
+            await api(rami, `${c(official)}/messages?section=discussion`)
+          ).items.map((v) => v.id),
+          [discussion.id],
+        );
+        await put(visitor, `${c(official)}/ack`, {
+          seq: announcement.seq,
+          read: true,
+          messages: [announcement.id],
+          section: 'announcement',
+        });
+        assert.equal(
+          (await api(visitor, c(official))).announcementReadSeq,
+          announcement.seq,
+        );
+        assert.equal((await api(visitor, c(official))).readSeq, '0');
+        await patch(rami, `groups/${official}`, { sendPolicy: 'locked' });
+        await send(
+          rami,
+          official,
+          { text: 'Locked for admins as well' },
+          randomUUID(),
+          403,
+        );
+        await send(rami, official, {
+          text: 'Announcement remains available',
+          section: 'announcement',
+        });
+        await put(
+          rami,
+          `groups/${official}/members/${visitor.id}`,
+          { action: 'admin' },
+          403,
+        );
+        await pool.query(
+          "SELECT moderation.channel_role($1,$2,false,'Revoke test publisher')",
+          [official, rami.id],
+        );
+        await send(
+          rami,
+          official,
+          { text: 'Revoked', section: 'announcement' },
+          randomUUID(),
+          403,
+        );
+        await put(visitor, `groups/${official}/members/${visitor.id}`, {
+          action: 'leave',
+        });
+        await api(visitor, `${c(official)}/messages`, { status: 404 });
+        const acl =
+          await pool.query(`SELECT count(*)::int AS grants FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
+        CROSS JOIN LATERAL aclexplode(p.proacl) acl WHERE n.nspname='moderation' AND acl.grantee=0`);
+        assert.equal(acl.rows[0].grants, 0);
+        const audit = await pool.query(
+          `SELECT action FROM moderation.audit WHERE subject=$1 AND operator=session_user`,
+          [official],
+        );
+        assert.ok(
+          audit.rows.some((row) => row.action === 'channel.configuration'),
+        );
+        assert.ok(audit.rows.some((row) => row.action === 'channel.role'));
+      },
+    );
+
+    await t.test(
+      'study entry policy, resource visibility, resolved questions and opt-in reminders',
+      async () => {
+        const room = randomUUID();
+        const viewer = await user('researcher');
+        await pool.query(
+          "UPDATE public.user_profile SET roles=ARRAY['staff'] WHERE user_id=$1",
+          [viewer.id],
+        );
+        const create = (member, id, course, status = 200) =>
+          put(
+            member,
+            `academic/rooms/${id}`,
+            { title: 'CS201 Lab', course, description: 'Study together' },
+            status,
+          );
+        await create(viewer, room, 'CS201', 403);
+        await create(aya, room, 'UNKNOWN', 400);
+        await create(aya, room, 'CS201');
+        await create(nour, randomUUID(), 'CS201');
+        const results = await api(
+          viewer,
+          'academic/spaces?kind=study&q=Computer%20Science',
+        );
+        assert.equal(results.items.length, 2);
+        const prefix = `academic/rooms/${room}`;
+        const resource = randomUUID();
+        const path = `${prefix}/resources/${resource}`;
+        const bytes = Buffer.from('Practice breadth-first search.');
+        await api(aya, `${path}?filename=Guide.txt`, {
+          method: 'PUT',
+          body: bytes,
+          type: 'text/plain',
+        });
+        await api(aya, `${path}?filename=Guide.txt`, {
+          method: 'PUT',
+          body: bytes,
+          type: 'text/plain',
+        });
+        await api(aya, `${prefix}/resources/${randomUUID()}?filename=Bad.pdf`, {
+          method: 'PUT',
+          body: bytes,
+          type: 'application/pdf',
+          status: 400,
+        });
+        await api(viewer, path, { status: 404 });
+        await put(viewer, `academic/spaces/${room}/join`, {});
+        assert.deepEqual(await api(viewer, path), bytes);
+        const question = randomUUID(),
+          answer = randomUUID(),
+          session = randomUUID();
+        await put(viewer, `${prefix}/items/${question}`, {
+          kind: 'question',
+          title: 'Graph traversal',
+          body: 'When should we mark a vertex visited?',
+        });
+        await put(aya, `${prefix}/items/${answer}`, {
+          kind: 'answer',
+          parent: question,
+          body: 'When it enters the queue.',
+        });
+        await patch(viewer, `${prefix}/items/${question}`, {
+          action: 'resolve',
+          value: answer,
+        });
+        const questions = await api(aya, `${prefix}/items?kind=question`);
+        assert.equal(questions.items[0].resolvedId, answer);
+        assert.equal(questions.items[0].answerCount, 1);
+        await put(aya, `${prefix}/items/${session}`, {
+          kind: 'session',
+          title: 'Review next assignment',
+          startsAt: new Date(Date.now() + 900000).toISOString(),
+        });
+        await patch(viewer, `${prefix}/items/${session}`, {
+          action: 'remind',
+          value: true,
+        });
+        await academics.maintain();
+        await academics.maintain();
+        const reminder = await pool.query(
+          "SELECT 1 FROM public.community_notification WHERE kind='academic_reminder' AND recipient_id=$1 AND conversation_id=$2",
+          [viewer.id, room],
+        );
+        assert.equal(reminder.rowCount, 1);
+        const report = await api(viewer, `${c(room)}/reports`, {
+          method: 'POST',
+          body: {
+            kind: 'academic_resource',
+            subject: resource,
+            category: 'other',
+            note: 'Review this fixture',
+          },
+        });
+        assert.ok(report.id);
+        await pool.query(
+          "SELECT moderation.decide($1,'remove','Retained test')",
+          [report.id],
+        );
+        await api(viewer, path, { status: 404 });
+        await put(aya, `groups/${room}/members/${viewer.id}`, {
+          action: 'remove',
+        });
+        await put(viewer, `academic/spaces/${room}/join`, {}, 403);
+        await pool.query(
+          "SELECT moderation.account($1,true,'Retained test account restriction')",
+          [viewer.id],
+        );
+        await api(viewer, 'academic/capabilities', { status: 401 });
+      },
+    );
 
     await t.test(
       'unique directs, privacy, requests, durable retry and ordered history',

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { Buffer } from 'node:buffer';
 import console from 'node:console';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
@@ -24,6 +25,8 @@ import { HttpError } from '../../dist/shared/http-error.js';
 import { MessagingRepository } from '../../dist/modules/messaging/messaging.repository.js';
 import { MessagingGroups } from '../../dist/modules/messaging/messaging.groups.js';
 import { MessagingPresence } from '../../dist/modules/messaging/messaging.presence.js';
+import { AcademicSpaces } from '../../dist/modules/academic/academic.spaces.js';
+import { AcademicItems } from '../../dist/modules/academic/academic.items.js';
 
 assert.equal(
   process.env.COMMUNITY_DEMO,
@@ -495,6 +498,151 @@ if (
   );
 }
 
+const spaces = new AcademicSpaces(pool);
+const academic = new AcademicItems(pool, media);
+const labRoom = 'e4000000-0000-4000-8000-000000000001';
+if (
+  !(
+    await pool.query('SELECT 1 FROM public.chat_conversation WHERE id=$1', [
+      labRoom,
+    ])
+  ).rowCount
+) {
+  await pool.query(`INSERT INTO public.academic_department VALUES
+    (9001,'CS','Computer Science','FAS',true),(9002,'ENG','Engineering','FOE',true)
+    ON CONFLICT DO NOTHING`);
+  await pool.query(`INSERT INTO public.academic_course VALUES
+    ('CS201','Data Structures',true),('CS220','Database Systems',true),('ENG210','Engineering Design',true) ON CONFLICT DO NOTHING`);
+  await pool.query(
+    `INSERT INTO public.academic_course_department VALUES ('CS201',9001),('CS220',9001),('ENG210',9002) ON CONFLICT DO NOTHING`,
+  );
+  const channel = (
+    await pool.query(
+      "SELECT moderation.channel(9001,'Computer Science','Department announcements, events, and student discussion.','Fictional demo setup') AS id",
+    )
+  ).rows[0].id;
+  await pool.query(
+    "SELECT moderation.channel_role($1,$2,true,'Fictional demo setup')",
+    [channel, rami],
+  );
+  await spaces.join(aya, channel);
+  await spaces.join(nour, channel);
+  const picture = await fixturePhoto(rami, library, 640, 640);
+  await groups.configure(rami, channel, { image: picture });
+  const welcome = await chatSeed(rami, channel, 601, {
+    section: 'announcement',
+    text: 'Welcome to Computer Science. Use this channel for department announcements, lab hours, and campus events.',
+  });
+  await chats.messageAction(rami, channel, welcome.id, 'pin', true);
+  await chatSeed(rami, channel, 602, {
+    section: 'announcement',
+    text: 'Open lab this Thursday. Bring one question about your assignment and meet the tutors in the library at 3:30 PM.',
+  });
+  await chatSeed(nour, channel, 603, {
+    text: 'Will there be a short review on graph traversal at the open lab?',
+  });
+  await chatSeed(rami, channel, 604, {
+    text: 'Yes. We will work through breadth-first search as a group.',
+  });
+  await pool.query(
+    "SELECT moderation.channel(9002,'Engineering','News from the department and upcoming project showcases.','Fictional demo setup')",
+  );
+  await spaces.create(
+    aya,
+    labRoom,
+    'CS201',
+    'Data Structures Lab',
+    'Practice traversal, compare solutions, and keep notes from the weekly lab.',
+    await fixturePhoto(aya, library, 640, 640),
+  );
+  await spaces.join(rami, labRoom);
+  await spaces.join(nour, labRoom);
+  await chatSeed(aya, labRoom, 605, {
+    section: 'announcement',
+    text: 'Before our next session, read the graph traversal guide in Resources and try question 3.',
+  });
+  await chatSeed(nour, labRoom, 606, {
+    text: 'I added a question about when to mark a vertex as visited.',
+  });
+  const itemId = (number) =>
+    `e5000000-0000-4000-8000-${String(number).padStart(12, '0')}`;
+  await academic.upload(
+    aya,
+    labRoom,
+    itemId(1),
+    'Graph traversal guide.txt',
+    'text/plain',
+    Buffer.from(
+      'GRAPH TRAVERSAL\n\nBreadth-first search uses a queue. Mark vertices when they are enqueued.\nDepth-first search uses a stack or recursion.',
+    ),
+    'Graph traversal guide',
+    'A quick reference for the lab.',
+  );
+  await academic.modify(aya, labRoom, itemId(1), 'pin', true);
+  await academic.upload(
+    rami,
+    labRoom,
+    itemId(2),
+    'Practice checklist.txt',
+    'text/plain',
+    Buffer.from('Trace BFS.\nCompare DFS.\nDiscuss time and space complexity.'),
+    'Practice checklist',
+    'For the next group session.',
+  );
+  const publish = (author, number, kind, title, body, options = {}) =>
+    academic.publish(author, labRoom, itemId(number), {
+      kind,
+      title,
+      body,
+      parent: null,
+      startsAt: null,
+      location: null,
+      ...options,
+    });
+  await publish(
+    aya,
+    3,
+    'note',
+    'What makes a traversal linear?',
+    'Each vertex enters the queue once. With adjacency lists, every edge is examined a bounded number of times, so the work is O(V + E).',
+  );
+  await publish(
+    nour,
+    4,
+    'question',
+    'When should BFS mark a vertex visited?',
+    'Do we mark it when we add it to the queue, or when we take it out?',
+  );
+  await publish(
+    rami,
+    5,
+    'answer',
+    '',
+    'Mark it when it enters the queue. That prevents two parents from adding the same vertex.',
+    { parent: itemId(4) },
+  );
+  await academic.modify(nour, labRoom, itemId(4), 'resolve', itemId(5));
+  await publish(
+    aya,
+    6,
+    'session',
+    'Graph traversal practice',
+    'Bring one example of a graph you found difficult.',
+    {
+      startsAt: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString(),
+      location: 'Main Library · Group study table',
+    },
+  );
+  await spaces.create(
+    nour,
+    'e4000000-0000-4000-8000-000000000002',
+    'CS220',
+    'Database Systems Review',
+    'A place to prepare for the database lab and collect SQL examples.',
+    null,
+  );
+}
+
 const app = createApp(
   auth,
   createMarketplaceDependencies(pool).service,
@@ -505,6 +653,7 @@ const app = createApp(
     groups,
     presence: new MessagingPresence(),
     signals: notifications,
+    academic: { spaces, items: academic },
   },
 );
 const server = createServer(app);
@@ -514,13 +663,14 @@ server.listen(3101, '127.0.0.1', () =>
     'Fixture API listening on loopback port 3101. See Docs/community-messaging.md for accounts.',
   ),
 );
-const cleanup = setInterval(
-  () =>
-    void media
-      .cleanup()
-      .catch(() => console.error('Demo media cleanup will retry.')),
-  60_000,
-);
+const cleanup = setInterval(() => {
+  void media
+    .cleanup()
+    .catch(() => console.error('Demo media cleanup will retry.'));
+  void academic
+    .maintain()
+    .catch(() => console.error('Demo academic maintenance will retry.'));
+}, 60_000);
 cleanup.unref();
 function stop() {
   clearInterval(cleanup);

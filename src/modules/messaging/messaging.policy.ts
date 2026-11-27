@@ -11,6 +11,17 @@ export const audiences = [
 ] as const;
 export const roles = ['owner', 'admin', 'member'] as const;
 export const policies = ['members', 'admins'] as const;
+export const sections = ['discussion', 'announcement'] as const;
+export type ChatSection = (typeof sections)[number];
+export type ConversationKind = 'direct' | 'group' | 'channel' | 'study';
+
+export function academicSpace(kind: ConversationKind) {
+  return kind === 'channel' || kind === 'study';
+}
+
+export function allowsAudio(kind: ConversationKind) {
+  return kind !== 'channel';
+}
 export const reactions = ['❤️', '👍', '😂', '🎉', '😮', '🙏'] as const;
 export const categories = [
   'harassment',
@@ -22,7 +33,7 @@ export const categories = [
 
 export interface ThreadAccess {
   id: string;
-  kind: 'direct' | 'group';
+  kind: ConversationKind;
   request_state: 'accepted' | 'pending' | 'declined';
   initiator_id: string | null;
   direct_low: string | null;
@@ -30,7 +41,7 @@ export interface ThreadAccess {
   last_seq: string;
   first_seq: string;
   role: (typeof roles)[number];
-  send_policy: (typeof policies)[number];
+  send_policy: (typeof policies)[number] | 'locked';
   invite_policy: (typeof policies)[number];
   edit_policy: (typeof policies)[number];
   pin_policy: (typeof policies)[number];
@@ -67,9 +78,9 @@ export function sequence(input: unknown): string {
 
 export function permitted(
   thread: ThreadAccess,
-  mode: (typeof policies)[number],
+  mode: (typeof policies)[number] | 'locked',
 ) {
-  return mode === 'members' || thread.role !== 'member';
+  return mode !== 'locked' && (mode === 'members' || thread.role !== 'member');
 }
 
 export async function lockThread(db: PoolClient, viewer: string, id: string) {

@@ -112,6 +112,8 @@ test('profile upgrade, signup, hydration, avatars and social API in an isolated 
     '0006_community_notification_dedup.sql',
     '0007_messaging.sql',
     '0008_messaging_receipts.sql',
+    '0009_academic_spaces.sql',
+    '0010_platform_moderation.sql',
   ]);
   assert.equal(
     (

@@ -17,18 +17,24 @@ import {
   policies,
   reactions,
   restricted,
+  sections,
   selected,
   sequence,
 } from './messaging.policy.js';
 import type { MessagingRepository } from './messaging.repository.js';
 import type { MessagingGroups } from './messaging.groups.js';
 import type { MessagingPresence } from './messaging.presence.js';
+import {
+  createAcademicRouter,
+  type AcademicServices,
+} from '../academic/academic.routes.js';
 
 export interface MessagingServices {
   repository: MessagingRepository;
   groups: MessagingGroups;
   presence: MessagingPresence;
   signals: CommunityNotifications;
+  academic?: AcademicServices;
 }
 
 const payload = [
@@ -46,7 +52,7 @@ const optional = <T>(value: unknown, convert: (value: unknown) => T) =>
 const infoKeys = ['title', 'description', 'image'];
 
 export function createMessagingRouter(
-  { repository: repo, groups, presence, signals }: MessagingServices,
+  { repository: repo, groups, presence, signals, academic }: MessagingServices,
   auth: AuthService,
 ) {
   const router = Router();
@@ -57,6 +63,7 @@ export function createMessagingRouter(
     sessionAuthentication(auth),
     new ProfileRateLimiter(380, 60_000).middleware(),
   );
+  if (academic) router.use('/academic', createAcademicRouter(academic));
   router.get('/conversations', async (req, res) => {
     send(
       res,
@@ -65,6 +72,9 @@ export function createMessagingRouter(
         selected(req.query.mode ?? 'inbox', ['inbox', 'archived', 'requests']),
         optUuid(req.query.cursor),
         optText(req.query.q, 100),
+        req.query.kind === undefined
+          ? null
+          : selected(req.query.kind, ['direct', 'group', 'channel', 'study']),
       ),
     );
   });
@@ -86,6 +96,9 @@ export function createMessagingRouter(
           ? null
           : selected(req.query.filter, ['images', 'shares', 'links', 'pinned']),
         req.query.anchor === undefined ? null : sequence(req.query.anchor),
+        req.query.section === undefined
+          ? null
+          : selected(req.query.section, sections),
       ),
     );
   });
@@ -125,7 +138,7 @@ export function createMessagingRouter(
           : {}),
         ...('image' in input ? { image: optUuid(input.image) } : {}),
         ...('sendPolicy' in input
-          ? { sendPolicy: selected(input.sendPolicy, policies) }
+          ? { sendPolicy: selected(input.sendPolicy, [...policies, 'locked']) }
           : {}),
         ...('invitePolicy' in input
           ? { invitePolicy: selected(input.invitePolicy, policies) }
@@ -222,7 +235,7 @@ export function createMessagingRouter(
     send(res, await repo.configure(actor(res), uuid(req.params.id), settings));
   });
   router.put('/conversations/:id/ack', ...payload, async (req, res) => {
-    const input = body(req.body, ['seq', 'read', 'messages']);
+    const input = body(req.body, ['seq', 'read', 'messages', 'section']);
     send(
       res,
       await repo.acknowledge(
@@ -231,6 +244,9 @@ export function createMessagingRouter(
         sequence(input.seq),
         flag(input.read),
         identifiers(input.messages, 24),
+        input.section === undefined
+          ? undefined
+          : selected(input.section, sections),
       ),
     );
   });
@@ -246,6 +262,7 @@ export function createMessagingRouter(
         'referenceId',
         'referenceKind',
         'forwardId',
+        'section',
       ]);
       const referenceId = optUuid(input.referenceId);
       if (!referenceId && input.referenceKind != null) invalid();
@@ -264,6 +281,9 @@ export function createMessagingRouter(
               ? selected(input.referenceKind, ['post', 'story'])
               : null,
             forwardId: optUuid(input.forwardId),
+            ...(input.section === undefined || input.section === 'discussion'
+              ? {}
+              : { section: selected(input.section, sections) }),
           },
         ),
       );
@@ -318,6 +338,11 @@ export function createMessagingRouter(
             'group',
             'message_request',
             'group_invitation',
+            'channel',
+            'study',
+            'announcement',
+            'academic_item',
+            'academic_resource',
           ]),
           optUuid(input.subject),
           selected(input.category, categories),
