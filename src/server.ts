@@ -1,9 +1,6 @@
 import { SchedulerService } from './modules/scheduler/scheduler.service.js';
 import { SchedulerRepository } from './modules/scheduler/scheduler.repository.js';
-import {
-  SisAcademicsAdapter,
-  createSisAcademicPool,
-} from './integrations/sis/sis.academics.js';
+import { SisAcademicsAdapter } from './integrations/sis/sis.academics.js';
 import { SisScheduleAdapter } from './integrations/sis/sis.schedule.js';
 import { CalendarService } from './modules/calendar/calendar.service.js';
 import { CalendarRepository } from './modules/calendar/calendar.repository.js';
@@ -42,8 +39,7 @@ async function startServer() {
   const { host, port } = readServerConfig();
   const authConfig = readAuthConfig();
   const pool = createDatabasePool(readDatabaseConfig());
-  const sisPool = createSisAcademicPool();
-  const sisAcademics = new SisAcademicsAdapter(sisPool);
+  const sisAcademics = new SisAcademicsAdapter(new SisAdapter(authConfig));
   const auth = createAuthDependencies(pool, authConfig);
   const marketplace = createMarketplaceDependencies(pool);
   const profile = createProfileDependencies(
@@ -99,7 +95,7 @@ async function startServer() {
         scheduler: new SchedulerService(
           new SchedulerRepository(pool),
           profile.service,
-          new SisScheduleAdapter(sisAcademics, sisPool !== null),
+          new SisScheduleAdapter(sisAcademics, true),
         ),
       },
     ),
@@ -137,7 +133,7 @@ async function startServer() {
             resolve();
           });
         });
-        await Promise.all([pool.end(), listenerPool.end(), sisPool?.end()]);
+        await Promise.all([pool.end(), listenerPool.end()]);
         console.info('HTTP server and database pool stopped.');
       } catch {
         console.error('Database pool shutdown failed.');

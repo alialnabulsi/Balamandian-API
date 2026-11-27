@@ -1,10 +1,11 @@
+import { setTimeout, clearTimeout } from 'node:timers';
+import { SisAdapter } from '../dist/integrations/sis/sis.adapter.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   SisAcademicsAdapter,
   resultsFromGrades,
   semesterFromRow,
-  createSisAcademicPool,
 } from '../dist/integrations/sis/sis.academics.js';
 import { planning } from '../dist/modules/scheduler/scheduler.service.js';
 const grade = (extra = {}) => ({
@@ -49,33 +50,10 @@ test('multi-component enrollment is counted once; unsupported grades and repeate
     'GRADE_DATA_INCOMPLETE',
   );
 });
-test('read-only academic adapter rolls back safely, bounds errors and has no academic HTTP endpoint', async () => {
-  const statements = [];
-  let released = false;
-  const api = new SisAcademicsAdapter({
-    connect: async () => ({
-      query: async (text, params) => {
-        statements.push({ text, params });
-        if (text.includes('FROM public.student')) return { rows: [] };
-        return { rows: [] };
-      },
-      release: () => (released = true),
-    }),
-  });
-  assert.equal((await api.results('FIRST')).reason, 'NO_STUDENT_RECORD');
-  assert.equal(
-    statements[0].text,
-    'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY',
-  );
-  assert.deepEqual(statements[1].params, ['FIRST']);
-  assert.equal(released, true);
+test('academic gateway has no database fallback and semester phase uses Beirut dates', async () => {
   await assert.rejects(new SisAcademicsAdapter(null).results('FIRST'), {
     code: 'ACADEMICS_UNAVAILABLE',
   });
-  assert.equal(createSisAcademicPool({}), null);
-  assert.throws(() =>
-    createSisAcademicPool({ SIS_DATABASE_URL: 'https://invalid.test' }),
-  );
   assert.equal(
     semesterFromRow(grade(), new Date('2026-08-31T22:30:00Z')).phase,
     'current',
@@ -141,4 +119,79 @@ test('profile academic read stays inside private owner cache with no SIS refresh
   );
   assert.deepEqual(await service.academics(owner), saved);
   assert.equal(calls, 0);
+});
+
+test('academic HTTP transport uses server service authentication, bounded errors and encoded paths', async () => {
+  const config = {
+    sisBaseUrl: 'https://sis.example.invalid',
+    sisServiceKey: 'test-only-service-token',
+    sisTimeoutMs: 1000,
+  };
+  const seen = [];
+  let response;
+  const source = new SisAdapter(config, async (url, options) => {
+    seen.push({ url: String(url), options });
+    return response;
+  });
+  for (const status of [404, 501, 401, 403, 500, 429]) {
+    response = globalThis.Response.json(
+      {
+        error: {
+          code: 'SERVICE_UNAUTHORIZED',
+          message: 'private upstream text',
+        },
+      },
+      { status },
+    );
+    await assert.rejects(
+      source.academicRecords('OWN/ID'),
+      (e) =>
+        e.status === (status === 429 ? 429 : 503) &&
+        !e.message.includes('private upstream text'),
+    );
+  }
+  response = globalThis.Response.json({ data: { items: [] } });
+  await source.academicSemesters();
+  response = globalThis.Response.json({ data: {} });
+  await source.academicSnapshot('OWN/ID', '2');
+  assert.ok(seen[0].url.endsWith('/members/OWN%2FID/academics/results'));
+  assert.ok(
+    seen
+      .at(-1)
+      .url.endsWith('/members/OWN%2FID/academics/semesters/2/snapshot'),
+  );
+  assert.ok(
+    seen.every(
+      ({ options: o }) =>
+        o.method === 'GET' &&
+        o.headers.Authorization === 'Bearer test-only-service-token' &&
+        o.redirect === 'error' &&
+        !o.body,
+    ),
+  );
+  response = new globalThis.Response('x'.repeat(4 * 1024 * 1024 + 1), {
+    headers: { 'Content-Type': 'application/json' },
+  });
+  await assert.rejects(source.academicSemesters(), {
+    code: 'SIS_INVALID_RESPONSE',
+  });
+  const timeout = new SisAdapter(
+    { ...config, sisTimeoutMs: 10 },
+    (_url, options) =>
+      new Promise((_resolve, reject) =>
+        options.signal.addEventListener(
+          'abort',
+          () => reject(new Error('private host')),
+          { once: true },
+        ),
+      ),
+  );
+  const keepAlive = setTimeout(() => {}, 100);
+  try {
+    await assert.rejects(timeout.academicSemesters(), {
+      code: 'SIS_UNAVAILABLE',
+    });
+  } finally {
+    clearTimeout(keepAlive);
+  }
 });

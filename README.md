@@ -17,7 +17,7 @@ privacy, ranking, moderation foundations and durable activity delivery.
 See [profiles](docs/profile.md) for identity ownership, avatars, follows, all eleven
 new endpoint contracts, username policy, legacy hydration and database synchronization.
 See [academic results](docs/academics.md) for the student-only saved read,
-GPA integration, real SIS import and the private profile cache. The user-approved reader uses existing SIS records without changing SIS-API.
+GPA integration, real SIS import and the private profile cache. Institutional reads use authenticated SIS-API endpoints; see the academic contract for availability requirements.
 See the
 [marketplace contract](docs/marketplace.md) for categories, place search/details,
 news/advertisements, favorites and ratings. Real SIS verification and Resend email submission require
@@ -76,7 +76,7 @@ the existing ten-second deadline.
 
 ## Configuration
 
-`SIS_DATABASE_URL` optionally configures the user-approved read-only academic reader. Keep it private in this backend only; see [academic data](docs/academics.md). Authentication/member identity continues through the existing SIS HTTP API.
+All institutional data uses authenticated SIS-API HTTP endpoints configured by `SIS_BASE_URL`, `SIS_SERVICE_API_KEY` and `SIS_TIMEOUT_MS`. Direct SIS database access is prohibited. See [academic data](docs/academics.md) and [the endpoint handoff for Ali](docs/sis-tools-contract.md).
 
 | Variable                             | Default                        | Purpose                                                                |
 | ------------------------------------ | ------------------------------ | ---------------------------------------------------------------------- |

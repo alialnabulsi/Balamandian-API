@@ -1,34 +1,40 @@
-import { syncCatalog } from '../../dist/modules/academic/academic.catalog.js';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { once } from 'node:events';
+import { createServer } from 'node:http';
 import test from 'node:test';
-import { URL } from 'node:url';
 import { readDatabaseConfig } from '../../dist/config/database.js';
 import { createDatabasePool } from '../../dist/shared/database/pool.js';
 import { runMigrations } from '../../dist/shared/database/migrations.js';
-import {
-  SisAcademicsAdapter,
-  createSisAcademicPool,
-} from '../../dist/integrations/sis/sis.academics.js';
+import { SisAdapter } from '../../dist/integrations/sis/sis.adapter.js';
+import { SisAcademicsAdapter } from '../../dist/integrations/sis/sis.academics.js';
+import { SisScheduleAdapter } from '../../dist/integrations/sis/sis.schedule.js';
 import { SchedulerRepository } from '../../dist/modules/scheduler/scheduler.repository.js';
+import { SchedulerService } from '../../dist/modules/scheduler/scheduler.service.js';
+import { ProfileRepository } from '../../dist/modules/profile/profile.repository.js';
+import { ProfileService } from '../../dist/modules/profile/profile.service.js';
+import { syncCatalog } from '../../dist/modules/academic/academic.catalog.js';
 import { generateSchedules } from '../../dist/modules/scheduler/scheduler.generator.js';
-test('read-only adapter works against the original 25-table SIS schema and app cache', async (t) => {
+
+test('institutional HTTP boundary authenticates SIS requests and preserves app caches', async (t) => {
   const config = readDatabaseConfig(),
-    database = 'balamandian_sis_' + randomUUID().replaceAll('-', '') + '_test';
-  assert.match(database, /^balamandian_sis_[a-f0-9]{32}_test$/);
+    database = 'balamandian_http_' + randomUUID().replaceAll('-', '') + '_test';
+  assert.match(database, /^balamandian_http_[a-f0-9]{32}_test$/);
   assert.notEqual(database, config.database);
   const admin = createDatabasePool(config);
   let pool,
-    reader,
+    server,
     created = false;
   t.after(async () => {
-    await reader?.end();
+    if (server) {
+      server.closeAllConnections();
+      await new Promise((r) => server.close(r));
+    }
     await pool?.end();
     try {
       if (
         created &&
-        /^balamandian_sis_[a-f0-9]{32}_test$/.test(database) &&
+        /^balamandian_http_[a-f0-9]{32}_test$/.test(database) &&
         database !== config.database
       )
         await admin.query('DROP DATABASE "' + database + '"');
@@ -39,161 +45,331 @@ test('read-only adapter works against the original 25-table SIS schema and app c
   await admin.query('CREATE DATABASE "' + database + '"');
   created = true;
   pool = createDatabasePool({ ...config, database });
+  await runMigrations(pool);
+  const user = (
+    await pool.query(
+      "INSERT INTO public.app_user(sis_user_id,institutional_email,email_verified_at) VALUES('FIRST','http-test@example.invalid',CURRENT_TIMESTAMP) RETURNING id",
+    )
+  ).rows[0].id;
   await pool.query(
-    await readFile(
-      new URL('../fixtures/sis-original.sql', import.meta.url),
-      'utf8',
-    ),
+    "INSERT INTO public.user_profile(user_id,username,first_name,last_name,roles,academic) VALUES($1,'http.test','Test','Member',ARRAY['student','advisor'],'{\"campus\":null,\"admissionYear\":null,\"programs\":[],\"departments\":[]}')",
+    [user],
   );
-  const url = new URL('postgresql://localhost');
-  url.hostname = config.host;
-  url.port = String(config.port);
-  url.username = config.user;
-  url.password = config.password;
-  url.pathname = '/' + database;
-  reader = createSisAcademicPool({ SIS_DATABASE_URL: url.toString() });
+  const owner = { id: user, sisUserId: 'FIRST' },
+    seen = [];
+  let status = 200,
+    bodyOverride = null;
+  const term = {
+    id: 2,
+    term: 'spring',
+    academicYear: 2027,
+    startsOn: '2027-01-04',
+    endsOn: '2027-05-31',
+    registrationOpensAt: null,
+    registrationClosesAt: null,
+  };
+  const grade = {
+    semesterId: 2,
+    term: 'spring',
+    academicYear: 2027,
+    startsOn: '2027-01-04',
+    endsOn: '2027-05-31',
+    courseCode: 'OLD',
+    credits: 3,
+    enrollmentStatus: 'completed',
+    finalGrade: '90',
+  };
+  const member = {
+    studentRecord: true,
+    registration: 'not_registered',
+    completed: ['OLD'],
+    inProgress: [],
+    eligibility: { NEW: { status: 'eligible', reason: null } },
+    progress: null,
+    actual: [],
+  };
+  const meeting = {
+    days: [1],
+    startMinute: 540,
+    endMinute: 600,
+    startDate: '2027-01-04',
+    endDate: '2027-05-31',
+    weekInterval: 1,
+    weekAnchor: '2027-01-04',
+    location: null,
+  };
+  const offerings = {
+    complete: true,
+    courses: [
+      {
+        id: 'NEW',
+        title: 'Course fixture',
+        credits: 3,
+        prerequisites: ['OLD'],
+        corequisites: [],
+        requiredComponents: ['lecture'],
+        bundles: [
+          {
+            id: 'L1',
+            components: [
+              {
+                id: 'L1.lecture',
+                kind: 'lecture',
+                label: 'L1',
+                meetings: [meeting],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+  const snapshot = {
+    userId: 'FIRST',
+    semesterId: 2,
+    semester: term,
+    member,
+    offerings,
+  };
+  server = createServer((req, res) => {
+    seen.push({
+      path: req.url,
+      method: req.method,
+      authorization: req.headers.authorization,
+    });
+    if (req.headers.authorization !== 'Bearer test-only-service-token') {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: { code: 'SERVICE_UNAUTHORIZED' } }));
+      return;
+    }
+    let data = bodyOverride;
+    if (data === null) {
+      if (req.url.endsWith('/academics/results'))
+        data = { userId: 'FIRST', studentRecord: true, grades: [grade] };
+      else if (req.url.endsWith('/academics/semesters'))
+        data = { items: [term] };
+      else if (req.url.endsWith('/snapshot')) data = snapshot;
+      else if (req.url.includes('/catalog/departments'))
+        data = {
+          items: [{ id: 1, code: 'TEST', name: 'Test', faculty: 'TEST' }],
+          next: null,
+        };
+      else if (req.url.includes('/catalog/courses'))
+        data = {
+          items: [{ code: 'NEW', name: 'Course fixture', departmentIds: [1] }],
+          next: null,
+        };
+      else data = {};
+    }
+    res.writeHead(status, { 'Content-Type': 'application/json' });
+    res.end(
+      JSON.stringify(
+        status === 200
+          ? { data }
+          : {
+              error: { code: 'ENDPOINT_UNAVAILABLE', message: 'not forwarded' },
+            },
+      ),
+    );
+  });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const http = new SisAdapter({
+    sisBaseUrl: `http://127.0.0.1:${server.address().port}`,
+    sisServiceKey: 'test-only-service-token',
+    sisTimeoutMs: 2000,
+  });
+  const api = new SisAcademicsAdapter(http),
+    profiles = new ProfileService(new ProfileRepository(pool), http, api),
+    store = new SchedulerRepository(pool),
+    scheduler = new SchedulerService(
+      store,
+      profiles,
+      new SisScheduleAdapter(api, true),
+    );
   await t.test(
-    'session is read only and original schema has no added academic tables',
+    'GPA imports through authenticated SIS HTTP and persists only in the private app profile',
     async () => {
-      assert.equal(
-        (await reader.query('SHOW default_transaction_read_only')).rows[0]
-          .default_transaction_read_only,
-        'on',
-      );
-      await assert.rejects(
-        reader.query(
-          "INSERT INTO campus(campus_code,name)VALUES('FORBIDDEN','Forbidden')",
-        ),
-        { code: '25006' },
-      );
-      assert.equal(
-        (
-          await pool.query(
-            "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE'",
-          )
-        ).rows[0].count,
-        '25',
-      );
-      assert.equal(
-        (
-          await pool.query(
-            "SELECT to_regclass('public.student_academic_summary') AS missing",
-          )
-        ).rows[0].missing,
-        null,
-      );
+      const result = await profiles.syncAcademics(owner);
+      assert.equal(result.summary.cgpa.average, 90);
+      assert.equal(result.summary.cgpa.equivalent, 3.9);
+      const count = seen.length;
+      assert.deepEqual(await profiles.academics(owner), result);
+      assert.equal(seen.length, count);
+      assert.equal(seen[0].path, '/api/v1/members/FIRST/academics/results');
     },
   );
-  await pool.query(`INSERT INTO campus(campus_code,name)VALUES('TEST','Test');INSERT INTO faculty(faculty_code,name)VALUES('TEST','Test');INSERT INTO department(faculty_id,department_code,name)VALUES(1,'TEST','Test');INSERT INTO program(program_code,department_id,name,degree_level)VALUES('TEST',1,'Test','bachelor');
- INSERT INTO sis_user(user_id,password_hash,email,first_name,last_name)VALUES('FIRST','not-a-password','first@example.invalid','Test','First'),('SECOND','not-a-password','second@example.invalid','Test','Second'),('TEACHER','not-a-password','teacher@example.invalid','Test','Teacher');INSERT INTO sis_user_role(user_id,role_code)VALUES('FIRST','student'),('SECOND','student'),('TEACHER','instructor');INSERT INTO student(user_id,campus_id,admission_year)VALUES('FIRST',1,2026),('SECOND',1,2026);INSERT INTO instructor(user_id,department_id)VALUES('TEACHER',1);INSERT INTO student_program(student_user_id,program_id)VALUES('FIRST',1);INSERT INTO course(course_code,name,credits)VALUES('OLD','Previous course',3),('NEW','Next course',3);INSERT INTO program_course(program_id,course_code)VALUES(1,'OLD'),(1,'NEW');INSERT INTO course_prerequisite(course_code,required_course_code)VALUES('NEW','OLD');
- INSERT INTO semester(term,academic_year,starts_on,ends_on)VALUES('fall',2026,'2026-09-01','2026-12-31'),('spring',2027,'2027-01-04','2027-05-31');INSERT INTO section(course_code,semester_id,campus_id,section_number,instructor_user_id,capacity)VALUES('OLD',1,1,'L01','TEACHER',20),('NEW',2,1,'L01','TEACHER',20),('NEW',2,1,'L02','TEACHER',20);INSERT INTO section_meeting(section_id,campus_id,weekday,starts_at,ends_at)VALUES(1,1,'monday','09:00','10:00'),(2,1,'monday','10:00','11:00'),(3,1,'tuesday','10:00','11:00');INSERT INTO enrollment(student_user_id,section_id,enrollment_status,final_grade)VALUES('FIRST',1,'completed','90');`);
-  const api = new SisAcademicsAdapter(reader);
   await t.test(
-    'shared department/course catalog uses original tables and bounded stable pages',
+    'semesters study-plan eligibility and sections cross HTTP and populate app caches',
     async () => {
-      assert.deepEqual(await api.catalog('departments', null), {
-        items: [{ id: 1, code: 'TEST', name: 'Test', faculty: 'TEST' }],
-        next: null,
-      });
-      const courses = await api.catalog('courses', null);
-      assert.deepEqual(
-        courses.items.map((c) => c.code),
-        ['NEW', 'OLD'],
+      await scheduler.overview(owner);
+      await scheduler.refresh(owner, '2');
+      const saved = await store.snapshots(user, '2');
+      assert.deepEqual(saved.member.data.completed, ['OLD']);
+      assert.equal(saved.member.data.eligibility.NEW.status, 'eligible');
+      assert.equal(
+        generateSchedules(saved.offerings.data, saved.member.data, ['NEW'], 3)
+          .options.length,
+        1,
       );
-      assert.deepEqual(courses.items[0].departmentIds, [1]);
-      assert.deepEqual(
-        (await api.catalog('courses', 'NEW')).items.map((c) => c.code),
-        ['OLD'],
+      const s = await api.snapshot('FIRST', '2'),
+        same = await api.snapshot('FIRST', '2');
+      assert.equal(s.member.version, same.member.version);
+      assert.equal(s.offerings.version, same.offerings.version);
+      bodyOverride = {
+        ...snapshot,
+        member: {
+          ...member,
+          eligibility: {
+            NEW: member.eligibility.NEW,
+            OTHER: { status: 'unknown', reason: null },
+          },
+        },
+      };
+      const ordered = await api.snapshot('FIRST', '2');
+      bodyOverride = {
+        ...snapshot,
+        member: {
+          ...member,
+          eligibility: {
+            OTHER: { status: 'unknown', reason: null },
+            NEW: member.eligibility.NEW,
+          },
+        },
+      };
+      assert.equal(
+        (await api.snapshot('FIRST', '2')).member.version,
+        ordered.member.version,
       );
-      assert.deepEqual((await api.catalog('departments', '1')).items, []);
+      bodyOverride = null;
+
       await pool.query(
-        "INSERT INTO course(course_code,name,credits) SELECT 'PAGE'||lpad(n::text,3,'0'),'Page test',3 FROM generate_series(1,81) n",
+        "UPDATE public.scheduler_semester SET registration_opens_at='2026-11-01T00:00Z',registration_closes_at='2026-12-01T00:00Z' WHERE id='2'",
       );
-      const first = await api.catalog('courses', 'OLD');
-      assert.equal(first.items.length, 80);
-      assert.equal(first.next, 'PAGE080');
-      const second = await api.catalog('courses', first.next);
-      assert.equal(second.items.length, 1);
-      assert.equal(second.next, null);
-      await assert.rejects(api.catalog('departments', 'invalid'));
+      await scheduler.overview(owner, true);
+      assert.ok((await store.semester('2')).registrationOpensAt);
     },
   );
   await t.test(
-    'GPA/CGPA derive from owned numeric grades and missing data stays empty',
+    'shared course and department catalog uses the authenticated HTTP source',
     async () => {
-      const r = await api.results('FIRST');
-      assert.equal(r.summary.cgpa.average, 90);
-      assert.equal(r.summary.cgpa.equivalent, 3.9);
-      assert.equal(r.summary.cgpa.weightedTotal, 270);
-      assert.equal(r.calculation, 'numeric_enrollments');
-      assert.equal((await api.results('SECOND')).summary, null);
-      assert.equal((await api.results('TEACHER')).reason, 'NO_STUDENT_RECORD');
-    },
-  );
-  await t.test(
-    'real plan, prerequisites, sections and enrollment create alternatives and actual timetable',
-    async () => {
-      const s = await api.snapshot('FIRST', '2');
-      assert.equal(s.member.data.registration, 'not_registered');
-      assert.equal(s.member.data.eligibility.NEW.status, 'eligible');
-      assert.equal(s.offerings.data.courses[0].bundles.length, 2);
-      assert.equal(
-        s.offerings.data.courses[0].bundles[0].components[0].meetings[0]
-          .startDate,
-        '2027-01-04',
-      );
-      assert.equal(
-        generateSchedules(s.offerings.data, s.member.data, ['NEW'], 3).options
-          .length,
-        2,
-      );
-      assert.equal(
-        (await api.snapshot('FIRST', '1')).member.data.actual[0].courseId,
-        'OLD',
-      );
-      assert.equal(
-        (await api.snapshot('SECOND', '2')).member.data.eligibility.NEW.status,
-        'unknown',
-      );
-      await pool.query(
-        "INSERT INTO enrollment(student_user_id,section_id)VALUES('FIRST',2)",
-      );
-      assert.equal(
-        (await api.snapshot('FIRST', '2')).member.data.registration,
-        'registered',
-      );
-    },
-  );
-  await t.test(
-    'app semester refresh preserves trusted registration dates and stable versions',
-    async () => {
-      await runMigrations(pool);
-      assert.deepEqual(await syncCatalog(pool, api), {
+      assert.deepEqual(await syncCatalog(pool, http), {
         departments: 1,
-        courses: 83,
+        courses: 1,
       });
+      assert.ok(
+        seen.every(
+          (r) =>
+            r.authorization === 'Bearer test-only-service-token' &&
+            r.method === 'GET',
+        ),
+      );
+    },
+  );
+  await t.test(
+    'missing SIS endpoints preserve profile scheduler and catalog caches without any database fallback',
+    async () => {
+      const profile = await profiles.academics(owner),
+        before = await store.snapshots(user, '2');
+      status = 404;
+      await assert.rejects(profiles.syncAcademics(owner), {
+        status: 503,
+        code: 'ACADEMICS_UNAVAILABLE',
+      });
+      await assert.rejects(scheduler.refresh(owner, '2'), {
+        status: 503,
+        code: 'ACADEMICS_UNAVAILABLE',
+      });
+      assert.deepEqual(await profiles.academics(owner), profile);
+      assert.deepEqual(await store.snapshots(user, '2'), before);
+      assert.equal((await scheduler.overview(owner, true)).semesters.length, 1);
+      await assert.rejects(syncCatalog(pool, http));
       assert.equal(
         (
           await pool.query(
-            'SELECT count(*) FROM public.academic_course_department',
+            'SELECT count(*) FROM public.academic_course WHERE active',
           )
         ).rows[0].count,
-        '2',
+        '1',
       );
-      const repo = new SchedulerRepository(pool),
-        terms = await api.semesters();
-      await repo.importSemesters(terms);
-      const original = await repo.semester('2');
-      assert.equal(original.startsOn, '2027-01-04');
-      await pool.query(
-        "UPDATE public.scheduler_semester SET registration_opens_at=CURRENT_TIMESTAMP-interval '1 day',registration_closes_at=CURRENT_TIMESTAMP+interval '1 day' WHERE id='2'",
-      );
-      await repo.importSemesters(terms);
-      const one = await repo.semester('2');
-      assert.ok(one.registrationOpensAt);
-      assert.ok(one.registrationClosesAt);
-      await repo.importSemesters(terms);
-      assert.equal((await repo.semester('2')).version, one.version);
+      status = 200;
+    },
+  );
+  await t.test(
+    'wrong owner wrong semester and malformed or incomplete payloads are rejected before caching',
+    async () => {
+      const profile = await profiles.academics(owner),
+        before = await store.snapshots(user, '2');
+      bodyOverride = { userId: 'SECOND', studentRecord: true, grades: [grade] };
+      await assert.rejects(profiles.syncAcademics(owner), {
+        status: 502,
+        code: 'SIS_INVALID_RESPONSE',
+      });
+      bodyOverride = {
+        userId: 'FIRST',
+        studentRecord: true,
+        grades: [{ ...grade, credits: '3' }],
+      };
+      await assert.rejects(api.results('FIRST'), {
+        code: 'SIS_INVALID_RESPONSE',
+      });
+      for (const bad of [
+        { ...snapshot, userId: 'SECOND' },
+        { ...snapshot, semesterId: 3 },
+        { ...snapshot, member: { ...member, actual: undefined } },
+        {
+          ...snapshot,
+          offerings: {
+            complete: true,
+            courses: [{ ...offerings.courses[0], credits: '3' }],
+          },
+        },
+      ]) {
+        bodyOverride = bad;
+        await assert.rejects(scheduler.refresh(owner, '2'), {
+          status: 502,
+          code: 'SIS_INVALID_RESPONSE',
+        });
+      }
+      assert.deepEqual(await profiles.academics(owner), profile);
+      assert.deepEqual(await store.snapshots(user, '2'), before);
+      bodyOverride = null;
+    },
+  );
+  await t.test(
+    'empty academic records remain empty and real registered schedules remain authoritative',
+    async () => {
+      bodyOverride = { userId: 'FIRST', studentRecord: true, grades: [] };
+      assert.equal((await api.results('FIRST')).reason, 'NO_GRADED_COURSES');
+      bodyOverride = {
+        userId: 'FIRST',
+        studentRecord: true,
+        grades: [{ ...grade, startsOn: null, endsOn: null }],
+      };
+      assert.equal((await api.results('FIRST')).summary.cgpa.average, 90);
+
+      bodyOverride = { userId: 'FIRST', studentRecord: false, grades: [] };
+      assert.equal((await api.results('FIRST')).reason, 'NO_STUDENT_RECORD');
+      bodyOverride = { items: [] };
+      assert.deepEqual(await api.semesters(), []);
+      bodyOverride = {
+        ...snapshot,
+        member: {
+          ...member,
+          registration: 'registered',
+          actual: [
+            {
+              courseId: 'NEW',
+              title: 'Course fixture',
+              credits: 3,
+              components: offerings.courses[0].bundles[0].components,
+            },
+          ],
+        },
+      };
+      await scheduler.refresh(owner, '2');
+      assert.equal((await scheduler.read(user, '2')).actual[0].courseId, 'NEW');
+      bodyOverride = null;
     },
   );
 });

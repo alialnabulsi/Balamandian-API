@@ -262,9 +262,14 @@ boundaries and normal session authentication. Shared tool authorization uses
 persisted institutional profiles; explicit server allowlists independently gate
 operator actions. Calendar publication and semester configuration use the local
 session-authenticated operator CLI, not public admin endpoints. Scheduler cache
-writes come from an injected SIS gateway; the production gateway reports the
-audited missing contract. See the feature contracts in this documentation folder.
+writes come from an injected SIS gateway; the production gateway uses authenticated SIS HTTP endpoints. See the feature contracts in this documentation folder.
 
-## User-approved academic read exception
+## Institutional HTTP boundary
 
-For this Tools checkpoint the user explicitly approved direct **read-only** access to the existing SIS database while keeping SIS-API unchanged. The dedicated academic reader queries original tables only inside read-only transactions; the original HTTPS adapter still owns authentication/member identity. Flutter never receives the SIS connection string. No SIS schema/role/record is created or changed by the running application. Academic snapshots are cached in the app database. See [academic data](academics.md) for the supported calculations and source limitations.
+All institutional reads follow Flutter -> Balamandian-API -> authenticated SIS-API
+-> SIS PostgreSQL. Balamandian-API connects only to its own application database.
+The earlier direct read-only SIS database exception is revoked; its pool and SQL
+have been removed. Identity remains on the existing SIS HTTP member endpoint;
+GPA, study-plan and timetable imports use the academic HTTP handoff described in
+[sis-tools-contract.md](sis-tools-contract.md). Missing endpoints preserve caches
+and report unavailability. No SIS infrastructure is changed by the client fix.

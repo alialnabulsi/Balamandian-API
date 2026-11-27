@@ -1,4 +1,5 @@
-// Internal normalized adapter schema, NOT an asserted SIS HTTP response contract.
+// Normalized institutional snapshot schema. The proposed SIS HTTP boundary is documented
+// in docs/sis-tools-contract.md; no SIS database connection is permitted.
 export interface Meeting {
   days: number[];
   startMinute: number;

@@ -2,10 +2,11 @@
 
 ## SIS source and cache
 
-The user-approved read-only adapter reads the original SIS database. SIS-API
-files/schema remain unchanged. See [academic integration](academics.md) for exact
-source tables, privacy and configuration. No `/api/v1/academics` SIS endpoint or
-new SIS table is used.
+The institutional adapter uses authenticated SIS-API HTTP endpoints exclusively.
+SIS database access from Balamandian-API is prohibited. See the
+[academic contract](sis-tools-contract.md) and [academic integration](academics.md).
+The inspected SIS checkout lacks the proposed academic endpoints; Ali must confirm
+and implement them. Saved app caches and honest unavailable states are preserved.
 
 Semester metadata is cached for five minutes; POST `/sync` refreshes it. First
 read imports an uncached owner/term snapshot; ordinary reads use the app cache.
