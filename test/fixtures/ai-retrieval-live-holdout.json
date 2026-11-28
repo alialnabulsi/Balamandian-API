@@ -1,0 +1,32 @@
+[
+  {
+    "id": "proxy-pickup",
+    "question": "I cannot collect my academic records in person. Where is the form to authorize someone to collect them for me?",
+    "expected": ["registrar-services"]
+  },
+  {
+    "id": "loan-queue",
+    "question": "The copy I need is already checked out to another reader. How can I get in line for it?",
+    "expected": ["library-borrowing"]
+  },
+  {
+    "id": "arabic-year",
+    "question": "كيف أعرف مواعيد حذف المقررات والعطل في السنة التي أدرس فيها؟",
+    "expected": ["academic-calendar-ar", "academic-calendar"]
+  },
+  {
+    "id": "mixed-visit",
+    "question": "قبل ما روح عالمكتبة، وين بشوف summer opening hours للفرع تبعي؟",
+    "expected": ["library-opening-hours"]
+  },
+  {
+    "id": "arabic-housing",
+    "question": "أي مكتب يساعد الطلاب في موضوع السكن الجامعي؟",
+    "expected": ["student-affairs"]
+  },
+  {
+    "id": "unsupported-shuttle",
+    "question": "ما سعر تذكرة حافلة الجامعة إلى طرابلس مساء الجمعة؟",
+    "expected": []
+  }
+]

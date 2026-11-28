@@ -34,6 +34,7 @@ import { AcademicSpaces } from './modules/academic/academic.spaces.js';
 import { AcademicItems } from './modules/academic/academic.items.js';
 import { CallingRepository } from './modules/calling/calling.repository.js';
 import { callingIce } from './modules/calling/calling.routes.js';
+import { composeChat } from './modules/ai-assistant/chat-composition.js';
 
 async function startServer() {
   const { host, port } = readServerConfig();
@@ -66,6 +67,7 @@ async function startServer() {
   };
   let cleanup: NodeJS.Timeout | undefined;
   let callMaintenance: NodeJS.Timeout | undefined;
+  const ai = composeChat(pool);
   const server = createServer(
     { headersTimeout: 10_000, requestTimeout: 30_000 },
     createApp(
@@ -101,6 +103,7 @@ async function startServer() {
       {
         // Guide composition slot.
         // AI Assistant composition slot.
+        ai: ai.router,
       },
     ),
   );
@@ -109,6 +112,7 @@ async function startServer() {
   function shutdown(): Promise<void> {
     if (shutdownPromise) return shutdownPromise;
     shutdownPromise = (async () => {
+      ai.shutdown();
       clearInterval(cleanup);
       clearInterval(callMaintenance);
       notifications.close();

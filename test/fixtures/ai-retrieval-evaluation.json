@@ -1,0 +1,67 @@
+[
+  {
+    "id": "library-renewal",
+    "question": "How do I renew a library book that is on loan?",
+    "expected": ["library-borrowing"]
+  },
+  {
+    "id": "reserve-borrowed-item",
+    "question": "Can I reserve a library item someone else has checked out?",
+    "expected": ["library-borrowing"]
+  },
+  {
+    "id": "transcript-release",
+    "question": "Where do I request a transcript or find the Document Release Form?",
+    "expected": ["registrar-services"]
+  },
+  {
+    "id": "calendar-registration",
+    "question": "Where is the student academic calendar for registration and drop periods?",
+    "expected": ["academic-calendar"]
+  },
+  {
+    "id": "arabic-calendar",
+    "question": "أين أجد التقويم الأكاديمي ومواعيد التسجيل؟",
+    "expected": ["academic-calendar-ar"]
+  },
+  {
+    "id": "mixed-calendar",
+    "question": "التقويم الأكاديمي academic calendar registration",
+    "expected": ["academic-calendar-ar", "academic-calendar"]
+  },
+  {
+    "id": "graduate-catalogue",
+    "question": "Where is the graduate catalogue for my faculty and campus?",
+    "expected": ["university-catalogue"]
+  },
+  {
+    "id": "student-petition",
+    "question": "Which page lists the petition and student forms?",
+    "expected": ["student-forms"]
+  },
+  {
+    "id": "office-initialism",
+    "question": "OSA",
+    "expected": ["student-affairs"]
+  },
+  {
+    "id": "library-hours-and-loans",
+    "question": "Where can I find library opening hours and learn about borrowing or renewing library materials?",
+    "expected": ["library-opening-hours", "library-borrowing"]
+  },
+  {
+    "id": "unsupported-tuition",
+    "question": "Can I pay tuition in installment plans or use a credit card?",
+    "expected": []
+  },
+  {
+    "id": "unsupported-weather",
+    "question": "What will the weather be next Tuesday afternoon?",
+    "expected": []
+  },
+  {
+    "id": "unsupported-sis",
+    "question": "What grades did I earn in calculus last semester?",
+    "expected": []
+  }
+]
