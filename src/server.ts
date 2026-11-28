@@ -34,6 +34,7 @@ import { AcademicSpaces } from './modules/academic/academic.spaces.js';
 import { AcademicItems } from './modules/academic/academic.items.js';
 import { CallingRepository } from './modules/calling/calling.repository.js';
 import { callingIce } from './modules/calling/calling.routes.js';
+import { createGuideDependencies } from './modules/guide/guide.composition.js';
 
 async function startServer() {
   const { host, port } = readServerConfig();
@@ -100,6 +101,7 @@ async function startServer() {
       },
       {
         // Guide composition slot.
+        guide: createGuideDependencies(pool).router,
         // AI Assistant composition slot.
       },
     ),

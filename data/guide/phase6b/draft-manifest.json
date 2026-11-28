@@ -1,0 +1,2968 @@
+{
+  "schemaVersion": 1,
+  "sections": [
+    {
+      "id": "4e64f95b-3748-522e-b168-09128a8b1870",
+      "slug": "getting-started",
+      "parentId": null,
+      "labels": {
+        "en": "Getting Started",
+        "ar": "البداية في الجامعة"
+      },
+      "sortOrder": 10
+    },
+    {
+      "id": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "slug": "academics",
+      "parentId": null,
+      "labels": {
+        "en": "Academics & Registration",
+        "ar": "الشؤون الأكاديمية"
+      },
+      "sortOrder": 20
+    },
+    {
+      "id": "cb108940-d293-5af8-9969-96b9020b1b0e",
+      "slug": "registrar-documents",
+      "parentId": null,
+      "labels": {
+        "en": "Registrar & Documents",
+        "ar": "التسجيل والوثائق"
+      },
+      "sortOrder": 30
+    },
+    {
+      "id": "02128867-22da-53b6-80b0-175e5476bc1d",
+      "slug": "tuition-financial-support",
+      "parentId": null,
+      "labels": {
+        "en": "Tuition & Financial Support",
+        "ar": "الرسوم والدعم المالي"
+      },
+      "sortOrder": 40
+    },
+    {
+      "id": "1321750c-7367-4515-89b5-55a9f701691f",
+      "slug": "library",
+      "parentId": null,
+      "labels": {
+        "en": "Library & Research",
+        "ar": "المكتبة"
+      },
+      "sortOrder": 50
+    },
+    {
+      "id": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "slug": "student-services",
+      "parentId": null,
+      "labels": {
+        "en": "Student Services & Activities",
+        "ar": "الخدمات الطلابية"
+      },
+      "sortOrder": 60
+    },
+    {
+      "id": "1d71a117-3544-5f5f-ade0-6273a6badb29",
+      "slug": "digital-university-services",
+      "parentId": null,
+      "labels": {
+        "en": "Digital University Services",
+        "ar": "الخدمات الجامعية الرقمية"
+      },
+      "sortOrder": 70
+    },
+    {
+      "id": "b19f3934-2fd6-5b33-98c4-03d04852936d",
+      "slug": "campus-life-facilities",
+      "parentId": null,
+      "labels": {
+        "en": "Campus Life & Facilities",
+        "ar": "الحياة الجامعية والمرافق"
+      },
+      "sortOrder": 80
+    },
+    {
+      "id": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "slug": "library-services",
+      "parentId": "1321750c-7367-4515-89b5-55a9f701691f",
+      "labels": {
+        "en": "Library Services",
+        "ar": "خدمات المكتبة"
+      },
+      "sortOrder": 10
+    }
+  ],
+  "articles": [
+    {
+      "id": "d6ac2c3e-3da1-5421-9aa6-5338570c7b77",
+      "slug": "current-students-start",
+      "sectionId": "4e64f95b-3748-522e-b168-09128a8b1870",
+      "locale": "en",
+      "translationKey": "current-students-start",
+      "version": 2,
+      "title": "Start here: university student resources",
+      "summary": "Find the official starting points for academic, digital and student-support services.",
+      "markdownPath": "articles/current-students-start.md",
+      "tags": [
+        "current",
+        "orientation",
+        "start",
+        "student resources",
+        "students"
+      ],
+      "sources": [
+        {
+          "key": "uob-current-students",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Home.aspx",
+          "label": "University of Balamand Current Students",
+          "locator": "Current Students: Registrar, Student Services, Financial Support and Resources"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "55b046b4-2f0e-545f-9f1b-60c8b54214d4",
+      "slug": "first-registration-checklist",
+      "sectionId": "4e64f95b-3748-522e-b168-09128a8b1870",
+      "locale": "en",
+      "translationKey": "first-registration-checklist",
+      "version": 2,
+      "title": "Prepare for your first university registration",
+      "summary": "Find the official procedure and the form appropriate to your admission category.",
+      "markdownPath": "articles/first-registration-checklist.md",
+      "tags": [
+        "checklist",
+        "first",
+        "new students; category-specific",
+        "orientation",
+        "registration",
+        "student resources"
+      ],
+      "sources": [
+        {
+          "key": "uob-administrative-offices",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/AdministrativeOffices.aspx",
+          "label": "University of Balamand Administrative Offices",
+          "locator": "Office of Admissions: Course Registration for New Students"
+        },
+        {
+          "key": "uob-forms",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Forms.aspx",
+          "label": "University of Balamand Forms",
+          "locator": "Forms: Freshman Pre-Registration and FAS Pre-Registration"
+        },
+        {
+          "key": "uob-registration-procedure",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/RegistrationProcedure.aspx",
+          "label": "University of Balamand Registration Procedure",
+          "locator": "Registration Procedure: Fall 2026 entry"
+        },
+        {
+          "key": "uob-undergraduate-admissions",
+          "url": "https://www.balamand.edu.lb/ProspectiveStudents/Pages/UndergraduateAdmissions.aspx",
+          "label": "UOB Undergraduate Admissions",
+          "locator": "Freshman category; admission and registration conditions"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "f20f6b3e-46b0-5380-83ca-d0e2223ea847",
+      "slug": "academic-advising",
+      "sectionId": "4e64f95b-3748-522e-b168-09128a8b1870",
+      "locale": "en",
+      "translationKey": "academic-advising",
+      "version": 2,
+      "title": "Working with your academic advisor",
+      "summary": "Prepare for a discussion about course choices and your programme requirements.",
+      "markdownPath": "articles/academic-advising.md",
+      "tags": [
+        "academic",
+        "advising",
+        "orientation",
+        "student resources",
+        "undergraduate students"
+      ],
+      "sources": [
+        {
+          "key": "uob-administrative-offices",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/AdministrativeOffices.aspx",
+          "label": "University of Balamand Administrative Offices",
+          "locator": "Office of Admissions: Course Registration for New Students"
+        },
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF p. 16: Academic Advising"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "cf563046-43fb-5f31-b5a7-3818eb906259",
+      "slug": "international-student-support",
+      "sectionId": "4e64f95b-3748-522e-b168-09128a8b1870",
+      "locale": "en",
+      "translationKey": "international-student-support",
+      "version": 2,
+      "title": "International student support",
+      "summary": "Find the university office that supports international students.",
+      "markdownPath": "articles/international-student-support.md",
+      "tags": [
+        "international",
+        "orientation",
+        "student",
+        "student resources",
+        "support"
+      ],
+      "sources": [
+        {
+          "key": "uob-international-students",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/Pages/InternationalStdsOffice.aspx",
+          "label": "International Students Office",
+          "locator": "International Students Office: opening description only"
+        },
+        {
+          "key": "uob-student-affairs",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/StudentAffairs.aspx",
+          "label": "Office of Student Affairs",
+          "locator": "OSA Divisions: International Students"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "f5c9b14f-9efe-5a65-874a-3cba4eb004b4",
+      "slug": "university-offices",
+      "sectionId": "4e64f95b-3748-522e-b168-09128a8b1870",
+      "locale": "en",
+      "translationKey": "university-offices",
+      "version": 2,
+      "title": "Finding the right university office",
+      "summary": "Match your question to the office responsible for that service.",
+      "markdownPath": "articles/university-offices.md",
+      "tags": ["offices", "orientation", "student resources", "university"],
+      "sources": [
+        {
+          "key": "uob-administrative-offices",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/AdministrativeOffices.aspx",
+          "label": "University of Balamand Administrative Offices",
+          "locator": "Office of the Comptroller; Office of Procurement and Campus Services; Office of Construction and Maintenance"
+        },
+        {
+          "key": "uob-registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+          "label": "Office of the Registrar",
+          "locator": "Office functions"
+        },
+        {
+          "key": "uob-student-affairs",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/StudentAffairs.aspx",
+          "label": "Office of Student Affairs",
+          "locator": "OSA Divisions"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "688cc525-e178-49e7-8bdb-826d272a62ab",
+      "slug": "academic-calendar",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "locale": "en",
+      "translationKey": "academic-calendar",
+      "version": 3,
+      "title": "Finding the academic calendar",
+      "summary": "Find the official student calendar for the academic year you need.",
+      "markdownPath": "articles/academic-calendar.md",
+      "tags": ["academic", "academics", "calendar", "registration"],
+      "sources": [
+        {
+          "key": "uob-calendar",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/AcademicCalendar.aspx",
+          "label": "University of Balamand Academic Calendar",
+          "locator": "UOB Academic Calendar: student calendars by academic year"
+        },
+        {
+          "key": "uob-registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+          "label": "Office of the Registrar",
+          "locator": "Academic Calendar"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "5907c792-3c3b-4086-a87c-fa7143be4afd",
+      "slug": "academic-calendar-ar",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "locale": "ar",
+      "translationKey": "academic-calendar",
+      "version": 3,
+      "title": "العثور على التقويم الأكاديمي",
+      "summary": "أين تجد التقويم الرسمي للطلاب بحسب السنة الأكاديمية.",
+      "markdownPath": "articles/academic-calendar-ar.md",
+      "tags": ["التسجيل", "التقويم الأكاديمي", "السنة الأكاديمية"],
+      "sources": [
+        {
+          "key": "uob-calendar",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/AcademicCalendar.aspx",
+          "label": "University of Balamand Academic Calendar",
+          "locator": "UOB Academic Calendar: student calendars by academic year"
+        },
+        {
+          "key": "uob-registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+          "label": "Office of the Registrar",
+          "locator": "Academic Calendar"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "a7085842-1a42-4795-97a8-fd6b92190045",
+      "slug": "university-catalogue",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "locale": "en",
+      "translationKey": null,
+      "version": 3,
+      "title": "Finding the university catalogue",
+      "summary": "Find the general catalogue and the relevant faculty, campus and level.",
+      "markdownPath": "articles/university-catalogue.md",
+      "tags": ["academics", "catalogue", "registration", "university"],
+      "sources": [
+        {
+          "key": "uob-catalogue",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Catalogue.aspx",
+          "label": "University of Balamand Catalogue",
+          "locator": "Catalogue 2026-2027: General Section; faculty and institute entries; Previous Catalogues"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "09662f92-ade0-5b85-a899-3f3e2977b4f1",
+      "slug": "course-offering",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "locale": "en",
+      "translationKey": "course-offering",
+      "version": 2,
+      "title": "Finding semester course offerings",
+      "summary": "Locate the official offering for the semester you plan to attend.",
+      "markdownPath": "articles/course-offering.md",
+      "tags": ["academics", "course", "offering", "registration"],
+      "sources": [
+        {
+          "key": "uob-course-offering",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/CourseOffering.aspx",
+          "label": "University of Balamand Course Offering",
+          "locator": "Course Offering: Spring 2026-2027 and Fall 2026-2027 entries"
+        },
+        {
+          "key": "uob-registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+          "label": "Office of the Registrar",
+          "locator": "Course Offering & Room Assignment"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "05025aeb-94e3-5453-8858-4cab8e9cfd0b",
+      "slug": "course-registration",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "locale": "en",
+      "translationKey": "course-registration",
+      "version": 2,
+      "title": "Find the correct semester registration procedure",
+      "summary": "Find the published semester procedure before registering for courses.",
+      "markdownPath": "articles/course-registration.md",
+      "tags": ["academics", "course", "registration"],
+      "sources": [
+        {
+          "key": "uob-fall-registration-2026",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/CurrentStudents/RPFall2026.pdf",
+          "label": "UOB Fall 2026 Registration Procedure",
+          "locator": "PDF p. 1: Fall 2026 dates; reviewed as a past-semester reference, not upcoming-semester instructions"
+        },
+        {
+          "key": "uob-registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+          "label": "Office of the Registrar",
+          "locator": "Registration and Graduation"
+        },
+        {
+          "key": "uob-registration-procedure",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/RegistrationProcedure.aspx",
+          "label": "University of Balamand Registration Procedure",
+          "locator": "Registration Procedure: semester entries"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "4b85b0dc-708c-50df-ad33-4ee11d3772f1",
+      "slug": "drop-add-withdrawal",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "locale": "en",
+      "translationKey": "drop-add-withdrawal",
+      "version": 2,
+      "title": "Adding, dropping and withdrawing from courses",
+      "summary": "Find official deadline and approval guidance before changing course registration.",
+      "markdownPath": "articles/drop-add-withdrawal.md",
+      "tags": [
+        "academics",
+        "add",
+        "drop",
+        "registration",
+        "undergraduate withdrawal guidance; other levels require their own rules",
+        "withdrawal"
+      ],
+      "sources": [
+        {
+          "key": "uob-calendar",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/AcademicCalendar.aspx",
+          "label": "University of Balamand Academic Calendar",
+          "locator": "Academic-year calendar directory"
+        },
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF pp. 26-27: Attendance at and Withdrawal from Courses"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "fd9f12c4-3a56-50b6-9117-e71f31e8f9b8",
+      "slug": "undergraduate-credit-load",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "locale": "en",
+      "translationKey": "undergraduate-credit-load",
+      "version": 2,
+      "title": "Plan an undergraduate credit load",
+      "summary": "Find the general and faculty-specific rules for your study load.",
+      "markdownPath": "articles/undergraduate-credit-load.md",
+      "tags": [
+        "academics",
+        "credit",
+        "load",
+        "registration",
+        "undergraduate",
+        "undergraduate students"
+      ],
+      "sources": [
+        {
+          "key": "uob-catalogue",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Catalogue.aspx",
+          "label": "University of Balamand Catalogue",
+          "locator": "Faculty-specific catalogue availability"
+        },
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF p. 24: A. Credit Load; B. Categories of Students"
+        },
+        {
+          "key": "uob-fas-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/FASUndergrad.pdf",
+          "label": "UOB Catalogue 2026-2027: Faculty of Arts and Sciences Undergraduate",
+          "locator": "PDF p. 7: Academic Rules and Regulations, Credit Load; FAS-specific example"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "ee6d829c-c258-55e3-b89e-c926ce7d53e6",
+      "slug": "undergraduate-grades",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "locale": "en",
+      "translationKey": "undergraduate-grades",
+      "version": 2,
+      "title": "Interpret undergraduate grades and transcript codes",
+      "summary": "Find the official explanation of undergraduate grades and transcript notations.",
+      "markdownPath": "articles/undergraduate-grades.md",
+      "tags": [
+        "academics",
+        "grades",
+        "registration",
+        "undergraduate",
+        "undergraduate students"
+      ],
+      "sources": [
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF p. 25: D. Grading System"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "57abfc43-c48b-54c0-ab0f-5f16744e611c",
+      "slug": "incomplete-makeup",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "locale": "en",
+      "translationKey": "incomplete-makeup",
+      "version": 2,
+      "title": "Incomplete grades and make-up examinations",
+      "summary": "Locate the rules and responsible faculty for unfinished academic work.",
+      "markdownPath": "articles/incomplete-makeup.md",
+      "tags": [
+        "academics",
+        "incomplete",
+        "makeup",
+        "registration",
+        "undergraduate students"
+      ],
+      "sources": [
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF p. 26: E. Incomplete Grades and Make-up Examinations"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "904e543c-c530-57da-bdcb-d26c2033955d",
+      "slug": "repeating-courses",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "locale": "en",
+      "translationKey": "repeating-courses",
+      "version": 2,
+      "title": "Repeating undergraduate courses",
+      "summary": "Check the applicable repeat-course rules before choosing a course again.",
+      "markdownPath": "articles/repeating-courses.md",
+      "tags": [
+        "academics",
+        "courses",
+        "registration",
+        "repeating",
+        "undergraduate students"
+      ],
+      "sources": [
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF p. 27: G. Repeating Courses"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "0e61b13d-600b-50d6-a106-43537f82921d",
+      "slug": "academic-standing",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "locale": "en",
+      "translationKey": "academic-standing",
+      "version": 2,
+      "title": "Undergraduate academic standing",
+      "summary": "Find the rules relevant to academic evaluation and standing.",
+      "markdownPath": "articles/academic-standing.md",
+      "tags": [
+        "academic",
+        "academics",
+        "registration",
+        "standing",
+        "undergraduate students"
+      ],
+      "sources": [
+        {
+          "key": "uob-catalogue",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Catalogue.aspx",
+          "label": "University of Balamand Catalogue",
+          "locator": "Faculty-specific catalogue sections"
+        },
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF pp. 27-28: H. Scholastic Standing"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "8a853580-6107-5377-94b6-a2ce406353ee",
+      "slug": "change-major",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "locale": "en",
+      "translationKey": "change-major",
+      "version": 2,
+      "title": "Changing your major",
+      "summary": "Find the official rules before requesting a programme change.",
+      "markdownPath": "articles/change-major.md",
+      "tags": [
+        "academics",
+        "change",
+        "major",
+        "registration",
+        "undergraduate students"
+      ],
+      "sources": [
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF p. 20: Change of Major"
+        },
+        {
+          "key": "uob-forms",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Forms.aspx",
+          "label": "University of Balamand Forms",
+          "locator": "Petition Form"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "0659494d-b6ac-555e-aa97-f4e392a5a24e",
+      "slug": "graduate-study-rules",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "locale": "en",
+      "translationKey": "graduate-study-rules",
+      "version": 2,
+      "title": "Understanding graduate study regulations",
+      "summary": "Find graduate rules without applying undergraduate requirements to your programme.",
+      "markdownPath": "articles/graduate-study-rules.md",
+      "tags": [
+        "academics",
+        "graduate",
+        "graduate students; degree-specific exceptions",
+        "registration",
+        "rules",
+        "study"
+      ],
+      "sources": [
+        {
+          "key": "uob-catalogue",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Catalogue.aspx",
+          "label": "University of Balamand Catalogue",
+          "locator": "Graduate faculty and institute entries"
+        },
+        {
+          "key": "uob-catalogue-graduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Graduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Graduate",
+          "locator": "PDF pp. 15-22: Academic Regulations, Evaluation, Assessment and Graduate Tracks"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "30942952-e915-5c4d-9c6e-5e961ec489cd",
+      "slug": "academic-integrity-copyright",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "locale": "en",
+      "translationKey": "academic-integrity-copyright",
+      "version": 2,
+      "title": "Academic integrity and copyright",
+      "summary": "Locate the official policies governing academic work and use of sources.",
+      "markdownPath": "articles/academic-integrity-copyright.md",
+      "tags": [
+        "academic",
+        "academics",
+        "copyright",
+        "integrity",
+        "registration"
+      ],
+      "sources": [
+        {
+          "key": "uob-student-policies",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Policies.aspx",
+          "label": "University of Balamand Student Policies",
+          "locator": "Academic integrity and Copyright Policies"
+        },
+        {
+          "key": "uob-university-policies",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/University-Policies.aspx",
+          "label": "University of Balamand University Policies",
+          "locator": "Student Disciplinary Action Policy and university policy directory"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "8456f538-a371-5c3f-a92c-6267ada934bc",
+      "slug": "responsible-ai-use",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "locale": "en",
+      "translationKey": "responsible-ai-use",
+      "version": 2,
+      "title": "Responsible use of AI in coursework and research",
+      "summary": "Check university and course rules before using AI in academic work.",
+      "markdownPath": "articles/responsible-ai-use.md",
+      "tags": ["academics", "ai", "registration", "responsible", "use"],
+      "sources": [
+        {
+          "key": "uob-ai-policy",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Documents/AIintegration.pdf",
+          "label": "UOB Policy on AI Integration in Academic Work and Research",
+          "locator": "PDF pp. 1-2: scope; pp. 6-7: integrity/data; p. 10: course policies; pp. 12-14: student responsibilities and AI Use Statement"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "40b9a8bb-3c1d-46d1-8f56-13869d22bb30",
+      "slug": "registrar-services",
+      "sectionId": "cb108940-d293-5af8-9969-96b9020b1b0e",
+      "locale": "en",
+      "translationKey": null,
+      "version": 3,
+      "title": "Registrar documents and academic services",
+      "summary": "Find the university route for academic records and official documents.",
+      "markdownPath": "articles/registrar-services.md",
+      "tags": ["documents", "registrar", "services"],
+      "sources": [
+        {
+          "key": "uob-registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+          "label": "Office of the Registrar",
+          "locator": "Registration and Graduation; Final Grades; Certificates, Diplomas & Transcripts"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "6d2d5aef-a5a6-4e75-9c44-2bee43e193d6",
+      "slug": "student-forms",
+      "sectionId": "cb108940-d293-5af8-9969-96b9020b1b0e",
+      "locale": "en",
+      "translationKey": null,
+      "version": 3,
+      "title": "Where to find student forms",
+      "summary": "Use the official directory to locate the form appropriate to your request.",
+      "markdownPath": "articles/student-forms.md",
+      "tags": ["documents", "forms", "registrar", "student"],
+      "sources": [
+        {
+          "key": "uob-forms",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Forms.aspx",
+          "label": "University of Balamand Forms",
+          "locator": "Forms: directory entries"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "0c4dbbf5-9a7b-5709-955d-39129f11d721",
+      "slug": "transcript-request",
+      "sectionId": "cb108940-d293-5af8-9969-96b9020b1b0e",
+      "locale": "en",
+      "translationKey": "transcript-request",
+      "version": 2,
+      "title": "Requesting an official transcript",
+      "summary": "Find the Registrar route for an official transcript request.",
+      "markdownPath": "articles/transcript-request.md",
+      "tags": ["documents", "registrar", "request", "transcript"],
+      "sources": [
+        {
+          "key": "uob-registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+          "label": "Office of the Registrar",
+          "locator": "Certificates, Diplomas & Transcripts"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "c07c71f9-5042-5c01-a6a8-de3d9a54dbc7",
+      "slug": "enrollment-certificates",
+      "sectionId": "cb108940-d293-5af8-9969-96b9020b1b0e",
+      "locale": "en",
+      "translationKey": "enrollment-certificates",
+      "version": 2,
+      "title": "Requesting an enrollment certificate",
+      "summary": "Find the official route for asking the Registrar about proof of enrollment.",
+      "markdownPath": "articles/enrollment-certificates.md",
+      "tags": ["certificates", "documents", "enrollment", "registrar"],
+      "sources": [
+        {
+          "key": "uob-registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+          "label": "Office of the Registrar",
+          "locator": "Certificates, Diplomas & Transcripts"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "1f5a59c1-53c2-5228-a0fb-879e57fb2538",
+      "slug": "third-party-document-collection",
+      "sectionId": "cb108940-d293-5af8-9969-96b9020b1b0e",
+      "locale": "en",
+      "translationKey": "third-party-document-collection",
+      "version": 2,
+      "title": "Authorise another person to collect university documents",
+      "summary": "Locate the official release form before arranging collection by another person.",
+      "markdownPath": "articles/third-party-document-collection.md",
+      "tags": [
+        "collection",
+        "document",
+        "documents",
+        "party",
+        "registrar",
+        "third"
+      ],
+      "sources": [
+        {
+          "key": "uob-document-release-form",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/Documents/DocumentReleaseForm.pdf",
+          "label": "UOB Document Release Form",
+          "locator": "PDF p. 1: authorisation, student passport/ID copy, collector ID copy, signatures and submission"
+        },
+        {
+          "key": "uob-registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+          "label": "Office of the Registrar",
+          "locator": "Certificates, Diplomas & Transcripts: Document Release Form link"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "ca38fbe7-6429-5d4a-ae78-d41bd0b08962",
+      "slug": "graduation-diploma-clearance",
+      "sectionId": "cb108940-d293-5af8-9969-96b9020b1b0e",
+      "locale": "en",
+      "translationKey": "graduation-diploma-clearance",
+      "version": 2,
+      "title": "Graduation, diplomas and clearance",
+      "summary": "Identify the offices to consult about graduation documents and outstanding library items.",
+      "markdownPath": "articles/graduation-diploma-clearance.md",
+      "tags": ["clearance", "diploma", "documents", "graduation", "registrar"],
+      "sources": [
+        {
+          "key": "uob-library-borrowing",
+          "url": "https://www.balamand.edu.lb/Library/Services/Pages/BorrowingServices.aspx",
+          "label": "University of Balamand Library Borrowing Services",
+          "locator": "Charges: university clearance and returned items"
+        },
+        {
+          "key": "uob-registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+          "label": "Office of the Registrar",
+          "locator": "Registration and Graduation; Certificates, Diplomas & Transcripts"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "78e01451-01ca-58ae-ae87-e0943fbff62c",
+      "slug": "academic-petitions",
+      "sectionId": "cb108940-d293-5af8-9969-96b9020b1b0e",
+      "locale": "en",
+      "translationKey": "academic-petitions",
+      "version": 2,
+      "title": "Submitting an academic petition",
+      "summary": "Locate the official petition entry and clarify the approval route for your request.",
+      "markdownPath": "articles/academic-petitions.md",
+      "tags": ["academic", "documents", "petitions", "registrar"],
+      "sources": [
+        {
+          "key": "uob-forms",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Forms.aspx",
+          "label": "University of Balamand Forms",
+          "locator": "Petition Form and ONLINE FORMS"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "54f5dd77-611a-5efb-bb64-2fa7e5b05652",
+      "slug": "tuition-fees-payments",
+      "sectionId": "02128867-22da-53b6-80b0-175e5476bc1d",
+      "locale": "en",
+      "translationKey": "tuition-fees-payments",
+      "version": 2,
+      "title": "Tuition, payments and payment arrangements",
+      "summary": "Find the official fee reference and the office responsible for billing questions.",
+      "markdownPath": "articles/tuition-fees-payments.md",
+      "tags": ["fees", "financial support", "payments", "tuition"],
+      "sources": [
+        {
+          "key": "uob-administrative-offices",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/AdministrativeOffices.aspx",
+          "label": "University of Balamand Administrative Offices",
+          "locator": "Office of the Comptroller"
+        },
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF pp. 17-19: Fees and Expenses; Method of Payment; Payment of Fees"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "e6e83582-e9ea-5b3f-b6e4-96eae4e0d164",
+      "slug": "tuition-refunds",
+      "sectionId": "02128867-22da-53b6-80b0-175e5476bc1d",
+      "locale": "en",
+      "translationKey": "tuition-refunds",
+      "version": 2,
+      "title": "Withdrawal refunds and financial consequences",
+      "summary": "Check financial consequences separately from academic withdrawal approval.",
+      "markdownPath": "articles/tuition-refunds.md",
+      "tags": ["financial support", "refunds", "tuition"],
+      "sources": [
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF p. 18: Withdrawals; p. 19: Payment of Fees"
+        },
+        {
+          "key": "uob-financial-support",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/FinancialSupport/Pages/FinancialSupport.aspx",
+          "label": "University of Balamand Financial Support",
+          "locator": "Financial Aid Restrictions: withdrawal and repeated courses"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "204818c2-6010-5ec8-bf6c-c6cf84080daf",
+      "slug": "financial-aid-application",
+      "sectionId": "02128867-22da-53b6-80b0-175e5476bc1d",
+      "locale": "en",
+      "translationKey": "financial-aid-application",
+      "version": 2,
+      "title": "Applying for and renewing financial aid",
+      "summary": "Find the application route, document checklist and renewal information.",
+      "markdownPath": "articles/financial-aid-application.md",
+      "tags": [
+        "aid",
+        "application",
+        "financial",
+        "financial support",
+        "tuition"
+      ],
+      "sources": [
+        {
+          "key": "uob-financial-aid-documents",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/CurrentStudents/FinancialAidRequiredDocuments.pdf",
+          "label": "Financial Aid Application: Required Documents",
+          "locator": "PDF p. 1: Required Documents"
+        },
+        {
+          "key": "uob-financial-support",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/FinancialSupport/Pages/FinancialSupport.aspx",
+          "label": "University of Balamand Financial Support",
+          "locator": "A. Financial Aid: Application Process and Restrictions"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "ac8b8d2d-2f58-5107-abaa-e97f0707bd1c",
+      "slug": "sibling-grants",
+      "sectionId": "02128867-22da-53b6-80b0-175e5476bc1d",
+      "locale": "en",
+      "translationKey": "sibling-grants",
+      "version": 2,
+      "title": "Sibling tuition grants",
+      "summary": "Find the sibling-support category and obtain the applicable conditions.",
+      "markdownPath": "articles/sibling-grants.md",
+      "tags": ["financial support", "grants", "sibling", "tuition"],
+      "sources": [
+        {
+          "key": "uob-catalogue-graduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Graduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Graduate",
+          "locator": "PDF p. 12: Siblings"
+        },
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF p. 13: B. Siblings"
+        },
+        {
+          "key": "uob-financial-support",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/FinancialSupport/Pages/FinancialSupport.aspx",
+          "label": "University of Balamand Financial Support",
+          "locator": "B. Siblings"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "b59b03d8-ce35-5c02-84d4-cdcb30db5654",
+      "slug": "merit-scholarships",
+      "sectionId": "02128867-22da-53b6-80b0-175e5476bc1d",
+      "locale": "en",
+      "translationKey": "merit-scholarships",
+      "version": 2,
+      "title": "Merit scholarships",
+      "summary": "Locate merit-support information and clarify award and renewal conditions.",
+      "markdownPath": "articles/merit-scholarships.md",
+      "tags": ["financial support", "merit", "scholarships", "tuition"],
+      "sources": [
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF pp. 13-14: C. Merit Scholarships"
+        },
+        {
+          "key": "uob-financial-support",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/FinancialSupport/Pages/FinancialSupport.aspx",
+          "label": "University of Balamand Financial Support",
+          "locator": "C. Merit Scholarships"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "24448d5a-9620-5acb-b529-0769028ed32d",
+      "slug": "athletic-scholarships",
+      "sectionId": "02128867-22da-53b6-80b0-175e5476bc1d",
+      "locale": "en",
+      "translationKey": "athletic-scholarships",
+      "version": 2,
+      "title": "Athletic scholarships",
+      "summary": "Find the university route for athletic financial support.",
+      "markdownPath": "articles/athletic-scholarships.md",
+      "tags": ["athletic", "financial support", "scholarships", "tuition"],
+      "sources": [
+        {
+          "key": "uob-athletics",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/CampusLife/Pages/Athletics.aspx",
+          "label": "UOB Athletics, Wellness and Recreation",
+          "locator": "Athletic Scholarship and application links"
+        },
+        {
+          "key": "uob-financial-support",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/FinancialSupport/Pages/FinancialSupport.aspx",
+          "label": "University of Balamand Financial Support",
+          "locator": "E. Athletic Scholarships"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "5a935627-eb7b-54d0-b56e-1b8a9b6eb39a",
+      "slug": "student-work-program",
+      "sectionId": "02128867-22da-53b6-80b0-175e5476bc1d",
+      "locale": "en",
+      "translationKey": "student-work-program",
+      "version": 2,
+      "title": "Student Work Program",
+      "summary": "Find the current university route for student-work support.",
+      "markdownPath": "articles/student-work-program.md",
+      "tags": ["financial support", "program", "student", "tuition", "work"],
+      "sources": [
+        {
+          "key": "uob-financial-support",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/FinancialSupport/Pages/FinancialSupport.aspx",
+          "label": "University of Balamand Financial Support",
+          "locator": "F. Student Work"
+        },
+        {
+          "key": "uob-student-affairs",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/StudentAffairs.aspx",
+          "label": "Office of Student Affairs",
+          "locator": "OSA Divisions: Student Work Program"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "5e5f68af-2688-513d-9c5e-ca4e257c9156",
+      "slug": "graduate-assistantships",
+      "sectionId": "02128867-22da-53b6-80b0-175e5476bc1d",
+      "locale": "en",
+      "translationKey": "graduate-assistantships",
+      "version": 2,
+      "title": "Graduate assistantships",
+      "summary": "Find the faculty route for graduate assistantship consideration.",
+      "markdownPath": "articles/graduate-assistantships.md",
+      "tags": [
+        "assistantships",
+        "financial support",
+        "graduate",
+        "master's students; faculty-specific",
+        "tuition"
+      ],
+      "sources": [
+        {
+          "key": "uob-catalogue-graduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Graduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Graduate",
+          "locator": "PDF p. 12: Graduate Assistantship"
+        },
+        {
+          "key": "uob-forms",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Forms.aspx",
+          "label": "University of Balamand Forms",
+          "locator": "FAS GRADUATE ASSISTANTSHIP"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "ecbfd7a2-1bb2-5e87-b864-52c8cb48a556",
+      "slug": "donor-funded-scholarships",
+      "sectionId": "02128867-22da-53b6-80b0-175e5476bc1d",
+      "locale": "en",
+      "translationKey": "donor-funded-scholarships",
+      "version": 2,
+      "title": "Finding donor-funded scholarships",
+      "summary": "Locate university-listed donor scholarships and ask about current opportunities.",
+      "markdownPath": "articles/donor-funded-scholarships.md",
+      "tags": [
+        "donor",
+        "financial support",
+        "funded",
+        "scholarships",
+        "tuition"
+      ],
+      "sources": [
+        {
+          "key": "uob-donor-scholarships",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Advancement/Pages/DonorFundedScholarships.aspx",
+          "label": "University of Balamand Donor-Funded Scholarships",
+          "locator": "List of donor-funded scholarships"
+        },
+        {
+          "key": "uob-financial-support",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/FinancialSupport/Pages/FinancialSupport.aspx",
+          "label": "University of Balamand Financial Support",
+          "locator": "H. Donor Funded Scholarships"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "3dfd4d3f-91a6-4b73-b42a-87597d3cb580",
+      "slug": "library-borrowing",
+      "sectionId": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "locale": "en",
+      "translationKey": null,
+      "version": 3,
+      "title": "Borrowing and renewing library materials",
+      "summary": "Check out, renew or reserve library material using the official library guidance.",
+      "markdownPath": "articles/library-borrowing.md",
+      "tags": ["borrowing", "library", "research"],
+      "sources": [
+        {
+          "key": "uob-library-borrowing",
+          "url": "https://www.balamand.edu.lb/Library/Services/Pages/BorrowingServices.aspx",
+          "label": "University of Balamand Library Borrowing Services",
+          "locator": "Borrowing Procedure; Loan Terms; Renewals; Reservations"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "a84fbcab-ce7e-47f7-82f8-86624f94c161",
+      "slug": "library-opening-hours",
+      "sectionId": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "locale": "en",
+      "translationKey": null,
+      "version": 3,
+      "title": "Find the applicable library opening schedule",
+      "summary": "Check the right library branch, season and service before visiting.",
+      "markdownPath": "articles/library-opening-hours.md",
+      "tags": ["hours", "library", "opening", "research"],
+      "sources": [
+        {
+          "key": "uob-library",
+          "url": "https://www.balamand.edu.lb/Library/Main/Pages/default.aspx",
+          "label": "University of Balamand Libraries",
+          "locator": "Today's Opening Hours and Weekly Hours links"
+        },
+        {
+          "key": "uob-library-hours",
+          "url": "https://www.balamand.edu.lb/Library/AboutUs/Pages/OpeningHours.aspx",
+          "label": "University of Balamand Library Opening Hours",
+          "locator": "Regular Opening Hours; Summer Opening Hours; Main Campus circulation"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "f79c1fa3-506c-5751-89b8-cd3688fef757",
+      "slug": "library-catalogue-databases",
+      "sectionId": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "locale": "en",
+      "translationKey": "library-catalogue-databases",
+      "version": 2,
+      "title": "Finding books, journals and databases",
+      "summary": "Choose an official library search tool for the material you need.",
+      "markdownPath": "articles/library-catalogue-databases.md",
+      "tags": ["catalogue", "databases", "library", "research"],
+      "sources": [
+        {
+          "key": "uob-library",
+          "url": "https://www.balamand.edu.lb/Library/Main/Pages/default.aspx",
+          "label": "University of Balamand Libraries",
+          "locator": "Resources: Library Catalog, A-Z Databases, Journal/eBook Finder; Research Guides"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "e3ccf6e6-b2af-5f93-9ceb-507b5b1a6604",
+      "slug": "library-off-campus",
+      "sectionId": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "locale": "en",
+      "translationKey": "library-off-campus",
+      "version": 2,
+      "title": "Access library resources from outside campus",
+      "summary": "Use the library remote-access guidance when studying away from campus.",
+      "markdownPath": "articles/library-off-campus.md",
+      "tags": ["campus", "library", "off", "research"],
+      "sources": [
+        {
+          "key": "uob-library-off-campus",
+          "url": "https://www.balamand.edu.lb/Library/Services/Pages/OffCampus.aspx",
+          "label": "UOB Libraries Off-Campus Access",
+          "locator": "Off-Campus Access: email credentials and support"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "d551a8a1-67e4-54be-8d61-c5588fff6a7b",
+      "slug": "library-course-reserves",
+      "sectionId": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "locale": "en",
+      "translationKey": "library-course-reserves",
+      "version": 2,
+      "title": "Find and use course-reserve materials",
+      "summary": "Find readings placed on reserve for your course.",
+      "markdownPath": "articles/library-course-reserves.md",
+      "tags": ["course", "library", "research", "reserves"],
+      "sources": [
+        {
+          "key": "uob-library-course-reserve",
+          "url": "https://www.balamand.edu.lb/Library/Services/Pages/CourseReserve.aspx",
+          "label": "UOB Libraries Course Reserve",
+          "locator": "Course Print and Electronic Reserve: For Students"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "82a2a18b-9a3c-5d3a-bf5c-4fefc735a73c",
+      "slug": "library-ill-intercampus",
+      "sectionId": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "locale": "en",
+      "translationKey": "library-ill-intercampus",
+      "version": 2,
+      "title": "Interlibrary and inter-campus loans",
+      "summary": "Request material unavailable at your branch through the appropriate library service.",
+      "markdownPath": "articles/library-ill-intercampus.md",
+      "tags": ["ill", "intercampus", "library", "research"],
+      "sources": [
+        {
+          "key": "uob-library-ill",
+          "url": "https://www.balamand.edu.lb/Library/Services/Pages/ILLDDS.aspx",
+          "label": "UOB Libraries Interlibrary Loan and Document Delivery",
+          "locator": "Borrowing materials from outside UOB Libraries; Responsibility of Requestors; Inter-campus Loan"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "bd9b5153-e2e8-5898-a19b-ce8c0c09641d",
+      "slug": "library-printing",
+      "sectionId": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "locale": "en",
+      "translationKey": "library-printing",
+      "version": 2,
+      "title": "Use Main Campus library printing and report problems",
+      "summary": "Find library print-service instructions and ask for help with quotas or failed jobs.",
+      "markdownPath": "articles/library-printing.md",
+      "tags": ["library", "printing", "research"],
+      "sources": [
+        {
+          "key": "uob-library-printing",
+          "url": "https://www.balamand.edu.lb/Library/Services/Documents/PrintingServices.pdf",
+          "label": "UOB Libraries Printing Services",
+          "locator": "PDF p. 1: Printing terms and conditions; Scanning; Photocopying"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "f154071b-09aa-55fb-a933-d22d6c70310f",
+      "slug": "library-training-help",
+      "sectionId": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "locale": "en",
+      "translationKey": "library-training-help",
+      "version": 2,
+      "title": "Arrange research help or library training",
+      "summary": "Find individual research support, orientation and subject-related library training.",
+      "markdownPath": "articles/library-training-help.md",
+      "tags": ["help", "library", "research", "training"],
+      "sources": [
+        {
+          "key": "uob-library",
+          "url": "https://www.balamand.edu.lb/Library/Main/Pages/default.aspx",
+          "label": "University of Balamand Libraries",
+          "locator": "Help: Ask a Librarian"
+        },
+        {
+          "key": "uob-library-training",
+          "url": "https://www.balamand.edu.lb/Library/Services/Pages/WOT.aspx",
+          "label": "UOB Libraries Workshops, Orientation and Training",
+          "locator": "Workshops, Orientation and Training; Orientation; further help"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "29d2e135-09f0-50ad-983e-28306eeb25dd",
+      "slug": "library-study-spaces-conduct",
+      "sectionId": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "locale": "en",
+      "translationKey": "library-study-spaces-conduct",
+      "version": 2,
+      "title": "Study spaces, room reservations and library conduct",
+      "summary": "Find study-space booking and understand the library conduct rules.",
+      "markdownPath": "articles/library-study-spaces-conduct.md",
+      "tags": ["conduct", "library", "research", "spaces", "study"],
+      "sources": [
+        {
+          "key": "uob-library",
+          "url": "https://www.balamand.edu.lb/Library/Main/Pages/default.aspx",
+          "label": "University of Balamand Libraries",
+          "locator": "Services: Book a Study Room; Facilities Reservation"
+        },
+        {
+          "key": "uob-library-conduct",
+          "url": "https://www.balamand.edu.lb/Library/AboutUs/Pages/CodeOfConduct.aspx",
+          "label": "UOB Libraries Code of Conduct",
+          "locator": "Code of Conduct: quiet areas, group work and furniture"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "eb82fbe0-98b4-5680-986b-f593f0d9faa7",
+      "slug": "library-thesis-deposit",
+      "sectionId": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "locale": "en",
+      "translationKey": "library-thesis-deposit",
+      "version": 2,
+      "title": "Preparing and depositing a thesis or project",
+      "summary": "Locate graduate writing templates, formatting guidance and deposit forms.",
+      "markdownPath": "articles/library-thesis-deposit.md",
+      "tags": [
+        "deposit",
+        "graduate project, thesis and dissertation students",
+        "library",
+        "research",
+        "thesis"
+      ],
+      "sources": [
+        {
+          "key": "uob-library-graduate-services",
+          "url": "https://www.balamand.edu.lb/Library/Services/Pages/GraduateServices.aspx",
+          "label": "UOB Libraries Graduate Services",
+          "locator": "Projects, Theses, and Dissertations Instructions; Referencing Manuals"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "fd2e0702-4bb7-4297-8cad-e0586c3b07bd",
+      "slug": "student-affairs",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "locale": "en",
+      "translationKey": null,
+      "version": 3,
+      "title": "Finding Office of Student Affairs services",
+      "summary": "Find the appropriate Student Affairs division and campus office.",
+      "markdownPath": "articles/student-affairs.md",
+      "tags": ["affairs", "student", "student affairs", "student services"],
+      "sources": [
+        {
+          "key": "uob-student-affairs",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/StudentAffairs.aspx",
+          "label": "Office of Student Affairs",
+          "locator": "OSA Divisions; Office Locations"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "994ff6ad-2441-5027-8a78-5d1295314cf6",
+      "slug": "clubs-societies",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "locale": "en",
+      "translationKey": "clubs-societies",
+      "version": 2,
+      "title": "Joining clubs and organizing activities",
+      "summary": "Find the university office supporting clubs and student activities.",
+      "markdownPath": "articles/clubs-societies.md",
+      "tags": ["clubs", "societies", "student affairs", "student services"],
+      "sources": [
+        {
+          "key": "uob-clubs",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/CampusLife/Pages/ClubsSocieties.aspx",
+          "label": "UOB Clubs and Societies",
+          "locator": "Clubs and Societies: participation; Office of Campus Life and Student Development"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "2346f046-01ce-55d0-9fa0-f70d93bbb671",
+      "slug": "student-committees",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "locale": "en",
+      "translationKey": "student-committees",
+      "version": 2,
+      "title": "Participating in student committees",
+      "summary": "Find where to ask about contributing to university or faculty committees.",
+      "markdownPath": "articles/student-committees.md",
+      "tags": ["committees", "student", "student affairs", "student services"],
+      "sources": [
+        {
+          "key": "uob-student-committees",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/CampusLife/Pages/StudentCommittees.aspx",
+          "label": "UOB Student Committees",
+          "locator": "Student Committees: participation and further information"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "9aa4af34-cf5f-5400-bfd7-cd9774eb51f1",
+      "slug": "athletics-recreation",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "locale": "en",
+      "translationKey": "athletics-recreation",
+      "version": 2,
+      "title": "Athletics, wellness and recreation",
+      "summary": "Find recreational and competitive sport opportunities through the university.",
+      "markdownPath": "articles/athletics-recreation.md",
+      "tags": [
+        "athletics",
+        "recreation",
+        "student affairs",
+        "student services"
+      ],
+      "sources": [
+        {
+          "key": "uob-athletics",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/CampusLife/Pages/Athletics.aspx",
+          "label": "UOB Athletics, Wellness and Recreation",
+          "locator": "Athletics Wellness & Recreation; varsity and application links"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "e7af827b-0964-5ee0-ae18-20095497d1e9",
+      "slug": "career-support",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "locale": "en",
+      "translationKey": "career-support",
+      "version": 2,
+      "title": "Career guidance, internships and employment resources",
+      "summary": "Find support with applications, career preparation and opportunities.",
+      "markdownPath": "articles/career-support.md",
+      "tags": ["career", "student affairs", "student services", "support"],
+      "sources": [
+        {
+          "key": "uob-career-services",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/CareerServices/Pages/default.aspx",
+          "label": "University of Balamand Career Services Center",
+          "locator": "Career Services: Services We Provide; Contact Info; latest opportunities"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "7f700a82-2384-5e03-a309-8543e1b075f8",
+      "slug": "counseling-services",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "locale": "en",
+      "translationKey": "counseling-services",
+      "version": 2,
+      "title": "Accessing counseling services",
+      "summary": "Find university counseling support and its current contact route.",
+      "markdownPath": "articles/counseling-services.md",
+      "tags": ["counseling", "services", "student affairs", "student services"],
+      "sources": [
+        {
+          "key": "uob-counseling",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/Pages/CounselingCenter.aspx",
+          "label": "University of Balamand Counseling Center",
+          "locator": "Counseling Center: Services We Provide; Contact Info"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "7962b65b-5a54-53ea-a4b2-72c4d335fe55",
+      "slug": "health-services-insurance",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "locale": "en",
+      "translationKey": "health-services-insurance",
+      "version": 2,
+      "title": "Health services and insurance information",
+      "summary": "Find campus healthcare information and the university health-insurance form entry.",
+      "markdownPath": "articles/health-services-insurance.md",
+      "tags": [
+        "health",
+        "insurance",
+        "services",
+        "student affairs",
+        "student services"
+      ],
+      "sources": [
+        {
+          "key": "uob-forms",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Forms.aspx",
+          "label": "University of Balamand Forms",
+          "locator": "Health Insurance"
+        },
+        {
+          "key": "uob-health-center",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/Pages/UniversityHealthCentre.aspx",
+          "label": "University of Balamand Health Center",
+          "locator": "University Health Center: services; location; Schedule of Attending Physicians"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "1d52be84-8493-5520-9f23-130ea0574bcb",
+      "slug": "accessibility-inclusion",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "locale": "en",
+      "translationKey": "accessibility-inclusion",
+      "version": 2,
+      "title": "Accessibility, accommodations and inclusion",
+      "summary": "Find the official routes for accommodations and discrimination concerns.",
+      "markdownPath": "articles/accessibility-inclusion.md",
+      "tags": [
+        "accessibility",
+        "inclusion",
+        "student affairs",
+        "student services"
+      ],
+      "sources": [
+        {
+          "key": "uob-disability-policy",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Documents/Admission%20of%20Students%20with%20Disability%20-%20Policy.pdf",
+          "label": "UOB Admission of Students with Disability Policy",
+          "locator": "PDF pp. 2-5: scope, Policy Statement and Procedures/Form"
+        },
+        {
+          "key": "uob-inclusion-policy",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Documents/Equity-Diversity%20and%20Inclusion%20-%20Policy.pdf",
+          "label": "UOB Equity, Diversity and Inclusion Policy",
+          "locator": "PDF p. 3: Procedures/Forms"
+        },
+        {
+          "key": "uob-university-policies",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/University-Policies.aspx",
+          "label": "University of Balamand University Policies",
+          "locator": "Disability and Equity, Diversity and Inclusion policy/form links"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "7d59ff11-5129-5d60-9460-8e6804195cdb",
+      "slug": "sexual-harassment-support",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "locale": "en",
+      "translationKey": "sexual-harassment-support",
+      "version": 2,
+      "title": "Reporting sexual harassment and finding support",
+      "summary": "Locate the university policy, complaint route and support information.",
+      "markdownPath": "articles/sexual-harassment-support.md",
+      "tags": [
+        "harassment",
+        "sexual",
+        "student affairs",
+        "student services",
+        "support"
+      ],
+      "sources": [
+        {
+          "key": "uob-counseling",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/Pages/CounselingCenter.aspx",
+          "label": "University of Balamand Counseling Center",
+          "locator": "Counseling Center: Services We Provide"
+        },
+        {
+          "key": "uob-harassment-policy",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Documents/SexualHarassmentPolicy.pdf",
+          "label": "UOB Sexual Harassment Policy",
+          "locator": "PDF pp. 3-6: Policy Statement, Enforcement and Procedures"
+        },
+        {
+          "key": "uob-university-policies",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/University-Policies.aspx",
+          "label": "University of Balamand University Policies",
+          "locator": "Sexual Harassment: Policy and Complaint Form"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "68608a2a-444d-527b-b83f-eaf7aeb8105e",
+      "slug": "sis-access",
+      "sectionId": "1d71a117-3544-5f5f-ade0-6273a6badb29",
+      "locale": "en",
+      "translationKey": "sis-access",
+      "version": 2,
+      "title": "Accessing the Student Information System",
+      "summary": "Find the official SIS entry point from the university website.",
+      "markdownPath": "articles/sis-access.md",
+      "tags": ["IT support", "access", "digital services", "sis"],
+      "sources": [
+        {
+          "key": "uob-current-students",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Home.aspx",
+          "label": "University of Balamand Current Students",
+          "locator": "SIS; Registrar: Student Functions"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "03935265-dcbb-58d4-a59d-7c5fbcf9768e",
+      "slug": "university-email",
+      "sectionId": "1d71a117-3544-5f5f-ade0-6273a6badb29",
+      "locale": "en",
+      "translationKey": "university-email",
+      "version": 2,
+      "title": "Accessing university email",
+      "summary": "Locate the university email entry point and appropriate account support.",
+      "markdownPath": "articles/university-email.md",
+      "tags": ["IT support", "digital services", "email", "university"],
+      "sources": [
+        {
+          "key": "uob-current-students",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Home.aspx",
+          "label": "University of Balamand Current Students",
+          "locator": "IMAIL; Resources: Imail"
+        },
+        {
+          "key": "uob-library-off-campus",
+          "url": "https://www.balamand.edu.lb/Library/Services/Pages/OffCampus.aspx",
+          "label": "UOB Libraries Off-Campus Access",
+          "locator": "Off-Campus Access: IT password support"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "e4ad6eec-a2c2-5b99-a7c1-869912f1ecd5",
+      "slug": "moodle-access",
+      "sectionId": "1d71a117-3544-5f5f-ade0-6273a6badb29",
+      "locale": "en",
+      "translationKey": "moodle-access",
+      "version": 2,
+      "title": "Accessing Moodle",
+      "summary": "Use the current Moodle entry point provided by the university.",
+      "markdownPath": "articles/moodle-access.md",
+      "tags": ["IT support", "access", "digital services", "moodle"],
+      "sources": [
+        {
+          "key": "uob-current-students",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Home.aspx",
+          "label": "University of Balamand Current Students",
+          "locator": "MOODLE; Resources: Moodle and OLD Moodle"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "362cc826-22ca-5a4d-9131-b051a52d106b",
+      "slug": "it-helpdesk",
+      "sectionId": "1d71a117-3544-5f5f-ade0-6273a6badb29",
+      "locale": "en",
+      "translationKey": "it-helpdesk",
+      "version": 2,
+      "title": "Getting IT help and account support",
+      "summary": "Find the official starting point for technical access questions.",
+      "markdownPath": "articles/it-helpdesk.md",
+      "tags": ["IT support", "digital services", "helpdesk", "it"],
+      "sources": [
+        {
+          "key": "uob-administrative-offices",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/AdministrativeOffices.aspx",
+          "label": "University of Balamand Administrative Offices",
+          "locator": "Information Technology: web-based helpdesk and institutional systems"
+        },
+        {
+          "key": "uob-current-students",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Home.aspx",
+          "label": "University of Balamand Current Students",
+          "locator": "Resources: IT Helpdesk Portal"
+        },
+        {
+          "key": "uob-library-off-campus",
+          "url": "https://www.balamand.edu.lb/Library/Services/Pages/OffCampus.aspx",
+          "label": "UOB Libraries Off-Campus Access",
+          "locator": "Off-Campus Access: IT and electronic-resource support"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "596cf833-76c9-50b9-a901-4e32d52eb2b9",
+      "slug": "ethical-it-use",
+      "sectionId": "1d71a117-3544-5f5f-ade0-6273a6badb29",
+      "locale": "en",
+      "translationKey": "ethical-it-use",
+      "version": 2,
+      "title": "Responsible use of university IT",
+      "summary": "Understand core responsibilities when using university accounts, devices and information.",
+      "markdownPath": "articles/ethical-it-use.md",
+      "tags": ["IT support", "digital services", "ethical", "it", "use"],
+      "sources": [
+        {
+          "key": "uob-it-policy",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Documents/ITPolicy.pdf",
+          "label": "UOB Ethical Use of Information Technology Policy",
+          "locator": "PDF pp. 3-5: Policy Statement; Authorization and Security; Responsible Resources Use; Reporting Incidents"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "111d0a22-c6d8-52f4-8c70-6ed3b0205f34",
+      "slug": "student-housing-application",
+      "sectionId": "b19f3934-2fd6-5b33-98c4-03d04852936d",
+      "locale": "en",
+      "translationKey": "student-housing-application",
+      "version": 2,
+      "title": "Applying for student housing",
+      "summary": "Locate the university housing application and ask about current availability.",
+      "markdownPath": "articles/student-housing-application.md",
+      "tags": [
+        "application",
+        "campus life",
+        "campus services",
+        "housing",
+        "student"
+      ],
+      "sources": [
+        {
+          "key": "uob-student-housing",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/CampusLife/Pages/StudentHousing.aspx",
+          "label": "University of Balamand Student Housing",
+          "locator": "Student Housing: online application; Useful Links; off-campus housing information"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "e189c45c-12fe-5ddf-9589-baa7a0092254",
+      "slug": "student-housing-rules",
+      "sectionId": "b19f3934-2fd6-5b33-98c4-03d04852936d",
+      "locale": "en",
+      "translationKey": "student-housing-rules",
+      "version": 2,
+      "title": "Living in university housing",
+      "summary": "Find the residence agreement, current rules and housing support route.",
+      "markdownPath": "articles/student-housing-rules.md",
+      "tags": ["campus life", "campus services", "housing", "rules", "student"],
+      "sources": [
+        {
+          "key": "uob-student-housing",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/CampusLife/Pages/StudentHousing.aspx",
+          "label": "University of Balamand Student Housing",
+          "locator": "Student Housing: agreement requirement; Housing Policies and Regulations link"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "01a338fa-52c5-5947-a138-138016217e38",
+      "slug": "campus-circulation-transport",
+      "sectionId": "b19f3934-2fd6-5b33-98c4-03d04852936d",
+      "locale": "en",
+      "translationKey": "campus-circulation-transport",
+      "version": 2,
+      "title": "Campus access, parking and transport",
+      "summary": "Find the responsible office for campus access, parking and transport questions.",
+      "markdownPath": "articles/campus-circulation-transport.md",
+      "tags": [
+        "campus",
+        "campus life",
+        "campus services",
+        "circulation",
+        "transport"
+      ],
+      "sources": [
+        {
+          "key": "uob-administrative-offices",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/AdministrativeOffices.aspx",
+          "label": "University of Balamand Administrative Offices",
+          "locator": "Office of Procurement and Campus Services: security and transportation"
+        },
+        {
+          "key": "uob-catalogue-graduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Graduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Graduate",
+          "locator": "PDF p. 13: Shuttle Service"
+        },
+        {
+          "key": "uob-student-housing",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/CampusLife/Pages/StudentHousing.aspx",
+          "label": "University of Balamand Student Housing",
+          "locator": "Useful Links: Policies for Students circulation on campus"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "6a69e6c4-5620-5fe9-b45c-8f6ec612a455",
+      "slug": "campus-facilities-services",
+      "sectionId": "b19f3934-2fd6-5b33-98c4-03d04852936d",
+      "locale": "en",
+      "translationKey": "campus-facilities-services",
+      "version": 2,
+      "title": "Campus facilities, food and maintenance support",
+      "summary": "Find the offices responsible for campus services and building maintenance.",
+      "markdownPath": "articles/campus-facilities-services.md",
+      "tags": [
+        "campus",
+        "campus life",
+        "campus services",
+        "facilities",
+        "services"
+      ],
+      "sources": [
+        {
+          "key": "uob-administrative-offices",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/AdministrativeOffices.aspx",
+          "label": "University of Balamand Administrative Offices",
+          "locator": "Office of Procurement and Campus Services; Office of Construction and Maintenance"
+        },
+        {
+          "key": "uob-catalogue-graduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Graduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Graduate",
+          "locator": "PDF p. 13: Food Service"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "dc9fe218-0ec5-5d0e-bba0-f3c7b479185e",
+      "slug": "university-faculties",
+      "sectionId": "4e64f95b-3748-522e-b168-09128a8b1870",
+      "locale": "en",
+      "translationKey": "university-faculties",
+      "version": 1,
+      "title": "Find your faculty, institute and department",
+      "summary": "Identify the academic unit responsible for your programme before choosing requirements.",
+      "markdownPath": "articles/university-faculties.md",
+      "tags": ["faculties", "university"],
+      "sources": [
+        {
+          "key": "uob-catalogue",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Catalogue.aspx",
+          "label": "University of Balamand Catalogue",
+          "locator": "Catalogue 2026-2027: faculty/institute headings and In Progress entries"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "350bf63c-c185-56be-ad1f-f7363f750dd1",
+      "slug": "undergraduate-programmes",
+      "sectionId": "4e64f95b-3748-522e-b168-09128a8b1870",
+      "locale": "en",
+      "translationKey": "undergraduate-programmes",
+      "version": 1,
+      "title": "Find an undergraduate programme and its campus",
+      "summary": "Compare programme names, degree labels and campus-specific catalogue entries.",
+      "markdownPath": "articles/undergraduate-programmes.md",
+      "tags": ["programmes", "undergraduate"],
+      "sources": [
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF pp. 4-6: Academic Offerings by faculty and campus"
+        },
+        {
+          "key": "uob-majors-programmes",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/CurrentStudents/MajorsPrograms.pdf",
+          "label": "UOB Majors and Programs",
+          "locator": "PDF pp. 1-11: programme tables; undated directory, not a current admission decision"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "32314e9d-230b-5ed3-9e1f-0a934055462c",
+      "slug": "graduate-programmes",
+      "sectionId": "4e64f95b-3748-522e-b168-09128a8b1870",
+      "locale": "en",
+      "translationKey": "graduate-programmes",
+      "version": 1,
+      "title": "Find graduate and professional programme information",
+      "summary": "Distinguish degree level, faculty and campus when exploring further study.",
+      "markdownPath": "articles/graduate-programmes.md",
+      "tags": ["graduate", "programmes"],
+      "sources": [
+        {
+          "key": "uob-catalogue",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Catalogue.aspx",
+          "label": "University of Balamand Catalogue",
+          "locator": "Catalogue 2026-2027: graduate, online and postgraduate entries"
+        },
+        {
+          "key": "uob-catalogue-graduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Graduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Graduate",
+          "locator": "PDF pp. 4-5: Academic Offerings"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "863debbc-bd63-5eed-b446-cf5b045fc64b",
+      "slug": "freshman-admission-guidance",
+      "sectionId": "4e64f95b-3748-522e-b168-09128a8b1870",
+      "locale": "en",
+      "translationKey": "freshman-admission-guidance",
+      "version": 1,
+      "title": "Check whether Freshman admission applies to you",
+      "summary": "Find the public Freshman category and separate admission clearance from course registration.",
+      "markdownPath": "articles/freshman-admission-guidance.md",
+      "tags": ["admission", "freshman", "guidance"],
+      "sources": [
+        {
+          "key": "uob-undergraduate-admissions",
+          "url": "https://www.balamand.edu.lb/ProspectiveStudents/Pages/UndergraduateAdmissions.aspx",
+          "label": "UOB Undergraduate Admissions",
+          "locator": "Applicants to Freshman class; Admissions Examinations; Early Admission conditions"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "c8476ab8-f5c7-5209-a312-40ec69c2a008",
+      "slug": "course-prerequisites",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "locale": "en",
+      "translationKey": "course-prerequisites",
+      "version": 1,
+      "title": "Check prerequisites, co-requisites and registration restrictions",
+      "summary": "Read the exact course entry and ask about approval before relying on a planned registration.",
+      "markdownPath": "articles/course-prerequisites.md",
+      "tags": ["course", "prerequisites"],
+      "sources": [
+        {
+          "key": "uob-course-offering",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/CourseOffering.aspx",
+          "label": "University of Balamand Course Offering",
+          "locator": "Semester-specific Course Offering entries"
+        },
+        {
+          "key": "uob-fas-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/FASUndergrad.pdf",
+          "label": "UOB Catalogue 2026-2027: Faculty of Arts and Sciences Undergraduate",
+          "locator": "PDF p. 33: CSIS 216 Data Structure; prerequisite and co-requisite fields"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "588ae565-9fb8-5c10-a40b-af84916f9ac1",
+      "slug": "undergraduate-attendance",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "locale": "en",
+      "translationKey": "undergraduate-attendance",
+      "version": 1,
+      "title": "Understand undergraduate attendance responsibilities",
+      "summary": "Know what an absence does and does not change, and respond to course warnings.",
+      "markdownPath": "articles/undergraduate-attendance.md",
+      "tags": ["attendance", "undergraduate"],
+      "sources": [
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF p. 26: F. Attendance at and Withdrawal from Courses, Class Attendance; compare Policy for Failing Grades"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "ef4b570b-3ee9-536d-9b3d-e5799fd5ea5f",
+      "slug": "final-examination-guidance",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "locale": "en",
+      "translationKey": "final-examination-guidance",
+      "version": 1,
+      "title": "Read the final examination schedule correctly",
+      "summary": "Find the semester schedule and distinguish an allocated block from assessment duration.",
+      "markdownPath": "articles/final-examination-guidance.md",
+      "tags": ["examination", "final", "guidance"],
+      "sources": [
+        {
+          "key": "uob-exam-schedule",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/FinalExamsSchedule.aspx",
+          "label": "UOB Final Exams Schedule",
+          "locator": "Exams Schedule: Scheduled/Actual time table and Fall semester links"
+        },
+        {
+          "key": "uob-registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+          "label": "Office of the Registrar",
+          "locator": "Final Exam Schedule"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "a5583d4e-54ea-546d-b7b6-90649c9e90d8",
+      "slug": "undergraduate-graduation-requirements",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "locale": "en",
+      "translationKey": "undergraduate-graduation-requirements",
+      "version": 1,
+      "title": "Check undergraduate graduation requirements",
+      "summary": "Review academic completion with your advisor before arranging graduation documents.",
+      "markdownPath": "articles/undergraduate-graduation-requirements.md",
+      "tags": ["graduation", "requirements", "undergraduate"],
+      "sources": [
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF p. 23: Graduation Requirements; Residency; Number of credits; Academic performance"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "6d4fb41f-6e54-5e2e-809c-d10f44f1d50d",
+      "slug": "financial-aid-documents",
+      "sectionId": "02128867-22da-53b6-80b0-175e5476bc1d",
+      "locale": "en",
+      "translationKey": "financial-aid-documents",
+      "version": 1,
+      "title": "Prepare supporting documents for financial aid",
+      "summary": "Use the public checklist to organise evidence appropriate to your household.",
+      "markdownPath": "articles/financial-aid-documents.md",
+      "tags": ["aid", "documents", "financial"],
+      "sources": [
+        {
+          "key": "uob-financial-aid-documents",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/CurrentStudents/FinancialAidRequiredDocuments.pdf",
+          "label": "Financial Aid Application: Required Documents",
+          "locator": "PDF p. 1: Required Documents, items 1-8 and Arabic checklist"
+        },
+        {
+          "key": "uob-financial-support",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/FinancialSupport/Pages/FinancialSupport.aspx",
+          "label": "University of Balamand Financial Support",
+          "locator": "A. Financial Aid: Required Documents and Application Process"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "4480190f-7686-5241-bdf7-b4081acd2cb8",
+      "slug": "student-complaint-channels",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "locale": "en",
+      "translationKey": "student-complaint-channels",
+      "version": 1,
+      "title": "Choose the correct complaint or support route",
+      "summary": "Separate academic petitions, discrimination complaints, harassment reporting and support enquiries.",
+      "markdownPath": "articles/student-complaint-channels.md",
+      "tags": ["channels", "complaint", "student"],
+      "sources": [
+        {
+          "key": "uob-forms",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Forms.aspx",
+          "label": "University of Balamand Forms",
+          "locator": "Petition Form"
+        },
+        {
+          "key": "uob-inclusion-policy",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Documents/Equity-Diversity%20and%20Inclusion%20-%20Policy.pdf",
+          "label": "UOB Equity, Diversity and Inclusion Policy",
+          "locator": "PDF p. 3: Procedures/Forms"
+        },
+        {
+          "key": "uob-student-affairs",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/StudentAffairs.aspx",
+          "label": "Office of Student Affairs",
+          "locator": "OSA Divisions"
+        },
+        {
+          "key": "uob-university-policies",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/University-Policies.aspx",
+          "label": "University of Balamand University Policies",
+          "locator": "Equity, Diversity and Inclusion; Sexual Harassment policy/form entries"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "13b1688e-7839-5c54-a951-a3307e6e0ab3",
+      "slug": "exchange-study-opportunities",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "locale": "en",
+      "translationKey": "exchange-study-opportunities",
+      "version": 1,
+      "title": "Ask about exchange and international study opportunities",
+      "summary": "Use university relationship information without treating a partnership list as an open call.",
+      "markdownPath": "articles/exchange-study-opportunities.md",
+      "tags": ["exchange", "opportunities", "study"],
+      "sources": [
+        {
+          "key": "uob-financial-support",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/FinancialSupport/Pages/FinancialSupport.aspx",
+          "label": "University of Balamand Financial Support",
+          "locator": "Financial Aid Restrictions: studying abroad"
+        },
+        {
+          "key": "uob-international-relations",
+          "url": "https://www.balamand.edu.lb/Academics/Pages/EducationalRelations.aspx",
+          "label": "UOB International Relations",
+          "locator": "European Affiliations; ERASMUS+ International Credit Mobility; Agreements"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "6cd0e936-689d-515f-b56d-a33a07b74c81",
+      "slug": "volunteering-internship-opportunities",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "locale": "en",
+      "translationKey": "volunteering-internship-opportunities",
+      "version": 1,
+      "title": "Find volunteering and internship opportunities",
+      "summary": "Distinguish career experience from a faculty-approved credit-bearing placement.",
+      "markdownPath": "articles/volunteering-internship-opportunities.md",
+      "tags": ["internship", "opportunities", "volunteering"],
+      "sources": [
+        {
+          "key": "uob-career-services",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/CareerServices/Pages/default.aspx",
+          "label": "University of Balamand Career Services Center",
+          "locator": "Services We Provide: volunteer work and internships; Contact Info"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "4a81edce-91c2-5427-916b-9331007dcd77",
+      "slug": "university-campuses",
+      "sectionId": "b19f3934-2fd6-5b33-98c4-03d04852936d",
+      "locale": "en",
+      "translationKey": "university-campuses",
+      "version": 1,
+      "title": "Identify the campus for your university visit",
+      "summary": "Match your programme and destination instead of relying on a university-wide campus count.",
+      "markdownPath": "articles/university-campuses.md",
+      "tags": ["campuses", "university"],
+      "sources": [
+        {
+          "key": "uob-campuses-contacts",
+          "url": "https://www.balamand.edu.lb/ContactUs/",
+          "label": "University of Balamand Contact Us",
+          "locator": "Contact Us: individual campus headings and map links"
+        },
+        {
+          "key": "uob-catalogue",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Catalogue.aspx",
+          "label": "University of Balamand Catalogue",
+          "locator": "Campus-specific faculty entries"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "8267a406-b40e-5d1c-acb9-0a2c4d71dbf5",
+      "slug": "campus-contact-directory",
+      "sectionId": "b19f3934-2fd6-5b33-98c4-03d04852936d",
+      "locale": "en",
+      "translationKey": "campus-contact-directory",
+      "version": 1,
+      "title": "Find an official campus contact",
+      "summary": "Use the university-published contact corresponding to the location you need.",
+      "markdownPath": "articles/campus-contact-directory.md",
+      "tags": ["campus", "contact", "directory"],
+      "sources": [
+        {
+          "key": "uob-campuses-contacts",
+          "url": "https://www.balamand.edu.lb/ContactUs/",
+          "label": "University of Balamand Contact Us",
+          "locator": "Al Koura; Dekouaneh faculty contacts; Beino/Akkar; Souk El Gharb/Aley"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "48d31d19-657d-5a21-ad34-e88c4efbc052",
+      "slug": "campus-dining",
+      "sectionId": "b19f3934-2fd6-5b33-98c4-03d04852936d",
+      "locale": "en",
+      "translationKey": "campus-dining",
+      "version": 1,
+      "title": "Find campus dining information",
+      "summary": "Check the campus cafeteria and responsible operational office before relying on a food-service arrangement.",
+      "markdownPath": "articles/campus-dining.md",
+      "tags": ["campus", "dining"],
+      "sources": [
+        {
+          "key": "uob-administrative-offices",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/AdministrativeOffices.aspx",
+          "label": "University of Balamand Administrative Offices",
+          "locator": "Office of Procurement and Campus Services: university catering"
+        },
+        {
+          "key": "uob-catalogue-graduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Graduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Graduate",
+          "locator": "PDF p. 13: Food Service"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "1141c0d4-856c-5a33-95fe-e10300b4be93",
+      "slug": "current-students-start-ar",
+      "sectionId": "4e64f95b-3748-522e-b168-09128a8b1870",
+      "locale": "ar",
+      "translationKey": "current-students-start",
+      "version": 1,
+      "title": "ابدأ من صفحة الطلاب الحاليين",
+      "summary": "اعثر على الروابط الرسمية للخدمات الأكاديمية والطلابية والرقمية.",
+      "markdownPath": "articles/current-students-start-ar.md",
+      "tags": [
+        "arabic",
+        "current",
+        "orientation",
+        "start",
+        "student resources",
+        "students"
+      ],
+      "sources": [
+        {
+          "key": "uob-current-students",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Home.aspx",
+          "label": "University of Balamand Current Students",
+          "locator": "Current Students: Registrar, Student Services, Financial Support and Resources"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "c7b669d9-3ef3-5df9-b7e3-5db9569ef88b",
+      "slug": "academic-advising-ar",
+      "sectionId": "4e64f95b-3748-522e-b168-09128a8b1870",
+      "locale": "ar",
+      "translationKey": "academic-advising",
+      "version": 1,
+      "title": "التحضير للقاء المرشد الأكاديمي",
+      "summary": "جهّز خطة المقررات والأسئلة التي تحتاج إلى مناقشتها مع مرشدك.",
+      "markdownPath": "articles/academic-advising-ar.md",
+      "tags": [
+        "academic",
+        "advising",
+        "arabic",
+        "orientation",
+        "student resources",
+        "undergraduate students"
+      ],
+      "sources": [
+        {
+          "key": "uob-administrative-offices",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/AdministrativeOffices.aspx",
+          "label": "University of Balamand Administrative Offices",
+          "locator": "Office of Admissions: Course Registration for New Students"
+        },
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF p. 16: Academic Advising"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "9e6a5c5f-1549-5cdf-bc47-f1bf8b1f5013",
+      "slug": "course-registration-ar",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "locale": "ar",
+      "translationKey": "course-registration",
+      "version": 1,
+      "title": "العثور على تعليمات التسجيل للفصل المناسب",
+      "summary": "تحقّق من الفصل والفئة الطلابية قبل تطبيق أي إجراء تسجيل.",
+      "markdownPath": "articles/course-registration-ar.md",
+      "tags": ["academics", "arabic", "course", "registration"],
+      "sources": [
+        {
+          "key": "uob-fall-registration-2026",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/CurrentStudents/RPFall2026.pdf",
+          "label": "UOB Fall 2026 Registration Procedure",
+          "locator": "PDF p. 1: Fall 2026 dates; reviewed as a past-semester reference, not upcoming-semester instructions"
+        },
+        {
+          "key": "uob-registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+          "label": "Office of the Registrar",
+          "locator": "Registration and Graduation"
+        },
+        {
+          "key": "uob-registration-procedure",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/RegistrationProcedure.aspx",
+          "label": "University of Balamand Registration Procedure",
+          "locator": "Registration Procedure: semester entries"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft",
+      "academicYear": "2026-2027"
+    },
+    {
+      "id": "ae92105c-fe16-55b0-8891-e0605f147a10",
+      "slug": "transcript-request-ar",
+      "sectionId": "cb108940-d293-5af8-9969-96b9020b1b0e",
+      "locale": "ar",
+      "translationKey": "transcript-request",
+      "version": 1,
+      "title": "طلب كشف العلامات الرسمي",
+      "summary": "ابدأ بخدمة الوثائق في مكتب التسجيل وتحقّق من ترتيبات الاستلام.",
+      "markdownPath": "articles/transcript-request-ar.md",
+      "tags": ["arabic", "documents", "registrar", "request", "transcript"],
+      "sources": [
+        {
+          "key": "uob-registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+          "label": "Office of the Registrar",
+          "locator": "Certificates, Diplomas & Transcripts"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "d7ab776c-13fa-53bf-880a-653149d6e9be",
+      "slug": "academic-petitions-ar",
+      "sectionId": "cb108940-d293-5af8-9969-96b9020b1b0e",
+      "locale": "ar",
+      "translationKey": "academic-petitions",
+      "version": 1,
+      "title": "تقديم طلب أكاديمي عبر نموذج الالتماس",
+      "summary": "اعثر على النموذج المناسب وتحقّق من فئة الطلب والجهة التي تراجعه.",
+      "markdownPath": "articles/academic-petitions-ar.md",
+      "tags": ["academic", "arabic", "documents", "petitions", "registrar"],
+      "sources": [
+        {
+          "key": "uob-forms",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Forms.aspx",
+          "label": "University of Balamand Forms",
+          "locator": "Petition Form and ONLINE FORMS"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "785d044e-3bb5-5914-8c5f-3f388e53f932",
+      "slug": "third-party-document-collection-ar",
+      "sectionId": "cb108940-d293-5af8-9969-96b9020b1b0e",
+      "locale": "ar",
+      "translationKey": "third-party-document-collection",
+      "version": 1,
+      "title": "تفويض شخص آخر باستلام وثائق جامعية",
+      "summary": "استخدم نموذج تسليم الوثائق الرسمي وتحقّق من متطلبات الهوية.",
+      "markdownPath": "articles/third-party-document-collection-ar.md",
+      "tags": [
+        "arabic",
+        "collection",
+        "document",
+        "documents",
+        "party",
+        "registrar",
+        "third"
+      ],
+      "sources": [
+        {
+          "key": "uob-document-release-form",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/Documents/DocumentReleaseForm.pdf",
+          "label": "UOB Document Release Form",
+          "locator": "PDF p. 1: authorisation, student passport/ID copy, collector ID copy, signatures and submission"
+        },
+        {
+          "key": "uob-registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+          "label": "Office of the Registrar",
+          "locator": "Certificates, Diplomas & Transcripts: Document Release Form link"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "51354757-85be-54c9-8318-b4415c94e465",
+      "slug": "financial-aid-application-ar",
+      "sectionId": "02128867-22da-53b6-80b0-175e5476bc1d",
+      "locale": "ar",
+      "translationKey": "financial-aid-application",
+      "version": 1,
+      "title": "البدء بطلب المساعدة المالية",
+      "summary": "اعثر على مسار الطلب وقائمة المستندات وتحقّق من دورة التقديم.",
+      "markdownPath": "articles/financial-aid-application-ar.md",
+      "tags": [
+        "aid",
+        "application",
+        "arabic",
+        "financial",
+        "financial support",
+        "tuition"
+      ],
+      "sources": [
+        {
+          "key": "uob-financial-aid-documents",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/CurrentStudents/FinancialAidRequiredDocuments.pdf",
+          "label": "Financial Aid Application: Required Documents",
+          "locator": "PDF p. 1: Required Documents"
+        },
+        {
+          "key": "uob-financial-support",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/FinancialSupport/Pages/FinancialSupport.aspx",
+          "label": "University of Balamand Financial Support",
+          "locator": "A. Financial Aid: Application Process and Restrictions"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "d7cb7e46-3f05-5e72-ade7-84995af05b2d",
+      "slug": "financial-aid-documents-ar",
+      "sectionId": "02128867-22da-53b6-80b0-175e5476bc1d",
+      "locale": "ar",
+      "translationKey": "financial-aid-documents",
+      "version": 1,
+      "title": "تحضير مستندات طلب المساعدة المالية",
+      "summary": "نظّم الأدلة المناسبة لظروف الأسرة بالرجوع إلى القائمة الرسمية.",
+      "markdownPath": "articles/financial-aid-documents-ar.md",
+      "tags": ["aid", "arabic", "documents", "financial"],
+      "sources": [
+        {
+          "key": "uob-financial-aid-documents",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/CurrentStudents/FinancialAidRequiredDocuments.pdf",
+          "label": "Financial Aid Application: Required Documents",
+          "locator": "PDF p. 1: Required Documents, items 1-8 and Arabic checklist"
+        },
+        {
+          "key": "uob-financial-support",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/FinancialSupport/Pages/FinancialSupport.aspx",
+          "label": "University of Balamand Financial Support",
+          "locator": "A. Financial Aid: Required Documents and Application Process"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "0b0bb143-e77b-5abf-949e-feb9a33c79f0",
+      "slug": "library-catalogue-databases-ar",
+      "sectionId": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "locale": "ar",
+      "translationKey": "library-catalogue-databases",
+      "version": 1,
+      "title": "اختيار أداة البحث في المكتبة",
+      "summary": "ميّز بين فهرس المكتبة وقواعد البيانات والبحث عن الدوريات والكتب الإلكترونية.",
+      "markdownPath": "articles/library-catalogue-databases-ar.md",
+      "tags": ["arabic", "catalogue", "databases", "library", "research"],
+      "sources": [
+        {
+          "key": "uob-library",
+          "url": "https://www.balamand.edu.lb/Library/Main/Pages/default.aspx",
+          "label": "University of Balamand Libraries",
+          "locator": "Resources: Library Catalog, A-Z Databases, Journal/eBook Finder; Research Guides"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "47ecc790-8280-50cf-9cb8-55b16230afbb",
+      "slug": "library-off-campus-ar",
+      "sectionId": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "locale": "ar",
+      "translationKey": "library-off-campus",
+      "version": 1,
+      "title": "الوصول إلى موارد المكتبة من خارج الحرم",
+      "summary": "استخدم المسار الرسمي وميّز مشكلة الحساب من مشكلة المورد الإلكتروني.",
+      "markdownPath": "articles/library-off-campus-ar.md",
+      "tags": ["arabic", "campus", "library", "off", "research"],
+      "sources": [
+        {
+          "key": "uob-library-off-campus",
+          "url": "https://www.balamand.edu.lb/Library/Services/Pages/OffCampus.aspx",
+          "label": "UOB Libraries Off-Campus Access",
+          "locator": "Off-Campus Access: email credentials and support"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "a4439fdb-7259-5329-99bb-7805aade0575",
+      "slug": "library-training-help-ar",
+      "sectionId": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "locale": "ar",
+      "translationKey": "library-training-help",
+      "version": 1,
+      "title": "طلب مساعدة أو تدريب على البحث في المكتبة",
+      "summary": "اختر المساعدة المناسبة للواجب أو المادة الدراسية.",
+      "markdownPath": "articles/library-training-help-ar.md",
+      "tags": ["arabic", "help", "library", "research", "training"],
+      "sources": [
+        {
+          "key": "uob-library",
+          "url": "https://www.balamand.edu.lb/Library/Main/Pages/default.aspx",
+          "label": "University of Balamand Libraries",
+          "locator": "Help: Ask a Librarian"
+        },
+        {
+          "key": "uob-library-training",
+          "url": "https://www.balamand.edu.lb/Library/Services/Pages/WOT.aspx",
+          "label": "UOB Libraries Workshops, Orientation and Training",
+          "locator": "Workshops, Orientation and Training; Orientation; further help"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "8412c62d-6544-5648-adaa-7d9fca04e1fb",
+      "slug": "counseling-services-ar",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "locale": "ar",
+      "translationKey": "counseling-services",
+      "version": 1,
+      "title": "التواصل مع مركز الإرشاد النفسي",
+      "summary": "اعثر على الدعم الجامعي المناسب للاستفسارات الشخصية أو التعليمية أو الاجتماعية.",
+      "markdownPath": "articles/counseling-services-ar.md",
+      "tags": [
+        "arabic",
+        "counseling",
+        "services",
+        "student affairs",
+        "student services"
+      ],
+      "sources": [
+        {
+          "key": "uob-counseling",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/Pages/CounselingCenter.aspx",
+          "label": "University of Balamand Counseling Center",
+          "locator": "Counseling Center: Services We Provide; Contact Info"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "4565a83b-4294-5a75-b98d-46d3bb1b8ed9",
+      "slug": "career-support-ar",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "locale": "ar",
+      "translationKey": "career-support",
+      "version": 1,
+      "title": "الاستفادة من خدمات التوجيه المهني",
+      "summary": "اعثر على المساعدة في التحضير المهني والانتقال إلى العمل.",
+      "markdownPath": "articles/career-support-ar.md",
+      "tags": [
+        "arabic",
+        "career",
+        "student affairs",
+        "student services",
+        "support"
+      ],
+      "sources": [
+        {
+          "key": "uob-career-services",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/CareerServices/Pages/default.aspx",
+          "label": "University of Balamand Career Services Center",
+          "locator": "Career Services: Services We Provide; Contact Info; latest opportunities"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "e417ba4b-c35d-5ecc-8077-c8e4643aecc9",
+      "slug": "accessibility-inclusion-ar",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "locale": "ar",
+      "translationKey": "accessibility-inclusion",
+      "version": 1,
+      "title": "طلب تيسيرات جامعية والإبلاغ عن التمييز",
+      "summary": "ميّز مسار التيسيرات المرتبطة بالإعاقة من مسار شكوى التمييز.",
+      "markdownPath": "articles/accessibility-inclusion-ar.md",
+      "tags": [
+        "accessibility",
+        "arabic",
+        "inclusion",
+        "student affairs",
+        "student services"
+      ],
+      "sources": [
+        {
+          "key": "uob-disability-policy",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Documents/Admission%20of%20Students%20with%20Disability%20-%20Policy.pdf",
+          "label": "UOB Admission of Students with Disability Policy",
+          "locator": "PDF pp. 2-5: scope, Policy Statement and Procedures/Form"
+        },
+        {
+          "key": "uob-inclusion-policy",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Documents/Equity-Diversity%20and%20Inclusion%20-%20Policy.pdf",
+          "label": "UOB Equity, Diversity and Inclusion Policy",
+          "locator": "PDF p. 3: Procedures/Forms"
+        },
+        {
+          "key": "uob-university-policies",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/University-Policies.aspx",
+          "label": "University of Balamand University Policies",
+          "locator": "Disability and Equity, Diversity and Inclusion policy/form links"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "2c39f349-21b9-5230-ae14-eb4b634ce94f",
+      "slug": "clubs-societies-ar",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "locale": "ar",
+      "translationKey": "clubs-societies",
+      "version": 1,
+      "title": "الانضمام إلى الأندية والجمعيات الطلابية",
+      "summary": "اعثر على الأندية النشطة واسأل عن المشاركة أو اقتراح نشاط.",
+      "markdownPath": "articles/clubs-societies-ar.md",
+      "tags": [
+        "arabic",
+        "clubs",
+        "societies",
+        "student affairs",
+        "student services"
+      ],
+      "sources": [
+        {
+          "key": "uob-clubs",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/CampusLife/Pages/ClubsSocieties.aspx",
+          "label": "UOB Clubs and Societies",
+          "locator": "Clubs and Societies: participation; Office of Campus Life and Student Development"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "a5e2e138-66ba-575d-afc3-bf1ad9863061",
+      "slug": "moodle-access-ar",
+      "sectionId": "1d71a117-3544-5f5f-ade0-6273a6badb29",
+      "locale": "ar",
+      "translationKey": "moodle-access",
+      "version": 1,
+      "title": "العثور على منصة Moodle المناسبة",
+      "summary": "ابدأ بالرابط الرسمي وتحقّق من منصة المقرر المقصود.",
+      "markdownPath": "articles/moodle-access-ar.md",
+      "tags": ["IT support", "access", "arabic", "digital services", "moodle"],
+      "sources": [
+        {
+          "key": "uob-current-students",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Home.aspx",
+          "label": "University of Balamand Current Students",
+          "locator": "MOODLE; Resources: Moodle and OLD Moodle"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "ba6a8e8c-270f-5f1c-853e-433393827b83",
+      "slug": "sis-access-ar",
+      "sectionId": "1d71a117-3544-5f5f-ade0-6273a6badb29",
+      "locale": "ar",
+      "translationKey": "sis-access",
+      "version": 1,
+      "title": "الوصول إلى نظام معلومات الطلاب SIS",
+      "summary": "استخدم نقطة الدخول التي تنشرها الجامعة وتحقّق من جهة المساعدة.",
+      "markdownPath": "articles/sis-access-ar.md",
+      "tags": ["IT support", "access", "arabic", "digital services", "sis"],
+      "sources": [
+        {
+          "key": "uob-current-students",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Home.aspx",
+          "label": "University of Balamand Current Students",
+          "locator": "SIS; Registrar: Student Functions"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "dcd9e126-0ac7-53eb-91c4-4b8c095e138f",
+      "slug": "ethical-it-use-ar",
+      "sectionId": "1d71a117-3544-5f5f-ade0-6273a6badb29",
+      "locale": "ar",
+      "translationKey": "ethical-it-use",
+      "version": 1,
+      "title": "الاستخدام المسؤول لتقنية المعلومات",
+      "summary": "احمِ بيانات الوصول واتبع سياسة الجامعة بشأن الموارد والإبلاغ عن الحوادث.",
+      "markdownPath": "articles/ethical-it-use-ar.md",
+      "tags": [
+        "IT support",
+        "arabic",
+        "digital services",
+        "ethical",
+        "it",
+        "use"
+      ],
+      "sources": [
+        {
+          "key": "uob-it-policy",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Documents/ITPolicy.pdf",
+          "label": "UOB Ethical Use of Information Technology Policy",
+          "locator": "PDF pp. 3-5: Policy Statement; Authorization and Security; Responsible Resources Use; Reporting Incidents"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "d2a44198-e180-53bd-ac9b-eeb77b3ac039",
+      "slug": "student-housing-application-ar",
+      "sectionId": "b19f3934-2fd6-5b33-98c4-03d04852936d",
+      "locale": "ar",
+      "translationKey": "student-housing-application",
+      "version": 1,
+      "title": "الاستفسار عن السكن الجامعي والتقدّم إليه",
+      "summary": "اعثر على طلب السكن واسأل عن الترتيبات الخاصة بالفصل والإقامة.",
+      "markdownPath": "articles/student-housing-application-ar.md",
+      "tags": [
+        "application",
+        "arabic",
+        "campus life",
+        "campus services",
+        "housing",
+        "student"
+      ],
+      "sources": [
+        {
+          "key": "uob-student-housing",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/CampusLife/Pages/StudentHousing.aspx",
+          "label": "University of Balamand Student Housing",
+          "locator": "Student Housing: online application; Useful Links; off-campus housing information"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "aa2c9011-ddea-5eb7-8c45-93139d5ff67c",
+      "slug": "campus-facilities-services-ar",
+      "sectionId": "b19f3934-2fd6-5b33-98c4-03d04852936d",
+      "locale": "ar",
+      "translationKey": "campus-facilities-services",
+      "version": 1,
+      "title": "تحديد جهة الاستفسار عن خدمات الحرم والمرافق",
+      "summary": "ميّز الخدمات التشغيلية من شؤون المباني والصيانة.",
+      "markdownPath": "articles/campus-facilities-services-ar.md",
+      "tags": [
+        "arabic",
+        "campus",
+        "campus life",
+        "campus services",
+        "facilities",
+        "services"
+      ],
+      "sources": [
+        {
+          "key": "uob-administrative-offices",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/AdministrativeOffices.aspx",
+          "label": "University of Balamand Administrative Offices",
+          "locator": "Office of Procurement and Campus Services; Office of Construction and Maintenance"
+        },
+        {
+          "key": "uob-catalogue-graduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Graduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Graduate",
+          "locator": "PDF p. 13: Food Service"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    },
+    {
+      "id": "d08107a6-5a49-5d8d-9f93-d0da1fcb6ad0",
+      "slug": "campus-circulation-transport-ar",
+      "sectionId": "b19f3934-2fd6-5b33-98c4-03d04852936d",
+      "locale": "ar",
+      "translationKey": "campus-circulation-transport",
+      "version": 1,
+      "title": "الاستفسار عن التنقّل والوصول إلى الحرم",
+      "summary": "تحقّق من الترتيبات المحلية قبل السفر أو الاعتماد على وسيلة نقل.",
+      "markdownPath": "articles/campus-circulation-transport-ar.md",
+      "tags": [
+        "arabic",
+        "campus",
+        "campus life",
+        "campus services",
+        "circulation",
+        "transport"
+      ],
+      "sources": [
+        {
+          "key": "uob-administrative-offices",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/AdministrativeOffices.aspx",
+          "label": "University of Balamand Administrative Offices",
+          "locator": "Office of Procurement and Campus Services: security and transportation"
+        },
+        {
+          "key": "uob-catalogue-graduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Graduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Graduate",
+          "locator": "PDF p. 13: Shuttle Service"
+        },
+        {
+          "key": "uob-student-housing",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/CampusLife/Pages/StudentHousing.aspx",
+          "label": "University of Balamand Student Housing",
+          "locator": "Useful Links: Policies for Students circulation on campus"
+        }
+      ],
+      "verifiedOn": "2026-11-28",
+      "publication": "draft"
+    }
+  ]
+}
