@@ -1,0 +1,946 @@
+{
+  "checkedOn": "2026-11-28",
+  "scope": "Official public University of Balamand resources only. Fetch/hash is a receipt, not proof of currency or eligibility.",
+  "sources": [
+    {
+      "key": "uob-administrative-offices",
+      "url": "https://www.balamand.edu.lb/AboutUOB/Pages/AdministrativeOffices.aspx",
+      "label": "University of Balamand Administrative Offices",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/AboutUOB/Pages/AdministrativeOffices.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "98d770ca57d97c6dfa7c18eddb6e9174a3d4aea6aeadcced474206852fa2bd78",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "Information Technology: web-based helpdesk and institutional systems",
+        "Office of Admissions: Course Registration for New Students",
+        "Office of Procurement and Campus Services: security and transportation",
+        "Office of Procurement and Campus Services: university catering",
+        "Office of Procurement and Campus Services; Office of Construction and Maintenance",
+        "Office of the Comptroller",
+        "Office of the Comptroller; Office of Procurement and Campus Services; Office of Construction and Maintenance"
+      ]
+    },
+    {
+      "key": "uob-admission-guide",
+      "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/ProspectiveStudents/AdmissionGuide.pdf?pdf=Admission-Guide",
+      "label": "UOB Admission Guide",
+      "checkedOn": "2026-11-28",
+      "edition": "2027-2028, confirmed on cover",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/Style%20Library/PDFs/ProspectiveStudents/AdmissionGuide.pdf?pdf=Admission-Guide",
+      "contentType": "application/pdf",
+      "sha256": "3ed5300638378a10c598f9c77eeef1463d763c6095a344c0bb1ad57c5619b872",
+      "kind": "pdf",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "excluded-from-current-release",
+      "articleLocators": [],
+      "reason": "Future intake edition; not evidence for current 2026-2027 requirements or actionable Wi-Fi setup.",
+      "retrievalNote": "Web text extraction timed out; direct public bytes retrieved successfully. Relevant pages inspected using the native Windows PDF renderer."
+    },
+    {
+      "key": "uob-ai-policy",
+      "url": "https://www.balamand.edu.lb/AboutUOB/Documents/AIintegration.pdf",
+      "label": "UOB Policy on AI Integration in Academic Work and Research",
+      "checkedOn": "2026-11-28",
+      "edition": "Public policy; effective Fall 2025",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/AboutUOB/Documents/AIintegration.pdf",
+      "contentType": "application/pdf",
+      "sha256": "403fdc39c665b00ba15de6610362e19efd88a5339292da05e9de255d549326d3",
+      "kind": "pdf",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "PDF pp. 1-2: scope; pp. 6-7: integrity/data; p. 10: course policies; pp. 12-14: student responsibilities and AI Use Statement"
+      ]
+    },
+    {
+      "key": "uob-athletics",
+      "url": "https://www.balamand.edu.lb/CurrentStudents/CampusLife/Pages/Athletics.aspx",
+      "label": "UOB Athletics, Wellness and Recreation",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/CurrentStudents/CampusLife/Pages/Athletics.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "22cbbd92bba2b21e8f960fbe8b0015a10e7293cf02a5f3e73db029b219c40786",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "Athletic Scholarship and application links",
+        "Athletics Wellness & Recreation; varsity and application links"
+      ]
+    },
+    {
+      "key": "uob-calendar",
+      "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/AcademicCalendar.aspx",
+      "label": "University of Balamand Academic Calendar",
+      "checkedOn": "2026-11-28",
+      "edition": "Directory includes student calendar 2026-2027",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/CurrentStudents/Pages/AcademicCalendar.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "a0d30246342fb30b4a2626e9f5b99dbfca965087b435f648237cc77b2daac4bd",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "Academic-year calendar directory",
+        "UOB Academic Calendar: student calendars by academic year"
+      ]
+    },
+    {
+      "key": "uob-campuses-contacts",
+      "url": "https://www.balamand.edu.lb/ContactUs/",
+      "label": "University of Balamand Contact Us",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "http://www.balamand.edu.lb/ContactUs/Pages/ContactUs.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "29e8b9d74a64c5cee0d97f54ef525e5f29774a059f55bc05cc120db584fdd9d3",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "Al Koura; Dekouaneh faculty contacts; Beino/Akkar; Souk El Gharb/Aley",
+        "Contact Us: individual campus headings and map links"
+      ]
+    },
+    {
+      "key": "uob-career-services",
+      "url": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/CareerServices/Pages/default.aspx",
+      "label": "University of Balamand Career Services Center",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/CareerServices/Pages/default.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "aa5d2e363e4b414623101c9f15c505eed2cb9a42d41cf04778fd14bf27daff9a",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "Career Services: Services We Provide; Contact Info; latest opportunities",
+        "Services We Provide: volunteer work and internships; Contact Info"
+      ]
+    },
+    {
+      "key": "uob-catalogue",
+      "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Catalogue.aspx",
+      "label": "University of Balamand Catalogue",
+      "checkedOn": "2026-11-28",
+      "edition": "Catalogue 2026-2027; General Section updated 2 November 2026",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/CurrentStudents/Pages/Catalogue.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "d060d41efe70b7deecd213bc2688568a5ff868e2079fc6d408585b9cff6f5549",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "Campus-specific faculty entries",
+        "Catalogue 2026-2027: General Section; faculty and institute entries; Previous Catalogues",
+        "Catalogue 2026-2027: faculty/institute headings and In Progress entries",
+        "Catalogue 2026-2027: graduate, online and postgraduate entries",
+        "Faculty-specific catalogue availability",
+        "Faculty-specific catalogue sections",
+        "Graduate faculty and institute entries"
+      ]
+    },
+    {
+      "key": "uob-catalogue-graduate",
+      "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Graduate.pdf",
+      "label": "UOB Catalogue 2026-2027: General Section, Graduate",
+      "checkedOn": "2026-11-28",
+      "edition": "2026-2027; linked General Section updated 2 November 2026",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Graduate.pdf",
+      "contentType": "application/pdf",
+      "sha256": "f2c0251c0429ae23b4116a063f5bf024dc11ea60649479e2cb9eda8da5af1823",
+      "kind": "pdf",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "PDF p. 12: Graduate Assistantship",
+        "PDF p. 12: Siblings",
+        "PDF p. 13: Food Service",
+        "PDF p. 13: Shuttle Service",
+        "PDF pp. 15-22: Academic Regulations, Evaluation, Assessment and Graduate Tracks",
+        "PDF pp. 4-5: Academic Offerings"
+      ]
+    },
+    {
+      "key": "uob-catalogue-undergraduate",
+      "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+      "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+      "checkedOn": "2026-11-28",
+      "edition": "2026-2027; linked General Section updated 2 November 2026",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+      "contentType": "application/pdf",
+      "sha256": "237b2d09707ed48d9484e9a698d3007bb247a46b196c1a6736b178e6bd3e3025",
+      "kind": "pdf",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "PDF p. 13: B. Siblings",
+        "PDF p. 16: Academic Advising",
+        "PDF p. 18: Withdrawals; p. 19: Payment of Fees",
+        "PDF p. 20: Change of Major",
+        "PDF p. 23: Graduation Requirements; Residency; Number of credits; Academic performance",
+        "PDF p. 24: A. Credit Load; B. Categories of Students",
+        "PDF p. 25: D. Grading System",
+        "PDF p. 26: E. Incomplete Grades and Make-up Examinations",
+        "PDF p. 26: F. Attendance at and Withdrawal from Courses, Class Attendance; compare Policy for Failing Grades",
+        "PDF p. 27: G. Repeating Courses",
+        "PDF pp. 13-14: C. Merit Scholarships",
+        "PDF pp. 17-19: Fees and Expenses; Method of Payment; Payment of Fees",
+        "PDF pp. 26-27: Attendance at and Withdrawal from Courses",
+        "PDF pp. 27-28: H. Scholastic Standing",
+        "PDF pp. 4-6: Academic Offerings by faculty and campus"
+      ]
+    },
+    {
+      "key": "uob-clubs",
+      "url": "https://www.balamand.edu.lb/CurrentStudents/CampusLife/Pages/ClubsSocieties.aspx",
+      "label": "UOB Clubs and Societies",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/CurrentStudents/CampusLife/Pages/ClubsSocieties.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "499ee84610aa7c50388188640cba1d7fec0fe6d2c736feb2864b7b06c223946d",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "Clubs and Societies: participation; Office of Campus Life and Student Development"
+      ]
+    },
+    {
+      "key": "uob-counseling",
+      "url": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/Pages/CounselingCenter.aspx",
+      "label": "University of Balamand Counseling Center",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/Pages/CounselingCenter.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "6a422788534325bc7a97ae83f06acc88a92c0c529a84184e5b8dddd1491c4dc5",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "Counseling Center: Services We Provide",
+        "Counseling Center: Services We Provide; Contact Info"
+      ]
+    },
+    {
+      "key": "uob-course-offering",
+      "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/CourseOffering.aspx",
+      "label": "University of Balamand Course Offering",
+      "checkedOn": "2026-11-28",
+      "edition": "Directory includes Spring and Fall 2026-2027",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/CurrentStudents/Pages/CourseOffering.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "455160b1b637ac83b67dbb4730e7ca28860c0b420d58cea03885ff512e40c930",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "Course Offering: Spring 2026-2027 and Fall 2026-2027 entries",
+        "Semester-specific Course Offering entries"
+      ]
+    },
+    {
+      "key": "uob-current-students",
+      "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Home.aspx",
+      "label": "University of Balamand Current Students",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/CurrentStudents/Pages/Home.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "6f4ebcd489767d2ffba4c9275dd5c1a4e3418a044335c78b455ac8b5171475bf",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "Current Students: Registrar, Student Services, Financial Support and Resources",
+        "IMAIL; Resources: Imail",
+        "MOODLE; Resources: Moodle and OLD Moodle",
+        "Resources: IT Helpdesk Portal",
+        "SIS; Registrar: Student Functions"
+      ]
+    },
+    {
+      "key": "uob-disability-policy",
+      "url": "https://www.balamand.edu.lb/AboutUOB/Documents/Admission%20of%20Students%20with%20Disability%20-%20Policy.pdf",
+      "label": "UOB Admission of Students with Disability Policy",
+      "checkedOn": "2026-11-28",
+      "edition": "Public policy; effective 18 April 2023",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/AboutUOB/Documents/Admission%20of%20Students%20with%20Disability%20-%20Policy.pdf",
+      "contentType": "application/pdf",
+      "sha256": "5c60ecda23f0f5083a489aff212d8b8d3e34376423bddc6f8a0947c68c210085",
+      "kind": "pdf",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "PDF pp. 2-5: scope, Policy Statement and Procedures/Form"
+      ]
+    },
+    {
+      "key": "uob-document-release-form",
+      "url": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/Documents/DocumentReleaseForm.pdf",
+      "label": "UOB Document Release Form",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated public form",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/Documents/DocumentReleaseForm.pdf",
+      "contentType": "application/pdf",
+      "sha256": "69f72c2098505bb590f74f283646e17921894cf9546833eb13141e3f0d221116",
+      "kind": "pdf",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "PDF p. 1: authorisation, student passport/ID copy, collector ID copy, signatures and submission"
+      ]
+    },
+    {
+      "key": "uob-donor-scholarships",
+      "url": "https://www.balamand.edu.lb/AboutUOB/Advancement/Pages/DonorFundedScholarships.aspx",
+      "label": "University of Balamand Donor-Funded Scholarships",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/AboutUOB/Advancement/Pages/DonorFundedScholarships.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "dbe6251f719cc6cf87f5a04d4d1bcffcc70b93966cf37e312abbab3a7cde6926",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": ["List of donor-funded scholarships"],
+      "retrievalNote": "An initial body-transfer timeout was resolved by a complete subsequent retrieval; HTTP status alone was not counted as content verification."
+    },
+    {
+      "key": "uob-exam-schedule",
+      "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/FinalExamsSchedule.aspx",
+      "label": "UOB Final Exams Schedule",
+      "checkedOn": "2026-11-28",
+      "edition": "Live semester directory",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/CurrentStudents/Pages/FinalExamsSchedule.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "017fa4f98c8c760ecd1bb8763354430d197aedb1571865398b86717a72769323",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "Exams Schedule: Scheduled/Actual time table and Fall semester links"
+      ]
+    },
+    {
+      "key": "uob-fall-registration-2026",
+      "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/CurrentStudents/RPFall2026.pdf",
+      "label": "UOB Fall 2026 Registration Procedure",
+      "checkedOn": "2026-11-28",
+      "edition": "Fall 2026",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/Style%20Library/PDFs/CurrentStudents/RPFall2026.pdf",
+      "contentType": "application/pdf",
+      "sha256": "110532d92d3b9790d8f99b329bcfd2dc49fff88c2786321dfc136e148dcfc6c5",
+      "kind": "pdf",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-past-semester-context",
+      "articleLocators": [
+        "PDF p. 1: Fall 2026 dates; reviewed as a past-semester reference, not upcoming-semester instructions"
+      ],
+      "reason": "Past Fall 2026 registration/payment periods; no amounts, deadlines or SIS sequence reused as upcoming instructions."
+    },
+    {
+      "key": "uob-fas-undergraduate",
+      "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/FASUndergrad.pdf",
+      "label": "UOB Catalogue 2026-2027: Faculty of Arts and Sciences Undergraduate",
+      "checkedOn": "2026-11-28",
+      "edition": "2026-2027; linked catalogue updated 2 November 2026",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/FASUndergrad.pdf",
+      "contentType": "application/pdf",
+      "sha256": "2200d3e1270e0bd5bac263b1219a35ded4a0b7a8a1fd59f36f93b28999ff497a",
+      "kind": "pdf",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "PDF p. 33: CSIS 216 Data Structure; prerequisite and co-requisite fields",
+        "PDF p. 7: Academic Rules and Regulations, Credit Load; FAS-specific example"
+      ],
+      "retrievalNote": "Web text extraction timed out; direct public bytes retrieved successfully. Relevant pages inspected using the native Windows PDF renderer."
+    },
+    {
+      "key": "uob-financial-aid-documents",
+      "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/CurrentStudents/FinancialAidRequiredDocuments.pdf",
+      "label": "Financial Aid Application: Required Documents",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated public checklist linked from Financial Support",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/Style%20Library/PDFs/CurrentStudents/FinancialAidRequiredDocuments.pdf",
+      "contentType": "application/pdf",
+      "sha256": "142bc7d011973062df04973115074d9ed511dacbfbf34527c3316ca75a74c380",
+      "kind": "pdf",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "PDF p. 1: Required Documents",
+        "PDF p. 1: Required Documents, items 1-8 and Arabic checklist"
+      ]
+    },
+    {
+      "key": "uob-financial-support",
+      "url": "https://www.balamand.edu.lb/CurrentStudents/FinancialSupport/Pages/FinancialSupport.aspx",
+      "label": "University of Balamand Financial Support",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/CurrentStudents/FinancialSupport/Pages/FinancialSupport.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "9b39df709f3195732929969bead6160eaf80f229a7582ca1072f54074e93e610",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "A. Financial Aid: Application Process and Restrictions",
+        "A. Financial Aid: Required Documents and Application Process",
+        "B. Siblings",
+        "C. Merit Scholarships",
+        "E. Athletic Scholarships",
+        "F. Student Work",
+        "Financial Aid Restrictions: studying abroad",
+        "Financial Aid Restrictions: withdrawal and repeated courses",
+        "H. Donor Funded Scholarships"
+      ]
+    },
+    {
+      "key": "uob-forms",
+      "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Forms.aspx",
+      "label": "University of Balamand Forms",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/CurrentStudents/Pages/Forms.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "39041f74cb2468948214a1d527dd0d63ab05385d945f7e09e1b095124821aef9",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "FAS GRADUATE ASSISTANTSHIP",
+        "Forms: Freshman Pre-Registration and FAS Pre-Registration",
+        "Forms: directory entries",
+        "Health Insurance",
+        "Petition Form",
+        "Petition Form and ONLINE FORMS"
+      ]
+    },
+    {
+      "key": "uob-graduate-admissions",
+      "url": "https://www.balamand.edu.lb/ProspectiveStudents/Pages/GraduateAdmissions.aspx",
+      "label": "UOB Graduate Admissions",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/ProspectiveStudents/Pages/GraduateAdmissions.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "d8c6d3ecce01ae4c18768eacba5b781ef39b1079d852f1bfd4d4be0c247cc8e7",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-editorial-reference-only",
+      "articleLocators": [],
+      "reason": "Compared with current graduate catalogue; language-test threshold discrepancies remain unresolved and are not published as a selected rule."
+    },
+    {
+      "key": "uob-harassment-policy",
+      "url": "https://www.balamand.edu.lb/AboutUOB/Documents/SexualHarassmentPolicy.pdf",
+      "label": "UOB Sexual Harassment Policy",
+      "checkedOn": "2026-11-28",
+      "edition": "Public policy; effective date stated as Immediately",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/AboutUOB/Documents/SexualHarassmentPolicy.pdf",
+      "contentType": "application/pdf",
+      "sha256": "f1fd34c09163da40da2fce9a24600f48b42a42bb30b02d1e70ae11e82777eca9",
+      "kind": "pdf",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "PDF pp. 3-6: Policy Statement, Enforcement and Procedures"
+      ]
+    },
+    {
+      "key": "uob-health-center",
+      "url": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/Pages/UniversityHealthCentre.aspx",
+      "label": "University of Balamand Health Center",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/Pages/UniversityHealthCentre.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "adf1578b32d99aef92f74f2b3e713ae843c92e40851da5b95090a6db5ea7d759",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "University Health Center: services; location; Schedule of Attending Physicians"
+      ]
+    },
+    {
+      "key": "uob-inclusion-policy",
+      "url": "https://www.balamand.edu.lb/AboutUOB/Documents/Equity-Diversity%20and%20Inclusion%20-%20Policy.pdf",
+      "label": "UOB Equity, Diversity and Inclusion Policy",
+      "checkedOn": "2026-11-28",
+      "edition": "Public policy; effective 18 April 2023",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/AboutUOB/Documents/Equity-Diversity%20and%20Inclusion%20-%20Policy.pdf",
+      "contentType": "application/pdf",
+      "sha256": "c16acd03bd1df5db04a04be053110c809f3eb64cb1d31839d20df1c106606b07",
+      "kind": "pdf",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": ["PDF p. 3: Procedures/Forms"]
+    },
+    {
+      "key": "uob-international-relations",
+      "url": "https://www.balamand.edu.lb/Academics/Pages/EducationalRelations.aspx",
+      "label": "UOB International Relations",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/Academics/Pages/EducationalRelations.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "6c8cdc3358e68214a36db29b02de69f51b561c441b40cd4e4023d49fba9ddf46",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "European Affiliations; ERASMUS+ International Credit Mobility; Agreements"
+      ]
+    },
+    {
+      "key": "uob-international-students",
+      "url": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/Pages/InternationalStdsOffice.aspx",
+      "label": "International Students Office",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated; pandemic-era travel material excluded",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/Pages/InternationalStdsOffice.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "8cabd998851cdc6775cf40f1315919b0c1fe716be6b5eaf6dc4578b6e5062fd4",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "International Students Office: opening description only"
+      ]
+    },
+    {
+      "key": "uob-it-policy",
+      "url": "https://www.balamand.edu.lb/AboutUOB/Documents/ITPolicy.pdf",
+      "label": "UOB Ethical Use of Information Technology Policy",
+      "checkedOn": "2026-11-28",
+      "edition": "Public policy; effective date stated as Immediately",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/AboutUOB/Documents/ITPolicy.pdf",
+      "contentType": "application/pdf",
+      "sha256": "3b545af6031ad91299aa384e5b43d3ebadd7cbea58aba6418a11b550248ac42c",
+      "kind": "pdf",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "PDF pp. 3-5: Policy Statement; Authorization and Security; Responsible Resources Use; Reporting Incidents"
+      ]
+    },
+    {
+      "key": "uob-library",
+      "url": "https://www.balamand.edu.lb/Library/Main/Pages/default.aspx",
+      "label": "University of Balamand Libraries",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/Library/Main/Pages/default.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "88d738d07ee3488e81db87287b3e9ccf06fb70c0a0b26ef4da0d13d5f0b2677d",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "Help: Ask a Librarian",
+        "Resources: Library Catalog, A-Z Databases, Journal/eBook Finder; Research Guides",
+        "Services: Book a Study Room; Facilities Reservation",
+        "Today's Opening Hours and Weekly Hours links"
+      ]
+    },
+    {
+      "key": "uob-library-borrowing",
+      "url": "https://www.balamand.edu.lb/Library/Services/Pages/BorrowingServices.aspx",
+      "label": "University of Balamand Library Borrowing Services",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/Library/Services/Pages/BorrowingServices.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "4c1850856517c7e492be11992368243660c634671d132ebc2d4970778a274824",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "Borrowing Procedure; Loan Terms; Renewals; Reservations",
+        "Charges: university clearance and returned items"
+      ]
+    },
+    {
+      "key": "uob-library-conduct",
+      "url": "https://www.balamand.edu.lb/Library/AboutUs/Pages/CodeOfConduct.aspx",
+      "label": "UOB Libraries Code of Conduct",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/Library/AboutUs/Pages/CodeOfConduct.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "dbce1c3f7ebb5292d1801a1aa34f961ef88845ea59cf9da81bde3b770681522f",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "Code of Conduct: quiet areas, group work and furniture"
+      ]
+    },
+    {
+      "key": "uob-library-course-reserve",
+      "url": "https://www.balamand.edu.lb/Library/Services/Pages/CourseReserve.aspx",
+      "label": "UOB Libraries Course Reserve",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/Library/Services/Pages/CourseReserve.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "27c337ff0e8ae2d3b73c0af2143364374d3388b559867bc37bf4da46562aef50",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": ["Course Print and Electronic Reserve: For Students"]
+    },
+    {
+      "key": "uob-library-graduate-services",
+      "url": "https://www.balamand.edu.lb/Library/Services/Pages/GraduateServices.aspx",
+      "label": "UOB Libraries Graduate Services",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/Library/Services/Pages/GraduateServices.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "92480c0ff27fa4ede632605ee98f9d94202725b3839036f48ec835c1ae816ae9",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "Projects, Theses, and Dissertations Instructions; Referencing Manuals"
+      ]
+    },
+    {
+      "key": "uob-library-hours",
+      "url": "https://www.balamand.edu.lb/Library/AboutUs/Pages/OpeningHours.aspx",
+      "label": "University of Balamand Library Opening Hours",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/Library/AboutUs/Pages/OpeningHours.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "b1da79630369624c499e34e8322a0a84b4252cc419cd1f240209e1372db7639b",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "Regular Opening Hours; Summer Opening Hours; Main Campus circulation"
+      ]
+    },
+    {
+      "key": "uob-library-ill",
+      "url": "https://www.balamand.edu.lb/Library/Services/Pages/ILLDDS.aspx",
+      "label": "UOB Libraries Interlibrary Loan and Document Delivery",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/Library/Services/Pages/ILLDDS.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "e341eeeda52d3c2eee36cb549274b1218575f84efe9328dca014afa20e1364a3",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "Borrowing materials from outside UOB Libraries; Responsibility of Requestors; Inter-campus Loan"
+      ]
+    },
+    {
+      "key": "uob-library-off-campus",
+      "url": "https://www.balamand.edu.lb/Library/Services/Pages/OffCampus.aspx",
+      "label": "UOB Libraries Off-Campus Access",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/Library/Services/Pages/OffCampus.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "838f2b77a4f6e2162605e80b9903a0164c69c86d273dc635e8243e965ad878a0",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "Off-Campus Access: IT and electronic-resource support",
+        "Off-Campus Access: IT password support",
+        "Off-Campus Access: email credentials and support"
+      ]
+    },
+    {
+      "key": "uob-library-printing",
+      "url": "https://www.balamand.edu.lb/Library/Services/Documents/PrintingServices.pdf",
+      "label": "UOB Libraries Printing Services",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated public Print/Scan/Photocopy Policy",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/Library/Services/Documents/PrintingServices.pdf",
+      "contentType": "application/pdf",
+      "sha256": "6f8cd07af1e8a8364eddb926db66824f36437777bf41bdc946d73c9350d969ec",
+      "kind": "pdf",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "PDF p. 1: Printing terms and conditions; Scanning; Photocopying"
+      ]
+    },
+    {
+      "key": "uob-library-training",
+      "url": "https://www.balamand.edu.lb/Library/Services/Pages/WOT.aspx",
+      "label": "UOB Libraries Workshops, Orientation and Training",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/Library/Services/Pages/WOT.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "46f63eee0992f3a596fe8b154ad690ae3915d58b490f15b84d01d0304c2e9231",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "Workshops, Orientation and Training; Orientation; further help"
+      ]
+    },
+    {
+      "key": "uob-majors-programmes",
+      "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/CurrentStudents/MajorsPrograms.pdf",
+      "label": "UOB Majors and Programs",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated public programme directory; cross-check against current catalogue",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/Style%20Library/PDFs/CurrentStudents/MajorsPrograms.pdf",
+      "contentType": "application/pdf",
+      "sha256": "e41abc32306d7a8cde70bf282a6560de08650fdb2eb11c4f97f91a09629169a4",
+      "kind": "pdf",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "PDF pp. 1-11: programme tables; undated directory, not a current admission decision"
+      ],
+      "reason": "Undated table used for navigation/column interpretation; current catalogue/faculty confirmation required."
+    },
+    {
+      "key": "uob-registrar",
+      "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+      "label": "Office of the Registrar",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "1c77950f83dcb63528923d539b00a6aede8474475bbc6e9ea8b17d0f8a150958",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "Academic Calendar",
+        "Certificates, Diplomas & Transcripts",
+        "Certificates, Diplomas & Transcripts: Document Release Form link",
+        "Course Offering & Room Assignment",
+        "Final Exam Schedule",
+        "Office functions",
+        "Registration and Graduation",
+        "Registration and Graduation; Certificates, Diplomas & Transcripts",
+        "Registration and Graduation; Final Grades; Certificates, Diplomas & Transcripts"
+      ]
+    },
+    {
+      "key": "uob-registration-procedure",
+      "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/RegistrationProcedure.aspx",
+      "label": "University of Balamand Registration Procedure",
+      "checkedOn": "2026-11-28",
+      "edition": "Directory lists Fall 2026 and Summer 2026",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/CurrentStudents/Pages/RegistrationProcedure.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "7694e58f104cc6b5809ff913fb82dd887965ae426d48bb20d5c1bff815ab1fe7",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "Registration Procedure: Fall 2026 entry",
+        "Registration Procedure: semester entries"
+      ]
+    },
+    {
+      "key": "uob-student-affairs",
+      "url": "https://www.balamand.edu.lb/AboutUOB/Pages/StudentAffairs.aspx",
+      "label": "Office of Student Affairs",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/AboutUOB/Pages/StudentAffairs.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "28aa69dae624ebc95bd42aa6ef3e410e786b852ad06de57593a6ffdba3a90f16",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "OSA Divisions",
+        "OSA Divisions: International Students",
+        "OSA Divisions: Student Work Program",
+        "OSA Divisions; Office Locations"
+      ]
+    },
+    {
+      "key": "uob-student-committees",
+      "url": "https://www.balamand.edu.lb/CurrentStudents/CampusLife/Pages/StudentCommittees.aspx",
+      "label": "UOB Student Committees",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/CurrentStudents/CampusLife/Pages/StudentCommittees.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "6229c77b36accd94e89ec6439acaf3a065cae2a2a98bdf09e28151fed38fb676",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "Student Committees: participation and further information"
+      ]
+    },
+    {
+      "key": "uob-student-housing",
+      "url": "https://www.balamand.edu.lb/CurrentStudents/CampusLife/Pages/StudentHousing.aspx",
+      "label": "University of Balamand Student Housing",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/CurrentStudents/CampusLife/Pages/StudentHousing.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "3e57b2345c60cce3e7118f32a7ebc0b14f5527901f97f639fe090fff2644921c",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "Student Housing: agreement requirement; Housing Policies and Regulations link",
+        "Student Housing: online application; Useful Links; off-campus housing information",
+        "Useful Links: Policies for Students circulation on campus"
+      ]
+    },
+    {
+      "key": "uob-student-policies",
+      "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Policies.aspx",
+      "label": "University of Balamand Student Policies",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/CurrentStudents/Pages/Policies.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "6190b2d3524b5f3bc7475edbd275c459e49cec1b5dc9532223ba26befca2ff7d",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": ["Academic integrity and Copyright Policies"]
+    },
+    {
+      "key": "uob-undergraduate-admissions",
+      "url": "https://www.balamand.edu.lb/ProspectiveStudents/Pages/UndergraduateAdmissions.aspx",
+      "label": "UOB Undergraduate Admissions",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/ProspectiveStudents/Pages/UndergraduateAdmissions.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "8877798afae0b3c43798489e192355abeabb422de738d4748bb35bb312c1ea7b",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "Applicants to Freshman class; Admissions Examinations; Early Admission conditions",
+        "Freshman category; admission and registration conditions"
+      ]
+    },
+    {
+      "key": "uob-university-policies",
+      "url": "https://www.balamand.edu.lb/AboutUOB/Pages/University-Policies.aspx",
+      "label": "University of Balamand University Policies",
+      "checkedOn": "2026-11-28",
+      "edition": "Undated live public page",
+      "httpStatus": 200,
+      "finalUrl": "https://www.balamand.edu.lb/AboutUOB/Pages/University-Policies.aspx",
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "fa22e32b95c2b0f69e5c1053e0cd02aeee987bdab9413bee64a7ae4343ae6ac6",
+      "kind": "html",
+      "method": "Direct public HTTPS retrieval; relevant visible HTML or cited PDF sections reviewed. No authenticated destination submitted.",
+      "reviewStatus": "reviewed-cited-scope",
+      "articleLocators": [
+        "Disability and Equity, Diversity and Inclusion policy/form links",
+        "Equity, Diversity and Inclusion; Sexual Harassment policy/form entries",
+        "Sexual Harassment: Policy and Complaint Form",
+        "Student Disciplinary Action Policy and university policy directory"
+      ]
+    }
+  ],
+  "excludedResearchReferences": [
+    {
+      "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/CurrentStudents/ITProcedures.pdf",
+      "reason": "Restrictive confidentiality/reuse notice and 2020 pandemic context; excluded from article source sets and content."
+    },
+    {
+      "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/CurrentStudents/StudentWorkGuide.pdf",
+      "reason": "Explicitly academic year 2018-2019; not current procedural evidence."
+    },
+    {
+      "url": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/Documents/StudentHousing/HousingPoliciesRegulations.pdf",
+      "reason": "July 2020 update; detailed residence rules deferred pending current precedence."
+    },
+    {
+      "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/CurrentStudents/RegistrationProcedure.pdf",
+      "reason": "Archived Spring 2019 procedure; no current requirements taken from it."
+    },
+    {
+      "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/CurrentStudents/OSAGuide.pdf",
+      "reason": "Search result identifies academic year 2018-2019; not current Wi-Fi/account setup evidence."
+    },
+    {
+      "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/CurrentStudents/StudentHandbook.pdf",
+      "reason": "Legacy/pandemic-era setup and online-exam material; current edition/authority not established, no instructions reproduced."
+    }
+  ],
+  "accessLimits": [
+    "No authenticated-only, licensed full-text or private institutional content collected.",
+    "Linked applications and vendor resources are destinations, not verified workflow evidence.",
+    "Only cited sections were reviewed; no claim that every page of every PDF was exhaustively audited.",
+    "No current eligible public Wi-Fi configuration instructions established."
+  ]
+}

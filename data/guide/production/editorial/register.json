@@ -1,0 +1,3747 @@
+{
+  "purpose": "Editorial tracking only; not retrieval evidence and not an import manifest.",
+  "reviewedOn": "2026-11-28",
+  "developer": "Mohammad Hani Abou Naasse",
+  "branch": "feature/guide",
+  "articles": [
+    {
+      "number": 1,
+      "id": "d6ac2c3e-3da1-5421-9aa6-5338570c7b77",
+      "slug": "current-students-start",
+      "title": "Start here: university student resources",
+      "sectionId": "4e64f95b-3748-522e-b168-09128a8b1870",
+      "sectionSlug": "getting-started",
+      "locale": "en",
+      "translationKey": "current-students-start",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/current-students-start.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-current-students",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Home.aspx",
+          "label": "University of Balamand Current Students",
+          "locator": "Current Students: Registrar, Student Services, Financial Support and Resources"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-current-students",
+          "edition": "Undated live public page",
+          "locator": "Current Students: Registrar, Student Services, Financial Support and Resources"
+        }
+      ],
+      "verifiedClaims": [
+        "The public Current Students page groups academic, support, financial and digital entry points."
+      ],
+      "unresolvedInformation": [],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 2,
+      "id": "55b046b4-2f0e-545f-9f1b-60c8b54214d4",
+      "slug": "first-registration-checklist",
+      "title": "Before your first registration",
+      "sectionId": "4e64f95b-3748-522e-b168-09128a8b1870",
+      "sectionSlug": "getting-started",
+      "locale": "en",
+      "translationKey": "first-registration-checklist",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/first-registration-checklist.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": "2026-2027",
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "New students; category-specific",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-forms",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Forms.aspx",
+          "label": "University of Balamand Forms",
+          "locator": "Forms: Freshman Pre-Registration and FAS Pre-Registration"
+        },
+        {
+          "key": "uob-registration-procedure",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/RegistrationProcedure.aspx",
+          "label": "University of Balamand Registration Procedure",
+          "locator": "Registration Procedure: Fall 2026 entry"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-registration-procedure",
+          "edition": "Directory lists Fall 2026 and Summer 2026",
+          "locator": "Registration Procedure: Fall 2026 entry"
+        },
+        {
+          "sourceKey": "uob-forms",
+          "edition": "Undated live public page",
+          "locator": "Forms: Freshman Pre-Registration and FAS Pre-Registration"
+        }
+      ],
+      "verifiedClaims": [
+        "The registration directory lists a Fall 2026 procedure.",
+        "The Forms directory distinguishes Freshman and FAS pre-registration."
+      ],
+      "unresolvedInformation": [
+        "Fall 2026 PDF is scanned; its detailed checklist is not verified. No deposit, medical, insurance or clearance requirement is asserted here."
+      ],
+      "publicationReadiness": "partial-verification",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": "Fall 2026 PDF is scanned; its detailed checklist is not verified. No deposit, medical, insurance or clearance requirement is asserted here."
+    },
+    {
+      "number": 3,
+      "id": "f20f6b3e-46b0-5380-83ca-d0e2223ea847",
+      "slug": "academic-advising",
+      "title": "Working with your academic advisor",
+      "sectionId": "4e64f95b-3748-522e-b168-09128a8b1870",
+      "sectionSlug": "getting-started",
+      "locale": "en",
+      "translationKey": "academic-advising",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/academic-advising.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": "2026-2027",
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "Undergraduate students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-administrative-offices",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/AdministrativeOffices.aspx",
+          "label": "University of Balamand Administrative Offices",
+          "locator": "Office of Admissions: Course Registration for New Students"
+        },
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF p. 16: Academic Advising"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-catalogue-undergraduate",
+          "edition": "2026-2027; linked General Section updated 2 November 2026",
+          "locator": "PDF p. 16: Academic Advising"
+        },
+        {
+          "sourceKey": "uob-administrative-offices",
+          "edition": "Undated live public page",
+          "locator": "Office of Admissions: Course Registration for New Students"
+        }
+      ],
+      "verifiedClaims": [
+        "The general undergraduate catalogue describes departmental academic advising."
+      ],
+      "unresolvedInformation": [
+        "Faculty appointment arrangements are not verified; no claim about a specific advisor."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 4,
+      "id": "cf563046-43fb-5f31-b5a7-3818eb906259",
+      "slug": "international-student-support",
+      "title": "International student support",
+      "sectionId": "4e64f95b-3748-522e-b168-09128a8b1870",
+      "sectionSlug": "getting-started",
+      "locale": "en",
+      "translationKey": "international-student-support",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/international-student-support.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-international-students",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/Pages/InternationalStdsOffice.aspx",
+          "label": "International Students Office",
+          "locator": "International Students Office: opening description only"
+        },
+        {
+          "key": "uob-student-affairs",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/StudentAffairs.aspx",
+          "label": "Office of Student Affairs",
+          "locator": "OSA Divisions: International Students"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-international-students",
+          "edition": "Undated; pandemic-era travel material excluded",
+          "locator": "International Students Office: opening description only"
+        },
+        {
+          "sourceKey": "uob-student-affairs",
+          "edition": "Undated live public page",
+          "locator": "OSA Divisions: International Students"
+        }
+      ],
+      "verifiedClaims": [
+        "UOB identifies an International Students Office and describes its support role."
+      ],
+      "unresolvedInformation": [
+        "Pandemic-era travel content and unverified immigration requirements excluded."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 5,
+      "id": "f5c9b14f-9efe-5a65-874a-3cba4eb004b4",
+      "slug": "university-offices",
+      "title": "Finding the right university office",
+      "sectionId": "4e64f95b-3748-522e-b168-09128a8b1870",
+      "sectionSlug": "getting-started",
+      "locale": "en",
+      "translationKey": "university-offices",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/university-offices.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-administrative-offices",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/AdministrativeOffices.aspx",
+          "label": "University of Balamand Administrative Offices",
+          "locator": "Office of the Comptroller; Office of Procurement and Campus Services; Office of Construction and Maintenance"
+        },
+        {
+          "key": "uob-registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+          "label": "Office of the Registrar",
+          "locator": "Office functions"
+        },
+        {
+          "key": "uob-student-affairs",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/StudentAffairs.aspx",
+          "label": "Office of Student Affairs",
+          "locator": "OSA Divisions"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-administrative-offices",
+          "edition": "Undated live public page",
+          "locator": "Office of the Comptroller; Office of Procurement and Campus Services; Office of Construction and Maintenance"
+        },
+        {
+          "sourceKey": "uob-registrar",
+          "edition": "Undated live public page",
+          "locator": "Office functions"
+        },
+        {
+          "sourceKey": "uob-student-affairs",
+          "edition": "Undated live public page",
+          "locator": "OSA Divisions"
+        }
+      ],
+      "verifiedClaims": [
+        "Public office descriptions identify Registrar, Comptroller, Campus Services and Maintenance responsibilities."
+      ],
+      "unresolvedInformation": [
+        "Campus-specific contact discrepancies are not reproduced."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 6,
+      "id": "688cc525-e178-49e7-8bdb-826d272a62ab",
+      "slug": "academic-calendar",
+      "title": "Finding the academic calendar",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "sectionSlug": "academics",
+      "locale": "en",
+      "translationKey": "academic-calendar",
+      "version": 2,
+      "origin": "foundation-revision",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/academic-calendar.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-calendar",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/AcademicCalendar.aspx",
+          "label": "University of Balamand Academic Calendar",
+          "locator": "UOB Academic Calendar: student calendars by academic year"
+        },
+        {
+          "key": "uob-registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+          "label": "Office of the Registrar",
+          "locator": "Academic Calendar"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-calendar",
+          "edition": "Directory includes student calendar 2026-2027",
+          "locator": "UOB Academic Calendar: student calendars by academic year"
+        },
+        {
+          "sourceKey": "uob-registrar",
+          "edition": "Undated live public page",
+          "locator": "Academic Calendar"
+        }
+      ],
+      "verifiedClaims": [
+        "The calendar directory lists 2026-2027 and previous student calendars.",
+        "The Registrar prepares the academic calendar."
+      ],
+      "unresolvedInformation": [
+        "Exact deadline transcription and calendar text-extraction anomalies remain outside this navigation article."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 7,
+      "id": "5907c792-3c3b-4086-a87c-fa7143be4afd",
+      "slug": "academic-calendar-ar",
+      "title": "العثور على التقويم الأكاديمي",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "sectionSlug": "academics",
+      "locale": "ar",
+      "translationKey": "academic-calendar",
+      "version": 2,
+      "origin": "foundation-revision",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/academic-calendar-ar.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-calendar",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/AcademicCalendar.aspx",
+          "label": "University of Balamand Academic Calendar",
+          "locator": "UOB Academic Calendar: student calendars by academic year"
+        },
+        {
+          "key": "uob-registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+          "label": "Office of the Registrar",
+          "locator": "Academic Calendar"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-calendar",
+          "edition": "Directory includes student calendar 2026-2027",
+          "locator": "UOB Academic Calendar: student calendars by academic year"
+        },
+        {
+          "sourceKey": "uob-registrar",
+          "edition": "Undated live public page",
+          "locator": "Academic Calendar"
+        }
+      ],
+      "verifiedClaims": [
+        "Calendar directory and Registrar responsibilities support the Arabic navigation guidance."
+      ],
+      "unresolvedInformation": [
+        "Arabic editorial review required; exact dates are not reproduced."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition",
+        "Arabic language review"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 8,
+      "id": "a7085842-1a42-4795-97a8-fd6b92190045",
+      "slug": "university-catalogue",
+      "title": "Finding the university catalogue",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "sectionSlug": "academics",
+      "locale": "en",
+      "translationKey": null,
+      "version": 2,
+      "origin": "foundation-revision",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/university-catalogue.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-catalogue",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Catalogue.aspx",
+          "label": "University of Balamand Catalogue",
+          "locator": "Catalogue 2026-2027: General Section; faculty and institute entries; Previous Catalogues"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-catalogue",
+          "edition": "Catalogue 2026-2027; General Section updated 2 November 2026",
+          "locator": "Catalogue 2026-2027: General Section; faculty and institute entries; Previous Catalogues"
+        }
+      ],
+      "verifiedClaims": [
+        "The 2026-2027 catalogue separates levels and faculty sections and marks unavailable entries In Progress."
+      ],
+      "unresolvedInformation": [
+        "Programme-specific rules in unavailable faculty sections remain deferred."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 9,
+      "id": "09662f92-ade0-5b85-a899-3f3e2977b4f1",
+      "slug": "course-offering",
+      "title": "Finding semester course offerings",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "sectionSlug": "academics",
+      "locale": "en",
+      "translationKey": "course-offering",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/course-offering.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": "2026-2027",
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-course-offering",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/CourseOffering.aspx",
+          "label": "University of Balamand Course Offering",
+          "locator": "Course Offering: Spring 2026-2027 and Fall 2026-2027 entries"
+        },
+        {
+          "key": "uob-registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+          "label": "Office of the Registrar",
+          "locator": "Course Offering & Room Assignment"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-course-offering",
+          "edition": "Directory includes Spring and Fall 2026-2027",
+          "locator": "Course Offering: Spring 2026-2027 and Fall 2026-2027 entries"
+        },
+        {
+          "sourceKey": "uob-registrar",
+          "edition": "Undated live public page",
+          "locator": "Course Offering & Room Assignment"
+        }
+      ],
+      "verifiedClaims": [
+        "The university directory lists Spring and Fall 2026-2027 offerings."
+      ],
+      "unresolvedInformation": [
+        "Individual course documents and live availability not audited; navigation scope only."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 10,
+      "id": "05025aeb-94e3-5453-8858-4cab8e9cfd0b",
+      "slug": "course-registration",
+      "title": "Registering for semester courses",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "sectionSlug": "academics",
+      "locale": "en",
+      "translationKey": "course-registration",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/course-registration.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": "2026-2027",
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+          "label": "Office of the Registrar",
+          "locator": "Registration and Graduation"
+        },
+        {
+          "key": "uob-registration-procedure",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/RegistrationProcedure.aspx",
+          "label": "University of Balamand Registration Procedure",
+          "locator": "Registration Procedure: semester entries"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-registration-procedure",
+          "edition": "Directory lists Fall 2026 and Summer 2026",
+          "locator": "Registration Procedure: semester entries"
+        },
+        {
+          "sourceKey": "uob-registrar",
+          "edition": "Undated live public page",
+          "locator": "Registration and Graduation"
+        }
+      ],
+      "verifiedClaims": [
+        "UOB publishes semester registration-procedure links and identifies Registrar responsibility for registration."
+      ],
+      "unresolvedInformation": [
+        "Scanned Fall 2026 instructions not fully read; upcoming-semester procedure not established."
+      ],
+      "publicationReadiness": "partial-verification",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": "Scanned Fall 2026 instructions not fully read; upcoming-semester procedure not established."
+    },
+    {
+      "number": 11,
+      "id": "4b85b0dc-708c-50df-ad33-4ee11d3772f1",
+      "slug": "drop-add-withdrawal",
+      "title": "Adding, dropping and withdrawing from courses",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "sectionSlug": "academics",
+      "locale": "en",
+      "translationKey": "drop-add-withdrawal",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/drop-add-withdrawal.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": "2026-2027",
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "Undergraduate withdrawal guidance; other levels require their own rules",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-calendar",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/AcademicCalendar.aspx",
+          "label": "University of Balamand Academic Calendar",
+          "locator": "Academic-year calendar directory"
+        },
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF pp. 26-27: Attendance at and Withdrawal from Courses"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-calendar",
+          "edition": "Directory includes student calendar 2026-2027",
+          "locator": "Academic-year calendar directory"
+        },
+        {
+          "sourceKey": "uob-catalogue-undergraduate",
+          "edition": "2026-2027; linked General Section updated 2 November 2026",
+          "locator": "PDF pp. 26-27: Attendance at and Withdrawal from Courses"
+        }
+      ],
+      "verifiedClaims": [
+        "The undergraduate catalogue includes withdrawal approval rules; an official calendar directory is available."
+      ],
+      "unresolvedInformation": [
+        "Calendar dates and generic withdrawal-week rule require reconciliation. No disputed deadline reproduced."
+      ],
+      "publicationReadiness": "partial-verification",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": "Calendar dates and generic withdrawal-week rule require reconciliation. No disputed deadline reproduced."
+    },
+    {
+      "number": 12,
+      "id": "fd9f12c4-3a56-50b6-9117-e71f31e8f9b8",
+      "slug": "undergraduate-credit-load",
+      "title": "Undergraduate credit load and student status",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "sectionSlug": "academics",
+      "locale": "en",
+      "translationKey": "undergraduate-credit-load",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/undergraduate-credit-load.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": "2026-2027",
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "Undergraduate students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-catalogue",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Catalogue.aspx",
+          "label": "University of Balamand Catalogue",
+          "locator": "Faculty-specific catalogue availability"
+        },
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF p. 24: A. Credit Load; B. Categories of Students"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-catalogue-undergraduate",
+          "edition": "2026-2027; linked General Section updated 2 November 2026",
+          "locator": "PDF p. 24: A. Credit Load; B. Categories of Students"
+        },
+        {
+          "sourceKey": "uob-catalogue",
+          "edition": "Catalogue 2026-2027; General Section updated 2 November 2026",
+          "locator": "Faculty-specific catalogue availability"
+        }
+      ],
+      "verifiedClaims": [
+        "The general catalogue distinguishes credit-load rules from faculty-specific requirements."
+      ],
+      "unresolvedInformation": [
+        "Some faculty sections remain unavailable; numerical limits intentionally omitted."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 13,
+      "id": "ee6d829c-c258-55e3-b89e-c926ce7d53e6",
+      "slug": "undergraduate-grades",
+      "title": "Understanding undergraduate grades",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "sectionSlug": "academics",
+      "locale": "en",
+      "translationKey": "undergraduate-grades",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/undergraduate-grades.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": "2026-2027",
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "Undergraduate students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF p. 25: D. Grading System"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-catalogue-undergraduate",
+          "edition": "2026-2027; linked General Section updated 2 November 2026",
+          "locator": "PDF p. 25: D. Grading System"
+        }
+      ],
+      "verifiedClaims": [
+        "The undergraduate catalogue provides numerical grading and non-graded notation definitions."
+      ],
+      "unresolvedInformation": [
+        "No personalised GPA calculation or graduate equivalence supplied."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 14,
+      "id": "57abfc43-c48b-54c0-ab0f-5f16744e611c",
+      "slug": "incomplete-makeup",
+      "title": "Incomplete grades and make-up examinations",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "sectionSlug": "academics",
+      "locale": "en",
+      "translationKey": "incomplete-makeup",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/incomplete-makeup.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": "2026-2027",
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "Undergraduate students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF p. 26: E. Incomplete Grades and Make-up Examinations"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-catalogue-undergraduate",
+          "edition": "2026-2027; linked General Section updated 2 November 2026",
+          "locator": "PDF p. 26: E. Incomplete Grades and Make-up Examinations"
+        }
+      ],
+      "verifiedClaims": [
+        "The undergraduate catalogue has a dedicated incomplete-grades and make-up-examinations section."
+      ],
+      "unresolvedInformation": [
+        "Faculty-specific arrangements and current completion dates require confirmation."
+      ],
+      "publicationReadiness": "partial-verification",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": "Faculty-specific arrangements and current completion dates require confirmation."
+    },
+    {
+      "number": 15,
+      "id": "904e543c-c530-57da-bdcb-d26c2033955d",
+      "slug": "repeating-courses",
+      "title": "Repeating undergraduate courses",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "sectionSlug": "academics",
+      "locale": "en",
+      "translationKey": "repeating-courses",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/repeating-courses.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": "2026-2027",
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "Undergraduate students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF p. 27: G. Repeating Courses"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-catalogue-undergraduate",
+          "edition": "2026-2027; linked General Section updated 2 November 2026",
+          "locator": "PDF p. 27: G. Repeating Courses"
+        }
+      ],
+      "verifiedClaims": [
+        "The undergraduate catalogue has a repeat-course rule including departmental and approval qualifications."
+      ],
+      "unresolvedInformation": [
+        "Programme exceptions and personal record treatment are outside the verified scope."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 16,
+      "id": "0e61b13d-600b-50d6-a106-43537f82921d",
+      "slug": "academic-standing",
+      "title": "Undergraduate academic standing",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "sectionSlug": "academics",
+      "locale": "en",
+      "translationKey": "academic-standing",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/academic-standing.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": "2026-2027",
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "Undergraduate students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-catalogue",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Catalogue.aspx",
+          "label": "University of Balamand Catalogue",
+          "locator": "Faculty-specific catalogue sections"
+        },
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF pp. 27-28: H. Scholastic Standing"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-catalogue-undergraduate",
+          "edition": "2026-2027; linked General Section updated 2 November 2026",
+          "locator": "PDF pp. 27-28: H. Scholastic Standing"
+        },
+        {
+          "sourceKey": "uob-catalogue",
+          "edition": "Catalogue 2026-2027; General Section updated 2 November 2026",
+          "locator": "Faculty-specific catalogue sections"
+        }
+      ],
+      "verifiedClaims": [
+        "The general catalogue includes undergraduate scholastic-standing and evaluation provisions."
+      ],
+      "unresolvedInformation": [
+        "Faculty progression and probation details are incomplete for unavailable catalogue sections."
+      ],
+      "publicationReadiness": "partial-verification",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": "Faculty progression and probation details are incomplete for unavailable catalogue sections."
+    },
+    {
+      "number": 17,
+      "id": "8a853580-6107-5377-94b6-a2ce406353ee",
+      "slug": "change-major",
+      "title": "Changing your major",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "sectionSlug": "academics",
+      "locale": "en",
+      "translationKey": "change-major",
+      "version": 1,
+      "origin": "new",
+      "priority": "P1",
+      "manifestIncluded": true,
+      "markdownPath": "articles/change-major.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": "2026-2027",
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "Undergraduate students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF p. 20: Change of Major"
+        },
+        {
+          "key": "uob-forms",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Forms.aspx",
+          "label": "University of Balamand Forms",
+          "locator": "Petition Form"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-catalogue-undergraduate",
+          "edition": "2026-2027; linked General Section updated 2 November 2026",
+          "locator": "PDF p. 20: Change of Major"
+        },
+        {
+          "sourceKey": "uob-forms",
+          "edition": "Undated live public page",
+          "locator": "Petition Form"
+        }
+      ],
+      "verifiedClaims": [
+        "The general undergraduate catalogue provides change-of-major provisions."
+      ],
+      "unresolvedInformation": [
+        "Current submission workflow and receiving-faculty requirements not verified."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 18,
+      "id": "0659494d-b6ac-555e-aa97-f4e392a5a24e",
+      "slug": "graduate-study-rules",
+      "title": "Understanding graduate study regulations",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "sectionSlug": "academics",
+      "locale": "en",
+      "translationKey": "graduate-study-rules",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/graduate-study-rules.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": "2026-2027",
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "Graduate students; degree-specific exceptions",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-catalogue",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Catalogue.aspx",
+          "label": "University of Balamand Catalogue",
+          "locator": "Graduate faculty and institute entries"
+        },
+        {
+          "key": "uob-catalogue-graduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Graduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Graduate",
+          "locator": "PDF pp. 15-22: Academic Regulations, Evaluation, Assessment and Graduate Tracks"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-catalogue-graduate",
+          "edition": "2026-2027; linked General Section updated 2 November 2026",
+          "locator": "PDF pp. 15-22: Academic Regulations, Evaluation, Assessment and Graduate Tracks"
+        },
+        {
+          "sourceKey": "uob-catalogue",
+          "edition": "Catalogue 2026-2027; General Section updated 2 November 2026",
+          "locator": "Graduate faculty and institute entries"
+        }
+      ],
+      "verifiedClaims": [
+        "The graduate catalogue contains separate regulations and assessment provisions."
+      ],
+      "unresolvedInformation": [
+        "Unavailable faculty sections and degree-specific exceptions prevent a complete procedural summary."
+      ],
+      "publicationReadiness": "partial-verification",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": "Unavailable faculty sections and degree-specific exceptions prevent a complete procedural summary."
+    },
+    {
+      "number": 19,
+      "id": "30942952-e915-5c4d-9c6e-5e961ec489cd",
+      "slug": "academic-integrity-copyright",
+      "title": "Academic integrity and copyright",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "sectionSlug": "academics",
+      "locale": "en",
+      "translationKey": "academic-integrity-copyright",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/academic-integrity-copyright.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-student-policies",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Policies.aspx",
+          "label": "University of Balamand Student Policies",
+          "locator": "Academic integrity and Copyright Policies"
+        },
+        {
+          "key": "uob-university-policies",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/University-Policies.aspx",
+          "label": "University of Balamand University Policies",
+          "locator": "Student Disciplinary Action Policy and university policy directory"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-student-policies",
+          "edition": "Undated live public page",
+          "locator": "Academic integrity and Copyright Policies"
+        },
+        {
+          "sourceKey": "uob-university-policies",
+          "edition": "Undated live public page",
+          "locator": "Student Disciplinary Action Policy and university policy directory"
+        }
+      ],
+      "verifiedClaims": [
+        "The university publicly links academic-integrity, copyright and disciplinary policies."
+      ],
+      "unresolvedInformation": [
+        "Penalty summaries and policy-version precedence are deliberately excluded."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 20,
+      "id": "8456f538-a371-5c3f-a92c-6267ada934bc",
+      "slug": "responsible-ai-use",
+      "title": "Responsible use of AI in coursework and research",
+      "sectionId": "ebdc6b0b-8e27-4fbb-bb93-fef4bfcc13d2",
+      "sectionSlug": "academics",
+      "locale": "en",
+      "translationKey": "responsible-ai-use",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/responsible-ai-use.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-ai-policy",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Documents/AIintegration.pdf",
+          "label": "UOB Policy on AI Integration in Academic Work and Research",
+          "locator": "PDF pp. 1-2: scope; pp. 6-7: integrity and data handling; p. 10: course-specific policies"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-ai-policy",
+          "edition": "Public policy; effective Fall 2025",
+          "locator": "PDF pp. 1-2: scope; pp. 6-7: integrity and data handling; p. 10: course-specific policies"
+        }
+      ],
+      "verifiedClaims": [
+        "The public policy is effective Fall 2025, includes course-specific AI requirements and distinguishes data categories."
+      ],
+      "unresolvedInformation": [
+        "Institutional approved-tool list not verified; no blanket permission or universal attribution rule asserted."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 21,
+      "id": "40b9a8bb-3c1d-46d1-8f56-13869d22bb30",
+      "slug": "registrar-services",
+      "title": "Registrar documents and academic services",
+      "sectionId": "cb108940-d293-5af8-9969-96b9020b1b0e",
+      "sectionSlug": "registrar-documents",
+      "locale": "en",
+      "translationKey": null,
+      "version": 2,
+      "origin": "foundation-revision",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/registrar-services.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+          "label": "Office of the Registrar",
+          "locator": "Registration and Graduation; Final Grades; Certificates, Diplomas & Transcripts"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-registrar",
+          "edition": "Undated live public page",
+          "locator": "Registration and Graduation; Final Grades; Certificates, Diplomas & Transcripts"
+        }
+      ],
+      "verifiedClaims": [
+        "The Registrar describes records, graduation and document-request responsibilities and links a third-party release form."
+      ],
+      "unresolvedInformation": [
+        "Online workflow and collection requirements not fully verified; overview scope only."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 22,
+      "id": "6d2d5aef-a5a6-4e75-9c44-2bee43e193d6",
+      "slug": "student-forms",
+      "title": "Where to find student forms",
+      "sectionId": "cb108940-d293-5af8-9969-96b9020b1b0e",
+      "sectionSlug": "registrar-documents",
+      "locale": "en",
+      "translationKey": null,
+      "version": 2,
+      "origin": "foundation-revision",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/student-forms.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-forms",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Forms.aspx",
+          "label": "University of Balamand Forms",
+          "locator": "Forms: directory entries"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-forms",
+          "edition": "Undated live public page",
+          "locator": "Forms: directory entries"
+        }
+      ],
+      "verifiedClaims": [
+        "The public directory identifies student-request and category-specific forms."
+      ],
+      "unresolvedInformation": [
+        "Authenticated submissions are outside the corpus; this article verifies directory navigation only."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 23,
+      "id": "0c4dbbf5-9a7b-5709-955d-39129f11d721",
+      "slug": "transcript-request",
+      "title": "Requesting an official transcript",
+      "sectionId": "cb108940-d293-5af8-9969-96b9020b1b0e",
+      "sectionSlug": "registrar-documents",
+      "locale": "en",
+      "translationKey": "transcript-request",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/transcript-request.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+          "label": "Office of the Registrar",
+          "locator": "Certificates, Diplomas & Transcripts"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-registrar",
+          "edition": "Undated live public page",
+          "locator": "Certificates, Diplomas & Transcripts"
+        }
+      ],
+      "verifiedClaims": [
+        "The Registrar states it issues transcripts on request and links online forms."
+      ],
+      "unresolvedInformation": [
+        "Live request workflow, fees, delivery options and processing times remain unverified."
+      ],
+      "publicationReadiness": "partial-verification",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": "Live request workflow, fees, delivery options and processing times remain unverified."
+    },
+    {
+      "number": 24,
+      "id": "c07c71f9-5042-5c01-a6a8-de3d9a54dbc7",
+      "slug": "enrollment-certificates",
+      "title": "Requesting an enrollment certificate",
+      "sectionId": "cb108940-d293-5af8-9969-96b9020b1b0e",
+      "sectionSlug": "registrar-documents",
+      "locale": "en",
+      "translationKey": "enrollment-certificates",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/enrollment-certificates.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+          "label": "Office of the Registrar",
+          "locator": "Certificates, Diplomas & Transcripts"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-registrar",
+          "edition": "Undated live public page",
+          "locator": "Certificates, Diplomas & Transcripts"
+        }
+      ],
+      "verifiedClaims": [
+        "The Registrar confirms it issues certificates on student request."
+      ],
+      "unresolvedInformation": [
+        "Enrollment-certificate types, wording and submission process need confirmation."
+      ],
+      "publicationReadiness": "partial-verification",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": "Enrollment-certificate types, wording and submission process need confirmation."
+    },
+    {
+      "number": 25,
+      "id": "1f5a59c1-53c2-5228-a0fb-879e57fb2538",
+      "slug": "third-party-document-collection",
+      "title": "Authorizing someone to collect documents",
+      "sectionId": "cb108940-d293-5af8-9969-96b9020b1b0e",
+      "sectionSlug": "registrar-documents",
+      "locale": "en",
+      "translationKey": "third-party-document-collection",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/third-party-document-collection.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+          "label": "Office of the Registrar",
+          "locator": "Certificates, Diplomas & Transcripts: Document Release Form link"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-registrar",
+          "edition": "Undated live public page",
+          "locator": "Certificates, Diplomas & Transcripts: Document Release Form link"
+        }
+      ],
+      "verifiedClaims": [
+        "The Registrar explicitly links a release form for third-party collection."
+      ],
+      "unresolvedInformation": [
+        "Scanned form content and current identification/submission requirements not verified."
+      ],
+      "publicationReadiness": "partial-verification",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": "Scanned form content and current identification/submission requirements not verified."
+    },
+    {
+      "number": 26,
+      "id": "ca38fbe7-6429-5d4a-ae78-d41bd0b08962",
+      "slug": "graduation-diploma-clearance",
+      "title": "Graduation, diplomas and clearance",
+      "sectionId": "cb108940-d293-5af8-9969-96b9020b1b0e",
+      "sectionSlug": "registrar-documents",
+      "locale": "en",
+      "translationKey": "graduation-diploma-clearance",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/graduation-diploma-clearance.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": "2026-2027",
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-library-borrowing",
+          "url": "https://www.balamand.edu.lb/Library/Services/Pages/BorrowingServices.aspx",
+          "label": "University of Balamand Library Borrowing Services",
+          "locator": "Charges: university clearance and returned items"
+        },
+        {
+          "key": "uob-registrar",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/Registrar.aspx",
+          "label": "Office of the Registrar",
+          "locator": "Registration and Graduation; Certificates, Diplomas & Transcripts"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-registrar",
+          "edition": "Undated live public page",
+          "locator": "Registration and Graduation; Certificates, Diplomas & Transcripts"
+        },
+        {
+          "sourceKey": "uob-library-borrowing",
+          "edition": "Undated live public page",
+          "locator": "Charges: university clearance and returned items"
+        }
+      ],
+      "verifiedClaims": [
+        "The Registrar manages graduation records; the borrowing page describes library clearance obligations."
+      ],
+      "unresolvedInformation": [
+        "Complete current clearance sequence and faculty graduation notices unavailable."
+      ],
+      "publicationReadiness": "partial-verification",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": "Complete current clearance sequence and faculty graduation notices unavailable."
+    },
+    {
+      "number": 27,
+      "id": "78e01451-01ca-58ae-ae87-e0943fbff62c",
+      "slug": "academic-petitions",
+      "title": "Submitting an academic petition",
+      "sectionId": "cb108940-d293-5af8-9969-96b9020b1b0e",
+      "sectionSlug": "registrar-documents",
+      "locale": "en",
+      "translationKey": "academic-petitions",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/academic-petitions.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-forms",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Forms.aspx",
+          "label": "University of Balamand Forms",
+          "locator": "Petition Form and ONLINE FORMS"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-forms",
+          "edition": "Undated live public page",
+          "locator": "Petition Form and ONLINE FORMS"
+        }
+      ],
+      "verifiedClaims": [
+        "The university Forms page provides a Petition Form entry."
+      ],
+      "unresolvedInformation": [
+        "Authenticated workflow and category-specific approvals are not inspected; navigation scope only."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 28,
+      "id": "54f5dd77-611a-5efb-bb64-2fa7e5b05652",
+      "slug": "tuition-fees-payments",
+      "title": "Tuition, payments and payment arrangements",
+      "sectionId": "02128867-22da-53b6-80b0-175e5476bc1d",
+      "sectionSlug": "tuition-financial-support",
+      "locale": "en",
+      "translationKey": "tuition-fees-payments",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/tuition-fees-payments.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": "2026-2027",
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-administrative-offices",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/AdministrativeOffices.aspx",
+          "label": "University of Balamand Administrative Offices",
+          "locator": "Office of the Comptroller"
+        },
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF pp. 17-19: Fees and Expenses; Method of Payment; Payment of Fees"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-catalogue-undergraduate",
+          "edition": "2026-2027; linked General Section updated 2 November 2026",
+          "locator": "PDF pp. 17-19: Fees and Expenses; Method of Payment; Payment of Fees"
+        },
+        {
+          "sourceKey": "uob-administrative-offices",
+          "edition": "Undated live public page",
+          "locator": "Office of the Comptroller"
+        }
+      ],
+      "verifiedClaims": [
+        "The catalogue contains fee/payment provisions and the Comptroller handles billing and payments."
+      ],
+      "unresolvedInformation": [
+        "Current account-specific fees, currencies, deadlines and deferral workflow not verified."
+      ],
+      "publicationReadiness": "partial-verification",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": "Current account-specific fees, currencies, deadlines and deferral workflow not verified."
+    },
+    {
+      "number": 29,
+      "id": "e6e83582-e9ea-5b3f-b6e4-96eae4e0d164",
+      "slug": "tuition-refunds",
+      "title": "Withdrawal refunds and financial consequences",
+      "sectionId": "02128867-22da-53b6-80b0-175e5476bc1d",
+      "sectionSlug": "tuition-financial-support",
+      "locale": "en",
+      "translationKey": "tuition-refunds",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/tuition-refunds.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": "2026-2027",
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF p. 18: Withdrawals; p. 19: Payment of Fees"
+        },
+        {
+          "key": "uob-financial-support",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/FinancialSupport/Pages/FinancialSupport.aspx",
+          "label": "University of Balamand Financial Support",
+          "locator": "Financial Aid Restrictions: withdrawal and repeated courses"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-catalogue-undergraduate",
+          "edition": "2026-2027; linked General Section updated 2 November 2026",
+          "locator": "PDF p. 18: Withdrawals; p. 19: Payment of Fees"
+        },
+        {
+          "sourceKey": "uob-financial-support",
+          "edition": "Undated live public page",
+          "locator": "Financial Aid Restrictions: withdrawal and repeated courses"
+        }
+      ],
+      "verifiedClaims": [
+        "Official sources address both withdrawal refunds and financial-aid consequences."
+      ],
+      "unresolvedInformation": [
+        "Reconcile financial timeline with academic calendar; no refund percentages or automatic entitlement asserted."
+      ],
+      "publicationReadiness": "partial-verification",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": "Reconcile financial timeline with academic calendar; no refund percentages or automatic entitlement asserted."
+    },
+    {
+      "number": 30,
+      "id": "204818c2-6010-5ec8-bf6c-c6cf84080daf",
+      "slug": "financial-aid-application",
+      "title": "Applying for and renewing financial aid",
+      "sectionId": "02128867-22da-53b6-80b0-175e5476bc1d",
+      "sectionSlug": "tuition-financial-support",
+      "locale": "en",
+      "translationKey": "financial-aid-application",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/financial-aid-application.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-financial-aid-documents",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/CurrentStudents/FinancialAidRequiredDocuments.pdf",
+          "label": "Financial Aid Application: Required Documents",
+          "locator": "PDF p. 1: Required Documents"
+        },
+        {
+          "key": "uob-financial-support",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/FinancialSupport/Pages/FinancialSupport.aspx",
+          "label": "University of Balamand Financial Support",
+          "locator": "A. Financial Aid: Application Process and Restrictions"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-financial-support",
+          "edition": "Undated live public page",
+          "locator": "A. Financial Aid: Application Process and Restrictions"
+        },
+        {
+          "sourceKey": "uob-financial-aid-documents",
+          "edition": "Undated public checklist linked from Financial Support",
+          "locator": "PDF p. 1: Required Documents"
+        }
+      ],
+      "verifiedClaims": [
+        "Financial Support links an application and checklist; applications are described as valid for one academic year."
+      ],
+      "unresolvedInformation": [
+        "Cycle-specific deadline and live authenticated application not verified; no deadline or award promised."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 31,
+      "id": "ac8b8d2d-2f58-5107-abaa-e97f0707bd1c",
+      "slug": "sibling-grants",
+      "title": "Sibling tuition grants",
+      "sectionId": "02128867-22da-53b6-80b0-175e5476bc1d",
+      "sectionSlug": "tuition-financial-support",
+      "locale": "en",
+      "translationKey": "sibling-grants",
+      "version": 1,
+      "origin": "new",
+      "priority": "P1",
+      "manifestIncluded": true,
+      "markdownPath": "articles/sibling-grants.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": "2026-2027",
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-catalogue-graduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Graduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Graduate",
+          "locator": "PDF p. 12: Siblings"
+        },
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF p. 13: B. Siblings"
+        },
+        {
+          "key": "uob-financial-support",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/FinancialSupport/Pages/FinancialSupport.aspx",
+          "label": "University of Balamand Financial Support",
+          "locator": "B. Siblings"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-financial-support",
+          "edition": "Undated live public page",
+          "locator": "B. Siblings"
+        },
+        {
+          "sourceKey": "uob-catalogue-undergraduate",
+          "edition": "2026-2027; linked General Section updated 2 November 2026",
+          "locator": "PDF p. 13: B. Siblings"
+        },
+        {
+          "sourceKey": "uob-catalogue-graduate",
+          "edition": "2026-2027; linked General Section updated 2 November 2026",
+          "locator": "PDF p. 12: Siblings"
+        }
+      ],
+      "verifiedClaims": [
+        "Official financial-support and catalogue sources list a sibling-support category."
+      ],
+      "unresolvedInformation": [
+        "Financial Support distinguishes undergraduate/graduate renewal conditions; catalogue sibling wording differs. Thresholds and award amounts excluded."
+      ],
+      "publicationReadiness": "partial-verification",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": "Financial Support distinguishes undergraduate/graduate renewal conditions; catalogue sibling wording differs. Thresholds and award amounts excluded."
+    },
+    {
+      "number": 32,
+      "id": "b59b03d8-ce35-5c02-84d4-cdcb30db5654",
+      "slug": "merit-scholarships",
+      "title": "Merit scholarships",
+      "sectionId": "02128867-22da-53b6-80b0-175e5476bc1d",
+      "sectionSlug": "tuition-financial-support",
+      "locale": "en",
+      "translationKey": "merit-scholarships",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/merit-scholarships.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": "2026-2027",
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-catalogue-undergraduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Undergraduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Undergraduate",
+          "locator": "PDF pp. 13-14: C. Merit Scholarships"
+        },
+        {
+          "key": "uob-financial-support",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/FinancialSupport/Pages/FinancialSupport.aspx",
+          "label": "University of Balamand Financial Support",
+          "locator": "C. Merit Scholarships"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-financial-support",
+          "edition": "Undated live public page",
+          "locator": "C. Merit Scholarships"
+        },
+        {
+          "sourceKey": "uob-catalogue-undergraduate",
+          "edition": "2026-2027; linked General Section updated 2 November 2026",
+          "locator": "PDF pp. 13-14: C. Merit Scholarships"
+        }
+      ],
+      "verifiedClaims": [
+        "The university publishes merit-scholarship information."
+      ],
+      "unresolvedInformation": [
+        "Catalogue and Financial Support differ in renewal interval and strict/inclusive threshold wording; disputed criteria and percentages excluded."
+      ],
+      "publicationReadiness": "partial-verification",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": "Catalogue and Financial Support differ in renewal interval and strict/inclusive threshold wording; disputed criteria and percentages excluded."
+    },
+    {
+      "number": 33,
+      "id": "24448d5a-9620-5acb-b529-0769028ed32d",
+      "slug": "athletic-scholarships",
+      "title": "Athletic scholarships",
+      "sectionId": "02128867-22da-53b6-80b0-175e5476bc1d",
+      "sectionSlug": "tuition-financial-support",
+      "locale": "en",
+      "translationKey": "athletic-scholarships",
+      "version": 1,
+      "origin": "new",
+      "priority": "P1",
+      "manifestIncluded": true,
+      "markdownPath": "articles/athletic-scholarships.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-athletics",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/CampusLife/Pages/Athletics.aspx",
+          "label": "UOB Athletics, Wellness and Recreation",
+          "locator": "Athletic Scholarship and application links"
+        },
+        {
+          "key": "uob-financial-support",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/FinancialSupport/Pages/FinancialSupport.aspx",
+          "label": "University of Balamand Financial Support",
+          "locator": "E. Athletic Scholarships"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-financial-support",
+          "edition": "Undated live public page",
+          "locator": "E. Athletic Scholarships"
+        },
+        {
+          "sourceKey": "uob-athletics",
+          "edition": "Undated live public page",
+          "locator": "Athletic Scholarship and application links"
+        }
+      ],
+      "verifiedClaims": [
+        "Financial Support describes athletic scholarships and Athletics links scholarship/application information."
+      ],
+      "unresolvedInformation": [
+        "Current selection cycle and individual award not verified; no percentage, guarantee or selection deadline asserted."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 34,
+      "id": "5a935627-eb7b-54d0-b56e-1b8a9b6eb39a",
+      "slug": "student-work-program",
+      "title": "Student Work Program",
+      "sectionId": "02128867-22da-53b6-80b0-175e5476bc1d",
+      "sectionSlug": "tuition-financial-support",
+      "locale": "en",
+      "translationKey": "student-work-program",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/student-work-program.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": "2026-2027",
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-financial-support",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/FinancialSupport/Pages/FinancialSupport.aspx",
+          "label": "University of Balamand Financial Support",
+          "locator": "F. Student Work"
+        },
+        {
+          "key": "uob-student-affairs",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/StudentAffairs.aspx",
+          "label": "Office of Student Affairs",
+          "locator": "OSA Divisions: Student Work Program"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-financial-support",
+          "edition": "Undated live public page",
+          "locator": "F. Student Work"
+        },
+        {
+          "sourceKey": "uob-student-affairs",
+          "edition": "Undated live public page",
+          "locator": "OSA Divisions: Student Work Program"
+        }
+      ],
+      "verifiedClaims": [
+        "Financial Support and OSA identify a Student Work Program."
+      ],
+      "unresolvedInformation": [
+        "The 2018-2019 guide is excluded; current application routing, eligibility and operating details need reconciliation."
+      ],
+      "publicationReadiness": "partial-verification",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": "The 2018-2019 guide is excluded; current application routing, eligibility and operating details need reconciliation."
+    },
+    {
+      "number": 35,
+      "id": "5e5f68af-2688-513d-9c5e-ca4e257c9156",
+      "slug": "graduate-assistantships",
+      "title": "Graduate assistantships",
+      "sectionId": "02128867-22da-53b6-80b0-175e5476bc1d",
+      "sectionSlug": "tuition-financial-support",
+      "locale": "en",
+      "translationKey": "graduate-assistantships",
+      "version": 1,
+      "origin": "new",
+      "priority": "P1",
+      "manifestIncluded": true,
+      "markdownPath": "articles/graduate-assistantships.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": "2026-2027",
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "Master's students; faculty-specific",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-catalogue-graduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Graduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Graduate",
+          "locator": "PDF p. 12: Graduate Assistantship"
+        },
+        {
+          "key": "uob-forms",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Forms.aspx",
+          "label": "University of Balamand Forms",
+          "locator": "FAS GRADUATE ASSISTANTSHIP"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-catalogue-graduate",
+          "edition": "2026-2027; linked General Section updated 2 November 2026",
+          "locator": "PDF p. 12: Graduate Assistantship"
+        },
+        {
+          "sourceKey": "uob-forms",
+          "edition": "Undated live public page",
+          "locator": "FAS GRADUATE ASSISTANTSHIP"
+        }
+      ],
+      "verifiedClaims": [
+        "The graduate catalogue describes faculty-managed graduate assistantships; Forms lists an FAS-specific entry."
+      ],
+      "unresolvedInformation": [
+        "Current vacancies and faculty application details unverified; numerical coverage and hours omitted."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 36,
+      "id": "ecbfd7a2-1bb2-5e87-b864-52c8cb48a556",
+      "slug": "donor-funded-scholarships",
+      "title": "Finding donor-funded scholarships",
+      "sectionId": "02128867-22da-53b6-80b0-175e5476bc1d",
+      "sectionSlug": "tuition-financial-support",
+      "locale": "en",
+      "translationKey": "donor-funded-scholarships",
+      "version": 1,
+      "origin": "new",
+      "priority": "P1",
+      "manifestIncluded": true,
+      "markdownPath": "articles/donor-funded-scholarships.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-donor-scholarships",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Advancement/Pages/DonorFundedScholarships.aspx",
+          "label": "University of Balamand Donor-Funded Scholarships",
+          "locator": "List of donor-funded scholarships"
+        },
+        {
+          "key": "uob-financial-support",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/FinancialSupport/Pages/FinancialSupport.aspx",
+          "label": "University of Balamand Financial Support",
+          "locator": "H. Donor Funded Scholarships"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-donor-scholarships",
+          "edition": "Undated live public page",
+          "locator": "List of donor-funded scholarships"
+        },
+        {
+          "sourceKey": "uob-financial-support",
+          "edition": "Undated live public page",
+          "locator": "H. Donor Funded Scholarships"
+        }
+      ],
+      "verifiedClaims": [
+        "UOB publishes a donor-funded scholarship list linked from Financial Support."
+      ],
+      "unresolvedInformation": [
+        "Current openings and award-specific requirements not established; external donor content excluded."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 37,
+      "id": "3dfd4d3f-91a6-4b73-b42a-87597d3cb580",
+      "slug": "library-borrowing",
+      "title": "Borrowing and renewing library materials",
+      "sectionId": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "sectionSlug": "library-services",
+      "locale": "en",
+      "translationKey": null,
+      "version": 2,
+      "origin": "foundation-revision",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/library-borrowing.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-library-borrowing",
+          "url": "https://www.balamand.edu.lb/Library/Services/Pages/BorrowingServices.aspx",
+          "label": "University of Balamand Library Borrowing Services",
+          "locator": "Borrowing Procedure; Loan Terms; Renewals; Reservations"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-library-borrowing",
+          "edition": "Undated live public page",
+          "locator": "Borrowing Procedure; Loan Terms; Renewals; Reservations"
+        }
+      ],
+      "verifiedClaims": [
+        "Borrowing requires active student status and valid ID; renewal eligibility and reservations are described."
+      ],
+      "unresolvedInformation": [
+        "Numerical allowances, charges and summer exceptions are left to the official table; no unverified price reproduced."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 38,
+      "id": "a84fbcab-ce7e-47f7-82f8-86624f94c161",
+      "slug": "library-opening-hours",
+      "title": "Finding library opening hours",
+      "sectionId": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "sectionSlug": "library-services",
+      "locale": "en",
+      "translationKey": null,
+      "version": 2,
+      "origin": "foundation-revision",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/library-opening-hours.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-library",
+          "url": "https://www.balamand.edu.lb/Library/Main/Pages/default.aspx",
+          "label": "University of Balamand Libraries",
+          "locator": "Today's Opening Hours and Weekly Hours links"
+        },
+        {
+          "key": "uob-library-hours",
+          "url": "https://www.balamand.edu.lb/Library/AboutUs/Pages/OpeningHours.aspx",
+          "label": "University of Balamand Library Opening Hours",
+          "locator": "Regular Opening Hours; Summer Opening Hours; Main Campus circulation"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-library-hours",
+          "edition": "Undated live public page",
+          "locator": "Regular Opening Hours; Summer Opening Hours; Main Campus circulation"
+        },
+        {
+          "sourceKey": "uob-library",
+          "edition": "Undated live public page",
+          "locator": "Today's Opening Hours and Weekly Hours links"
+        }
+      ],
+      "verifiedClaims": [
+        "The hours page distinguishes branches, seasons, floors and circulation; the homepage links weekly hours."
+      ],
+      "unresolvedInformation": [
+        "Static and live weekly schedules need reconciliation; no opening-time promise."
+      ],
+      "publicationReadiness": "partial-verification",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": "Static and live weekly schedules need reconciliation; no opening-time promise."
+    },
+    {
+      "number": 39,
+      "id": "f79c1fa3-506c-5751-89b8-cd3688fef757",
+      "slug": "library-catalogue-databases",
+      "title": "Finding books, journals and databases",
+      "sectionId": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "sectionSlug": "library-services",
+      "locale": "en",
+      "translationKey": "library-catalogue-databases",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/library-catalogue-databases.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-library",
+          "url": "https://www.balamand.edu.lb/Library/Main/Pages/default.aspx",
+          "label": "University of Balamand Libraries",
+          "locator": "Resources: Library Catalog, A-Z Databases, Journal/eBook Finder; Research Guides"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-library",
+          "edition": "Undated live public page",
+          "locator": "Resources: Library Catalog, A-Z Databases, Journal/eBook Finder; Research Guides"
+        }
+      ],
+      "verifiedClaims": [
+        "The library homepage links catalogue, database, journal/eBook and research-guide entry points."
+      ],
+      "unresolvedInformation": [
+        "Vendor-hosted content and licensed full text are outside the corpus."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 40,
+      "id": "e3ccf6e6-b2af-5f93-9ceb-507b5b1a6604",
+      "slug": "library-off-campus",
+      "title": "Accessing library resources off campus",
+      "sectionId": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "sectionSlug": "library-services",
+      "locale": "en",
+      "translationKey": "library-off-campus",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/library-off-campus.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-library-off-campus",
+          "url": "https://www.balamand.edu.lb/Library/Services/Pages/OffCampus.aspx",
+          "label": "UOB Libraries Off-Campus Access",
+          "locator": "Off-Campus Access: email credentials and support"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-library-off-campus",
+          "edition": "Undated live public page",
+          "locator": "Off-Campus Access: email credentials and support"
+        }
+      ],
+      "verifiedClaims": [
+        "The public remote-access page specifies university email credentials and identifies IT/resource support."
+      ],
+      "unresolvedInformation": [
+        "Authenticated resources and password-recovery internals not inspected."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 41,
+      "id": "d551a8a1-67e4-54be-8d61-c5588fff6a7b",
+      "slug": "library-course-reserves",
+      "title": "Using course reserves",
+      "sectionId": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "sectionSlug": "library-services",
+      "locale": "en",
+      "translationKey": "library-course-reserves",
+      "version": 1,
+      "origin": "new",
+      "priority": "P1",
+      "manifestIncluded": true,
+      "markdownPath": "articles/library-course-reserves.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-library-course-reserve",
+          "url": "https://www.balamand.edu.lb/Library/Services/Pages/CourseReserve.aspx",
+          "label": "UOB Libraries Course Reserve",
+          "locator": "Course Print and Electronic Reserve: For Students"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-library-course-reserve",
+          "edition": "Undated live public page",
+          "locator": "Course Print and Electronic Reserve: For Students"
+        }
+      ],
+      "verifiedClaims": [
+        "Course reserves support class instruction; print reserves have restricted nonrenewable loans and electronic access is described."
+      ],
+      "unresolvedInformation": [
+        "No loan durations or overdue prices transcribed; destination usability needs a release-time check."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 42,
+      "id": "82a2a18b-9a3c-5d3a-bf5c-4fefc735a73c",
+      "slug": "library-ill-intercampus",
+      "title": "Interlibrary and inter-campus loans",
+      "sectionId": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "sectionSlug": "library-services",
+      "locale": "en",
+      "translationKey": "library-ill-intercampus",
+      "version": 1,
+      "origin": "new",
+      "priority": "P1",
+      "manifestIncluded": true,
+      "markdownPath": "articles/library-ill-intercampus.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-library-ill",
+          "url": "https://www.balamand.edu.lb/Library/Services/Pages/ILLDDS.aspx",
+          "label": "UOB Libraries Interlibrary Loan and Document Delivery",
+          "locator": "Borrowing materials from outside UOB Libraries; Responsibility of Requestors; Inter-campus Loan"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-library-ill",
+          "edition": "Undated live public page",
+          "locator": "Borrowing materials from outside UOB Libraries; Responsibility of Requestors; Inter-campus Loan"
+        }
+      ],
+      "verifiedClaims": [
+        "ILL-DDS requires checking UOB collections first; inter-campus requests use a catalogue hold and collection campus."
+      ],
+      "unresolvedInformation": [
+        "No vendor account content, limits or external-library fees reproduced."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 43,
+      "id": "bd9b5153-e2e8-5898-a19b-ce8c0c09641d",
+      "slug": "library-printing",
+      "title": "Library printing, scanning and photocopying",
+      "sectionId": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "sectionSlug": "library-services",
+      "locale": "en",
+      "translationKey": "library-printing",
+      "version": 1,
+      "origin": "new",
+      "priority": "P1",
+      "manifestIncluded": true,
+      "markdownPath": "articles/library-printing.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "Issam Fares Library Learning Center; other branches require confirmation"
+      },
+      "sources": [
+        {
+          "key": "uob-library-printing",
+          "url": "https://www.balamand.edu.lb/Library/Services/Documents/PrintingServices.pdf",
+          "label": "UOB Libraries Printing Services",
+          "locator": "PDF p. 1: Printing terms and conditions; Scanning; Photocopying"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-library-printing",
+          "edition": "Undated public Print/Scan/Photocopy Policy",
+          "locator": "PDF p. 1: Printing terms and conditions; Scanning; Photocopying"
+        }
+      ],
+      "verifiedClaims": [
+        "The public policy describes Main Campus print services, quotas and handling of failed print jobs."
+      ],
+      "unresolvedInformation": [
+        "Price changed between Phase 1 and current source retrieval; amounts omitted. Confirm quota and campus scope before procedural publication."
+      ],
+      "publicationReadiness": "partial-verification",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": "Price changed between Phase 1 and current source retrieval; amounts omitted. Confirm quota and campus scope before procedural publication."
+    },
+    {
+      "number": 44,
+      "id": "f154071b-09aa-55fb-a933-d22d6c70310f",
+      "slug": "library-training-help",
+      "title": "Getting research help and library training",
+      "sectionId": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "sectionSlug": "library-services",
+      "locale": "en",
+      "translationKey": "library-training-help",
+      "version": 1,
+      "origin": "new",
+      "priority": "P1",
+      "manifestIncluded": true,
+      "markdownPath": "articles/library-training-help.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-library",
+          "url": "https://www.balamand.edu.lb/Library/Main/Pages/default.aspx",
+          "label": "University of Balamand Libraries",
+          "locator": "Help: Ask a Librarian"
+        },
+        {
+          "key": "uob-library-training",
+          "url": "https://www.balamand.edu.lb/Library/Services/Pages/WOT.aspx",
+          "label": "UOB Libraries Workshops, Orientation and Training",
+          "locator": "Workshops, Orientation and Training; Orientation; further help"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-library-training",
+          "edition": "Undated live public page",
+          "locator": "Workshops, Orientation and Training; Orientation; further help"
+        },
+        {
+          "sourceKey": "uob-library",
+          "edition": "Undated live public page",
+          "locator": "Help: Ask a Librarian"
+        }
+      ],
+      "verifiedClaims": [
+        "The training page lists one-to-one help, orientation and subject-specific training."
+      ],
+      "unresolvedInformation": [
+        "Ask-a-Librarian form destination not verified; use the reviewed university page for routing."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 45,
+      "id": "29d2e135-09f0-50ad-983e-28306eeb25dd",
+      "slug": "library-study-spaces-conduct",
+      "title": "Study spaces, room reservations and library conduct",
+      "sectionId": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "sectionSlug": "library-services",
+      "locale": "en",
+      "translationKey": "library-study-spaces-conduct",
+      "version": 1,
+      "origin": "new",
+      "priority": "P1",
+      "manifestIncluded": true,
+      "markdownPath": "articles/library-study-spaces-conduct.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-library",
+          "url": "https://www.balamand.edu.lb/Library/Main/Pages/default.aspx",
+          "label": "University of Balamand Libraries",
+          "locator": "Services: Book a Study Room; Facilities Reservation"
+        },
+        {
+          "key": "uob-library-conduct",
+          "url": "https://www.balamand.edu.lb/Library/AboutUs/Pages/CodeOfConduct.aspx",
+          "label": "UOB Libraries Code of Conduct",
+          "locator": "Code of Conduct: quiet areas, group work and furniture"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-library-conduct",
+          "edition": "Undated live public page",
+          "locator": "Code of Conduct: quiet areas, group work and furniture"
+        },
+        {
+          "sourceKey": "uob-library",
+          "edition": "Undated live public page",
+          "locator": "Services: Book a Study Room; Facilities Reservation"
+        }
+      ],
+      "verifiedClaims": [
+        "The university links study-room booking; library conduct distinguishes quiet and group-work areas."
+      ],
+      "unresolvedInformation": [
+        "Vendor reservation workflow and room-specific eligibility not fully audited; university page is the citation authority."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 46,
+      "id": "eb82fbe0-98b4-5680-986b-f593f0d9faa7",
+      "slug": "library-thesis-deposit",
+      "title": "Preparing and depositing a thesis or project",
+      "sectionId": "4b38031e-18bc-4008-bca6-868d22a23d84",
+      "sectionSlug": "library-services",
+      "locale": "en",
+      "translationKey": "library-thesis-deposit",
+      "version": 1,
+      "origin": "new",
+      "priority": "P1",
+      "manifestIncluded": true,
+      "markdownPath": "articles/library-thesis-deposit.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "Graduate project, thesis and dissertation students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-library-graduate-services",
+          "url": "https://www.balamand.edu.lb/Library/Services/Pages/GraduateServices.aspx",
+          "label": "UOB Libraries Graduate Services",
+          "locator": "Projects, Theses, and Dissertations Instructions; Referencing Manuals"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-library-graduate-services",
+          "edition": "Undated live public page",
+          "locator": "Projects, Theses, and Dissertations Instructions; Referencing Manuals"
+        }
+      ],
+      "verifiedClaims": [
+        "Graduate Services links formatting guidance, English/French/Arabic templates and deposit forms."
+      ],
+      "unresolvedInformation": [
+        "Linked template contents, current submission workflow and deadlines not audited; navigation scope only."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 47,
+      "id": "fd2e0702-4bb7-4297-8cad-e0586c3b07bd",
+      "slug": "student-affairs",
+      "title": "Finding Office of Student Affairs services",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "sectionSlug": "student-services",
+      "locale": "en",
+      "translationKey": null,
+      "version": 2,
+      "origin": "foundation-revision",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/student-affairs.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-student-affairs",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/StudentAffairs.aspx",
+          "label": "Office of Student Affairs",
+          "locator": "OSA Divisions; Office Locations"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-student-affairs",
+          "edition": "Undated live public page",
+          "locator": "OSA Divisions; Office Locations"
+        }
+      ],
+      "verifiedClaims": [
+        "OSA publicly lists service divisions and campus-specific offices."
+      ],
+      "unresolvedInformation": [
+        "Campus/contact inconsistencies excluded from article; no fixed office hours reproduced."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 48,
+      "id": "994ff6ad-2441-5027-8a78-5d1295314cf6",
+      "slug": "clubs-societies",
+      "title": "Joining clubs and organizing activities",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "sectionSlug": "student-services",
+      "locale": "en",
+      "translationKey": "clubs-societies",
+      "version": 1,
+      "origin": "new",
+      "priority": "P1",
+      "manifestIncluded": true,
+      "markdownPath": "articles/clubs-societies.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-clubs",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/CampusLife/Pages/ClubsSocieties.aspx",
+          "label": "UOB Clubs and Societies",
+          "locator": "Clubs and Societies: participation; Office of Campus Life and Student Development"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-clubs",
+          "edition": "Undated live public page",
+          "locator": "Clubs and Societies: participation; Office of Campus Life and Student Development"
+        }
+      ],
+      "verifiedClaims": [
+        "The Clubs page directs students to Campus Life for active clubs and participation."
+      ],
+      "unresolvedInformation": [
+        "Linked constitution is dated September 2019; detailed formation/event rules held pending currency check."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 49,
+      "id": "2346f046-01ce-55d0-9fa0-f70d93bbb671",
+      "slug": "student-committees",
+      "title": "Participating in student committees",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "sectionSlug": "student-services",
+      "locale": "en",
+      "translationKey": "student-committees",
+      "version": 1,
+      "origin": "new",
+      "priority": "P1",
+      "manifestIncluded": true,
+      "markdownPath": "articles/student-committees.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-student-committees",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/CampusLife/Pages/StudentCommittees.aspx",
+          "label": "UOB Student Committees",
+          "locator": "Student Committees: participation and further information"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-student-committees",
+          "edition": "Undated live public page",
+          "locator": "Student Committees: participation and further information"
+        }
+      ],
+      "verifiedClaims": [
+        "The page identifies faculty committees and directs inquiries to faculty or Student Affairs leadership."
+      ],
+      "unresolvedInformation": [
+        "Role selection, elections and dates are not published in the reviewed page."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 50,
+      "id": "9aa4af34-cf5f-5400-bfd7-cd9774eb51f1",
+      "slug": "athletics-recreation",
+      "title": "Athletics, wellness and recreation",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "sectionSlug": "student-services",
+      "locale": "en",
+      "translationKey": "athletics-recreation",
+      "version": 1,
+      "origin": "new",
+      "priority": "P1",
+      "manifestIncluded": true,
+      "markdownPath": "articles/athletics-recreation.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-athletics",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/CampusLife/Pages/Athletics.aspx",
+          "label": "UOB Athletics, Wellness and Recreation",
+          "locator": "Athletics Wellness & Recreation; varsity and application links"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-athletics",
+          "edition": "Undated live public page",
+          "locator": "Athletics Wellness & Recreation; varsity and application links"
+        }
+      ],
+      "verifiedClaims": [
+        "Athletics describes recreational participation and competitive varsity opportunities."
+      ],
+      "unresolvedInformation": [
+        "Current session schedules, facility availability and selection dates not verified."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 51,
+      "id": "e7af827b-0964-5ee0-ae18-20095497d1e9",
+      "slug": "career-support",
+      "title": "Career guidance, internships and employment resources",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "sectionSlug": "student-services",
+      "locale": "en",
+      "translationKey": "career-support",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/career-support.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-career-services",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/CareerServices/Pages/default.aspx",
+          "label": "University of Balamand Career Services Center",
+          "locator": "Career Services: Services We Provide; Contact Info; latest opportunities"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-career-services",
+          "edition": "Undated live public page",
+          "locator": "Career Services: Services We Provide; Contact Info; latest opportunities"
+        }
+      ],
+      "verifiedClaims": [
+        "The substantive Career Services page lists application support, workshops, fairs and opportunities."
+      ],
+      "unresolvedInformation": [
+        "Individual vacancy content and expiry are excluded from evergreen article."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 52,
+      "id": "7f700a82-2384-5e03-a309-8543e1b075f8",
+      "slug": "counseling-services",
+      "title": "Accessing counseling services",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "sectionSlug": "student-services",
+      "locale": "en",
+      "translationKey": "counseling-services",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/counseling-services.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-counseling",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/Pages/CounselingCenter.aspx",
+          "label": "University of Balamand Counseling Center",
+          "locator": "Counseling Center: Services We Provide; Contact Info"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-counseling",
+          "edition": "Undated live public page",
+          "locator": "Counseling Center: Services We Provide; Contact Info"
+        }
+      ],
+      "verifiedClaims": [
+        "The public page describes counseling services and provides a contact route."
+      ],
+      "unresolvedInformation": [
+        "Page mixes walk-in wording with remote appointment language; fixed appointment and availability claims excluded."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 53,
+      "id": "7962b65b-5a54-53ea-a4b2-72c4d335fe55",
+      "slug": "health-services-insurance",
+      "title": "Health services and insurance information",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "sectionSlug": "student-services",
+      "locale": "en",
+      "translationKey": "health-services-insurance",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/health-services-insurance.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-forms",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Forms.aspx",
+          "label": "University of Balamand Forms",
+          "locator": "Health Insurance"
+        },
+        {
+          "key": "uob-health-center",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/Pages/UniversityHealthCentre.aspx",
+          "label": "University of Balamand Health Center",
+          "locator": "University Health Center: services; location; Schedule of Attending Physicians"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-health-center",
+          "edition": "Undated live public page",
+          "locator": "University Health Center: services; location; Schedule of Attending Physicians"
+        },
+        {
+          "sourceKey": "uob-forms",
+          "edition": "Undated live public page",
+          "locator": "Health Insurance"
+        }
+      ],
+      "verifiedClaims": [
+        "The public Health Center page describes primary care/first aid; Forms lists Health Insurance."
+      ],
+      "unresolvedInformation": [
+        "Current physician schedule, insurance form content, coverage and campus availability not verified."
+      ],
+      "publicationReadiness": "partial-verification",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": "Current physician schedule, insurance form content, coverage and campus availability not verified."
+    },
+    {
+      "number": 54,
+      "id": "1d52be84-8493-5520-9f23-130ea0574bcb",
+      "slug": "accessibility-inclusion",
+      "title": "Accessibility, accommodations and inclusion",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "sectionSlug": "student-services",
+      "locale": "en",
+      "translationKey": "accessibility-inclusion",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/accessibility-inclusion.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-disability-policy",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Documents/Admission%20of%20Students%20with%20Disability%20-%20Policy.pdf",
+          "label": "UOB Admission of Students with Disability Policy",
+          "locator": "PDF pp. 2-5: scope, Policy Statement and Procedures/Form"
+        },
+        {
+          "key": "uob-inclusion-policy",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Documents/Equity-Diversity%20and%20Inclusion%20-%20Policy.pdf",
+          "label": "UOB Equity, Diversity and Inclusion Policy",
+          "locator": "PDF p. 3: Procedures/Forms"
+        },
+        {
+          "key": "uob-university-policies",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/University-Policies.aspx",
+          "label": "University of Balamand University Policies",
+          "locator": "Disability and Equity, Diversity and Inclusion policy/form links"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-disability-policy",
+          "edition": "Public policy; effective 18 April 2023",
+          "locator": "PDF pp. 2-5: scope, Policy Statement and Procedures/Form"
+        },
+        {
+          "sourceKey": "uob-inclusion-policy",
+          "edition": "Public policy; effective 18 April 2023",
+          "locator": "PDF p. 3: Procedures/Forms"
+        },
+        {
+          "sourceKey": "uob-university-policies",
+          "edition": "Undated live public page",
+          "locator": "Disability and Equity, Diversity and Inclusion policy/form links"
+        }
+      ],
+      "verifiedClaims": [
+        "The public disability policy identifies an OSA accommodation route; the inclusion policy identifies Provost complaint routing."
+      ],
+      "unresolvedInformation": [
+        "Live form destinations and operational timelines not tested; deadlines and individual eligibility not asserted."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 55,
+      "id": "7d59ff11-5129-5d60-9460-8e6804195cdb",
+      "slug": "sexual-harassment-support",
+      "title": "Reporting sexual harassment and finding support",
+      "sectionId": "9b72a366-7d4d-4afc-ae08-1877a1001499",
+      "sectionSlug": "student-services",
+      "locale": "en",
+      "translationKey": "sexual-harassment-support",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/sexual-harassment-support.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-counseling",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/StudentServices/Pages/CounselingCenter.aspx",
+          "label": "University of Balamand Counseling Center",
+          "locator": "Counseling Center: Services We Provide"
+        },
+        {
+          "key": "uob-harassment-policy",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Documents/SexualHarassmentPolicy.pdf",
+          "label": "UOB Sexual Harassment Policy",
+          "locator": "PDF pp. 3-6: Policy Statement, Enforcement and Procedures"
+        },
+        {
+          "key": "uob-university-policies",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/University-Policies.aspx",
+          "label": "University of Balamand University Policies",
+          "locator": "Sexual Harassment: Policy and Complaint Form"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-harassment-policy",
+          "edition": "Public policy; effective date stated as Immediately",
+          "locator": "PDF pp. 3-6: Policy Statement, Enforcement and Procedures"
+        },
+        {
+          "sourceKey": "uob-university-policies",
+          "edition": "Undated live public page",
+          "locator": "Sexual Harassment: Policy and Complaint Form"
+        },
+        {
+          "sourceKey": "uob-counseling",
+          "edition": "Undated live public page",
+          "locator": "Counseling Center: Services We Provide"
+        }
+      ],
+      "verifiedClaims": [
+        "The public policy provides complaint/protection provisions; University Policies links the complaint form."
+      ],
+      "unresolvedInformation": [
+        "Live complaint submission not inspected; no absolute confidentiality or response-time promise."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 56,
+      "id": "68608a2a-444d-527b-b83f-eaf7aeb8105e",
+      "slug": "sis-access",
+      "title": "Accessing the Student Information System",
+      "sectionId": "1d71a117-3544-5f5f-ade0-6273a6badb29",
+      "sectionSlug": "digital-university-services",
+      "locale": "en",
+      "translationKey": "sis-access",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/sis-access.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-current-students",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Home.aspx",
+          "label": "University of Balamand Current Students",
+          "locator": "SIS; Registrar: Student Functions"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-current-students",
+          "edition": "Undated live public page",
+          "locator": "SIS; Registrar: Student Functions"
+        }
+      ],
+      "verifiedClaims": ["Current Students links SIS and Student Functions."],
+      "unresolvedInformation": [
+        "SIS destination and authenticated workflow not verified; no account activation or recovery procedure asserted."
+      ],
+      "publicationReadiness": "partial-verification",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": "SIS destination and authenticated workflow not verified; no account activation or recovery procedure asserted."
+    },
+    {
+      "number": 57,
+      "id": "03935265-dcbb-58d4-a59d-7c5fbcf9768e",
+      "slug": "university-email",
+      "title": "Accessing university email",
+      "sectionId": "1d71a117-3544-5f5f-ade0-6273a6badb29",
+      "sectionSlug": "digital-university-services",
+      "locale": "en",
+      "translationKey": "university-email",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/university-email.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-current-students",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Home.aspx",
+          "label": "University of Balamand Current Students",
+          "locator": "IMAIL; Resources: Imail"
+        },
+        {
+          "key": "uob-library-off-campus",
+          "url": "https://www.balamand.edu.lb/Library/Services/Pages/OffCampus.aspx",
+          "label": "UOB Libraries Off-Campus Access",
+          "locator": "Off-Campus Access: IT password support"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-current-students",
+          "edition": "Undated live public page",
+          "locator": "IMAIL; Resources: Imail"
+        },
+        {
+          "sourceKey": "uob-library-off-campus",
+          "edition": "Undated live public page",
+          "locator": "Off-Campus Access: IT password support"
+        }
+      ],
+      "verifiedClaims": [
+        "Current Students publishes an IMAIL link and library guidance identifies IT account support."
+      ],
+      "unresolvedInformation": [
+        "Current activation, MFA and recovery procedures unverified; detailed setup deferred."
+      ],
+      "publicationReadiness": "partial-verification",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": "Current activation, MFA and recovery procedures unverified; detailed setup deferred."
+    },
+    {
+      "number": 58,
+      "id": "e4ad6eec-a2c2-5b99-a7c1-869912f1ecd5",
+      "slug": "moodle-access",
+      "title": "Accessing Moodle",
+      "sectionId": "1d71a117-3544-5f5f-ade0-6273a6badb29",
+      "sectionSlug": "digital-university-services",
+      "locale": "en",
+      "translationKey": "moodle-access",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/moodle-access.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-current-students",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Home.aspx",
+          "label": "University of Balamand Current Students",
+          "locator": "MOODLE; Resources: Moodle and OLD Moodle"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-current-students",
+          "edition": "Undated live public page",
+          "locator": "MOODLE; Resources: Moodle and OLD Moodle"
+        }
+      ],
+      "verifiedClaims": [
+        "The official portal distinguishes Moodle and OLD Moodle links."
+      ],
+      "unresolvedInformation": [
+        "Authenticated onboarding and course visibility not verified; current-entry navigation only."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 59,
+      "id": "082a50b5-faa4-5143-9283-e0b1fcf68a0c",
+      "slug": "campus-wifi",
+      "title": "Connecting to campus Wi-Fi",
+      "sectionId": "1d71a117-3544-5f5f-ade0-6273a6badb29",
+      "sectionSlug": "digital-university-services",
+      "locale": "en",
+      "translationKey": "campus-wifi",
+      "version": 1,
+      "origin": "reserved-new-identity",
+      "priority": "P0",
+      "manifestIncluded": false,
+      "markdownPath": null,
+      "verifiedOn": null,
+      "researchCheckedOn": "2026-11-28",
+      "academicYear": null,
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "All faculties; no setup procedure verified",
+        "campus": "Unverified"
+      },
+      "sources": [
+        {
+          "key": "uob-current-students",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Home.aspx",
+          "label": "University of Balamand Current Students",
+          "locator": "IT Procedures link; discovery only, not setup evidence"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-current-students",
+          "edition": "Undated live public page"
+        }
+      ],
+      "verifiedClaims": [],
+      "unresolvedInformation": [
+        "A current, unrestricted public Wi-Fi setup guide was not verified.",
+        "The linked 2020 IT Procedures PDF carries a restrictive notice and pandemic-era instructions; excluded from the corpus."
+      ],
+      "publicationReadiness": "blocked",
+      "requiredReview": [
+        "Obtain and verify a current official public setup guide"
+      ],
+      "deferredReason": "No reliable eligible public evidence for actionable Wi-Fi setup. No article or importable record created."
+    },
+    {
+      "number": 60,
+      "id": "362cc826-22ca-5a4d-9131-b051a52d106b",
+      "slug": "it-helpdesk",
+      "title": "Getting IT help and account support",
+      "sectionId": "1d71a117-3544-5f5f-ade0-6273a6badb29",
+      "sectionSlug": "digital-university-services",
+      "locale": "en",
+      "translationKey": "it-helpdesk",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/it-helpdesk.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-current-students",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/Pages/Home.aspx",
+          "label": "University of Balamand Current Students",
+          "locator": "Resources: IT Helpdesk Portal"
+        },
+        {
+          "key": "uob-library-off-campus",
+          "url": "https://www.balamand.edu.lb/Library/Services/Pages/OffCampus.aspx",
+          "label": "UOB Libraries Off-Campus Access",
+          "locator": "Off-Campus Access: IT and electronic-resource support"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-current-students",
+          "edition": "Undated live public page",
+          "locator": "Resources: IT Helpdesk Portal"
+        },
+        {
+          "sourceKey": "uob-library-off-campus",
+          "edition": "Undated live public page",
+          "locator": "Off-Campus Access: IT and electronic-resource support"
+        }
+      ],
+      "verifiedClaims": [
+        "The portal links IT Helpdesk; the library distinguishes IT account support from resource support."
+      ],
+      "unresolvedInformation": [
+        "Helpdesk destination and ticket/recovery workflow not verified."
+      ],
+      "publicationReadiness": "partial-verification",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": "Helpdesk destination and ticket/recovery workflow not verified."
+    },
+    {
+      "number": 61,
+      "id": "596cf833-76c9-50b9-a901-4e32d52eb2b9",
+      "slug": "ethical-it-use",
+      "title": "Responsible use of university IT",
+      "sectionId": "1d71a117-3544-5f5f-ade0-6273a6badb29",
+      "sectionSlug": "digital-university-services",
+      "locale": "en",
+      "translationKey": "ethical-it-use",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/ethical-it-use.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-it-policy",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Documents/ITPolicy.pdf",
+          "label": "UOB Ethical Use of Information Technology Policy",
+          "locator": "PDF pp. 3-5: Policy Statement; Authorization and Security; Responsible Resources Use; Reporting Incidents"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-it-policy",
+          "edition": "Public policy; effective date stated as Immediately",
+          "locator": "PDF pp. 3-5: Policy Statement; Authorization and Security; Responsible Resources Use; Reporting Incidents"
+        }
+      ],
+      "verifiedClaims": [
+        "The public IT policy covers authorisation, credentials, responsible use and incident reporting."
+      ],
+      "unresolvedInformation": [
+        "No account-specific security settings or unverified software installation instructions included."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 62,
+      "id": "111d0a22-c6d8-52f4-8c70-6ed3b0205f34",
+      "slug": "student-housing-application",
+      "title": "Applying for student housing",
+      "sectionId": "b19f3934-2fd6-5b33-98c4-03d04852936d",
+      "sectionSlug": "campus-life-facilities",
+      "locale": "en",
+      "translationKey": "student-housing-application",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/student-housing-application.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-student-housing",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/CampusLife/Pages/StudentHousing.aspx",
+          "label": "University of Balamand Student Housing",
+          "locator": "Student Housing: online application; Useful Links; off-campus housing information"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-student-housing",
+          "edition": "Undated live public page",
+          "locator": "Student Housing: online application; Useful Links; off-campus housing information"
+        }
+      ],
+      "verifiedClaims": [
+        "The current Housing page links an application and directs off-campus housing inquiries to OSA."
+      ],
+      "unresolvedInformation": [
+        "No room availability, charges, deposit or semester deadline verified."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    },
+    {
+      "number": 63,
+      "id": "e189c45c-12fe-5ddf-9589-baa7a0092254",
+      "slug": "student-housing-rules",
+      "title": "Living in university housing",
+      "sectionId": "b19f3934-2fd6-5b33-98c4-03d04852936d",
+      "sectionSlug": "campus-life-facilities",
+      "locale": "en",
+      "translationKey": "student-housing-rules",
+      "version": 1,
+      "origin": "new",
+      "priority": "P1",
+      "manifestIncluded": true,
+      "markdownPath": "articles/student-housing-rules.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-student-housing",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/CampusLife/Pages/StudentHousing.aspx",
+          "label": "University of Balamand Student Housing",
+          "locator": "Student Housing: agreement requirement; Housing Policies and Regulations link"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-student-housing",
+          "edition": "Undated live public page",
+          "locator": "Student Housing: agreement requirement; Housing Policies and Regulations link"
+        }
+      ],
+      "verifiedClaims": [
+        "The Housing page requires an agreement and compliance with residence policies."
+      ],
+      "unresolvedInformation": [
+        "Linked general policy is dated July 2020; precedence over residence-specific documents unconfirmed."
+      ],
+      "publicationReadiness": "partial-verification",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": "Linked general policy is dated July 2020; precedence over residence-specific documents unconfirmed."
+    },
+    {
+      "number": 64,
+      "id": "01a338fa-52c5-5947-a138-138016217e38",
+      "slug": "campus-circulation-transport",
+      "title": "Campus access, parking and transport",
+      "sectionId": "b19f3934-2fd6-5b33-98c4-03d04852936d",
+      "sectionSlug": "campus-life-facilities",
+      "locale": "en",
+      "translationKey": "campus-circulation-transport",
+      "version": 1,
+      "origin": "new",
+      "priority": "P0",
+      "manifestIncluded": true,
+      "markdownPath": "articles/campus-circulation-transport.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-administrative-offices",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/AdministrativeOffices.aspx",
+          "label": "University of Balamand Administrative Offices",
+          "locator": "Office of Procurement and Campus Services: security and transportation"
+        },
+        {
+          "key": "uob-catalogue-graduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Graduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Graduate",
+          "locator": "PDF p. 13: Shuttle Service"
+        },
+        {
+          "key": "uob-student-housing",
+          "url": "https://www.balamand.edu.lb/CurrentStudents/CampusLife/Pages/StudentHousing.aspx",
+          "label": "University of Balamand Student Housing",
+          "locator": "Useful Links: Policies for Students circulation on campus"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-administrative-offices",
+          "edition": "Undated live public page",
+          "locator": "Office of Procurement and Campus Services: security and transportation"
+        },
+        {
+          "sourceKey": "uob-student-housing",
+          "edition": "Undated live public page",
+          "locator": "Useful Links: Policies for Students circulation on campus"
+        },
+        {
+          "sourceKey": "uob-catalogue-graduate",
+          "edition": "2026-2027; linked General Section updated 2 November 2026",
+          "locator": "PDF p. 13: Shuttle Service"
+        }
+      ],
+      "verifiedClaims": [
+        "Campus Services handles security/transportation; the graduate catalogue identifies a Koura shuttle."
+      ],
+      "unresolvedInformation": [
+        "Current permits, gate rules and operating schedules not verified; old circulation detail excluded."
+      ],
+      "publicationReadiness": "partial-verification",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": "Current permits, gate rules and operating schedules not verified; old circulation detail excluded."
+    },
+    {
+      "number": 65,
+      "id": "6a69e6c4-5620-5fe9-b45c-8f6ec612a455",
+      "slug": "campus-facilities-services",
+      "title": "Campus facilities, food and maintenance support",
+      "sectionId": "b19f3934-2fd6-5b33-98c4-03d04852936d",
+      "sectionSlug": "campus-life-facilities",
+      "locale": "en",
+      "translationKey": "campus-facilities-services",
+      "version": 1,
+      "origin": "new",
+      "priority": "P1",
+      "manifestIncluded": true,
+      "markdownPath": "articles/campus-facilities-services.md",
+      "verifiedOn": "2026-11-28",
+      "academicYear": null,
+      "temporalApplicability": "No source-supported activation or expiry instant established; validFrom/validUntil omitted.",
+      "scope": {
+        "studentLevel": "All students",
+        "faculty": "General guidance; programme/faculty exceptions require the matching official instructions.",
+        "campus": "See the university service or faculty listing"
+      },
+      "sources": [
+        {
+          "key": "uob-administrative-offices",
+          "url": "https://www.balamand.edu.lb/AboutUOB/Pages/AdministrativeOffices.aspx",
+          "label": "University of Balamand Administrative Offices",
+          "locator": "Office of Procurement and Campus Services; Office of Construction and Maintenance"
+        },
+        {
+          "key": "uob-catalogue-graduate",
+          "url": "https://www.balamand.edu.lb/Style%20Library/PDFs/Catalogue/General-Section-Graduate.pdf",
+          "label": "UOB Catalogue 2026-2027: General Section, Graduate",
+          "locator": "PDF p. 13: Food Service"
+        }
+      ],
+      "sourceEditions": [
+        {
+          "sourceKey": "uob-administrative-offices",
+          "edition": "Undated live public page",
+          "locator": "Office of Procurement and Campus Services; Office of Construction and Maintenance"
+        },
+        {
+          "sourceKey": "uob-catalogue-graduate",
+          "edition": "2026-2027; linked General Section updated 2 November 2026",
+          "locator": "PDF p. 13: Food Service"
+        }
+      ],
+      "verifiedClaims": [
+        "Official descriptions distinguish Campus Services and Maintenance; the catalogue describes cafeteria service."
+      ],
+      "unresolvedInformation": [
+        "Student reporting workflow and current facility/food-service availability unverified."
+      ],
+      "publicationReadiness": "candidate-for-publication-review",
+      "reviewScope": "Only the claims and source-routing guidance actually present in this draft; omitted procedures and numerical policies are not approved.",
+      "requiredReview": [
+        "Editorial accuracy and usefulness",
+        "Official link usability and applicable source edition"
+      ],
+      "deferredReason": null
+    }
+  ]
+}

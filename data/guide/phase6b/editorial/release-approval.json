@@ -1,0 +1,371 @@
+{
+  "approvalStatus": "pending-explicit-publication-approval",
+  "preparedOn": "2026-11-28",
+  "manifest": "data/guide/phase6b/publication-manifest.json",
+  "manifestSha256": "ef6df2afcb3121d8f64429281e64951d68b8071dea9a6d044319fcb0e2fe6b34",
+  "bundleSha256": "c509359bc2e5e7c45ff404c5b7ae1681e0574b480eb24fb7e224125b6632ced2",
+  "bundleAlgorithm": "SHA-256 of UTF-8 lines sorted by repository-relative path: path + TAB + lowercase file SHA-256 + LF. Includes publication manifest and exactly its 87 referenced Markdown files.",
+  "files": [
+    {
+      "path": "data/guide/phase6b/articles/academic-advising-ar.md",
+      "sha256": "b35b9de5d56e47599ca8ff983dbea7db1e5a05fa43d3bfdbc43ef4df74b354c3"
+    },
+    {
+      "path": "data/guide/phase6b/articles/academic-advising.md",
+      "sha256": "7ac761e276782fcf4292afa31d0d5566ad7fa4d5178c73791a842efde0dee838"
+    },
+    {
+      "path": "data/guide/phase6b/articles/academic-calendar-ar.md",
+      "sha256": "e17ecfffc9c8938763e3bb6f548c58750459f096d98a51df421684456b699c2f"
+    },
+    {
+      "path": "data/guide/phase6b/articles/academic-calendar.md",
+      "sha256": "28cd7071895f29010b1c9809f624e1c93edcbe2d3f78b893e15ab5fe561370eb"
+    },
+    {
+      "path": "data/guide/phase6b/articles/academic-integrity-copyright.md",
+      "sha256": "c5ada464cb7a3eb82dd5cb3a9eed427c4d7e77d375d3f42f76e6cf066777bf6f"
+    },
+    {
+      "path": "data/guide/phase6b/articles/academic-petitions-ar.md",
+      "sha256": "cba85c1bfa85b1b7a250f56258db3c4a172d6a4886802ded7ddf8f1a1f9e783b"
+    },
+    {
+      "path": "data/guide/phase6b/articles/academic-petitions.md",
+      "sha256": "b2dff0f5ede6e0290a4a6f503d12667c9acebb9e548413ad03391026653739b2"
+    },
+    {
+      "path": "data/guide/phase6b/articles/accessibility-inclusion-ar.md",
+      "sha256": "62e4c271d34cd653d396a6732a60296f64e05478a72172e7f84877e4b609dbd1"
+    },
+    {
+      "path": "data/guide/phase6b/articles/accessibility-inclusion.md",
+      "sha256": "3012f628781c3b48caf122424d7223cb441299fed44fc3790b37eedd5faf75c3"
+    },
+    {
+      "path": "data/guide/phase6b/articles/athletic-scholarships.md",
+      "sha256": "ae865ed7d3745750c25b4f497df6d1aff5c5c6801924fc7651942da4ab4f33f0"
+    },
+    {
+      "path": "data/guide/phase6b/articles/athletics-recreation.md",
+      "sha256": "77a1daa54695f67582cb5d37b2497f6f7302c964f6ef95e2a15d4bbd4a8ddc79"
+    },
+    {
+      "path": "data/guide/phase6b/articles/campus-circulation-transport-ar.md",
+      "sha256": "ccc3fc197875581e69ab5338e579ce262ecd795fe3788d06f6cd4d9cfc214a60"
+    },
+    {
+      "path": "data/guide/phase6b/articles/campus-circulation-transport.md",
+      "sha256": "48f119266fc4218b0896129e205ab6ad0a149249a4e032ff44bb39a0ad00a23c"
+    },
+    {
+      "path": "data/guide/phase6b/articles/campus-contact-directory.md",
+      "sha256": "3e638ff8d30c4268c799702e8e224815f6a2b3c6c8fe4162a868bd29e816f61d"
+    },
+    {
+      "path": "data/guide/phase6b/articles/campus-dining.md",
+      "sha256": "100021cf9d30ba5d2c5a0bb8c8a10919559c1c704db6fad4b9586160d4e84c6d"
+    },
+    {
+      "path": "data/guide/phase6b/articles/campus-facilities-services-ar.md",
+      "sha256": "6e38a28a5e870e9c1154f2f55c4a3820c38122fc447ea9c3c42d4395f35f5fb5"
+    },
+    {
+      "path": "data/guide/phase6b/articles/campus-facilities-services.md",
+      "sha256": "1e6ad399f506f40986751aa6596a3eb75a1d61585a64f499d02b8886a83b06f6"
+    },
+    {
+      "path": "data/guide/phase6b/articles/career-support-ar.md",
+      "sha256": "766e1700316470cb5257365b61e6c5a5d33c0a192cfd70006cc21d73ea917292"
+    },
+    {
+      "path": "data/guide/phase6b/articles/career-support.md",
+      "sha256": "a5bb6d92e86d3e19bf02b9f66282964066f5af5c3c560c0025a748be24c762b8"
+    },
+    {
+      "path": "data/guide/phase6b/articles/change-major.md",
+      "sha256": "e6a942b9af79cb1c84b9566c4235d70045a435020fd339b96ea8305067457fb1"
+    },
+    {
+      "path": "data/guide/phase6b/articles/clubs-societies-ar.md",
+      "sha256": "5691e2e330c73edcc1bca7dff3d7210415427be2b96f18d10b233d605b6e3a43"
+    },
+    {
+      "path": "data/guide/phase6b/articles/clubs-societies.md",
+      "sha256": "fa254ddbc1d63b3dd800b73e6fd8674315599cd18a54b54991254956432c1cd4"
+    },
+    {
+      "path": "data/guide/phase6b/articles/counseling-services-ar.md",
+      "sha256": "e0122096b8b6267fe06672c9b75dbadf39041a44c231e3b9283e7570b6fab5f6"
+    },
+    {
+      "path": "data/guide/phase6b/articles/counseling-services.md",
+      "sha256": "7835e1c81657e257766fd20821647b87532466fd5da84e8a9dbf7be4ef31c3f4"
+    },
+    {
+      "path": "data/guide/phase6b/articles/course-offering.md",
+      "sha256": "b3ea40b34f475fc641229a9cef37840ce9a768e2f90987d8b65d28379d1f5250"
+    },
+    {
+      "path": "data/guide/phase6b/articles/course-prerequisites.md",
+      "sha256": "76c09e83cf76507258019c1d0529a80feb49991bd7558225269dd4311ece87c6"
+    },
+    {
+      "path": "data/guide/phase6b/articles/course-registration-ar.md",
+      "sha256": "62584b0b1f5d51bfbde8c2c639d56b67f91df3deb1b23dd0a236609181a2430d"
+    },
+    {
+      "path": "data/guide/phase6b/articles/course-registration.md",
+      "sha256": "7be42b3a33b07a0dc54cdf61f351227d0792d27a22ef4f006b3dba3fdc746ec4"
+    },
+    {
+      "path": "data/guide/phase6b/articles/current-students-start-ar.md",
+      "sha256": "42c3d5e5c0b69522e6105623e9bfacef02e03668468d5250dc882b415b61eae7"
+    },
+    {
+      "path": "data/guide/phase6b/articles/current-students-start.md",
+      "sha256": "b47ca090c1a66dca2fc39a05e991b7d96cce6e23b4addcd4c67bdb09c7c53275"
+    },
+    {
+      "path": "data/guide/phase6b/articles/donor-funded-scholarships.md",
+      "sha256": "ee73ca941df991064b28cc2995af4420ae7bb5643d26690f93209708e3b1911a"
+    },
+    {
+      "path": "data/guide/phase6b/articles/ethical-it-use-ar.md",
+      "sha256": "cea601945edd5f9b9955b042ebb0c43e8fcae55594daf05718e975ddb30bf5f8"
+    },
+    {
+      "path": "data/guide/phase6b/articles/ethical-it-use.md",
+      "sha256": "1a6983289d61352284f553a36a6452554a518eb452d05897f259b8f53394c9c4"
+    },
+    {
+      "path": "data/guide/phase6b/articles/exchange-study-opportunities.md",
+      "sha256": "c5d2a2f9a837e574ee7ba6a124ba170a2a1d08ca7eded914f575b77be4dd64dd"
+    },
+    {
+      "path": "data/guide/phase6b/articles/final-examination-guidance.md",
+      "sha256": "78971d9673163e8f718a5a1015553fb7512471d7c9ea00b610785712acebffda"
+    },
+    {
+      "path": "data/guide/phase6b/articles/financial-aid-application-ar.md",
+      "sha256": "7430ad60684d6878dd4c0f89edf1bbb84546c7835a2cd324eaba94bcd43375bb"
+    },
+    {
+      "path": "data/guide/phase6b/articles/financial-aid-application.md",
+      "sha256": "267d1961e0b05f36e447797fffe3e3bfb7cca1ae85becf87b28bfab9feea6dd7"
+    },
+    {
+      "path": "data/guide/phase6b/articles/financial-aid-documents-ar.md",
+      "sha256": "072e030c458c11b2b32808534ab2187ed2466687ae0fe520ac028f5cd2e724d5"
+    },
+    {
+      "path": "data/guide/phase6b/articles/financial-aid-documents.md",
+      "sha256": "0f4fba3036a4b59e6f37120681c68e0a539c94caa6ea401bad2bd137a35d6a9f"
+    },
+    {
+      "path": "data/guide/phase6b/articles/first-registration-checklist.md",
+      "sha256": "f5986a59ec92d6c0c73cf55142f7af42638ac24c8ae0eaf8d695848e5c22db5d"
+    },
+    {
+      "path": "data/guide/phase6b/articles/freshman-admission-guidance.md",
+      "sha256": "20ceb41222442429ae617e17a4a3385b9604e89fd43982f8ce062f942c548687"
+    },
+    {
+      "path": "data/guide/phase6b/articles/graduate-assistantships.md",
+      "sha256": "a758b3ea1bb334eee661ad223259d87cdb835be0d2611ed34a245ad18806bad7"
+    },
+    {
+      "path": "data/guide/phase6b/articles/graduate-programmes.md",
+      "sha256": "5beaecb171ec362ab857ca42e03ed51881fe1c2d6e870669140795a615259207"
+    },
+    {
+      "path": "data/guide/phase6b/articles/international-student-support.md",
+      "sha256": "99dd5908ad2393df7cac9d425b99e96661facdd3067ce95ad733abe8f8059c09"
+    },
+    {
+      "path": "data/guide/phase6b/articles/it-helpdesk.md",
+      "sha256": "5a844f65c2347e18ad058c12abe01b8d7a68f055fc198557d91de1eb1a0e62b4"
+    },
+    {
+      "path": "data/guide/phase6b/articles/library-borrowing.md",
+      "sha256": "32ecbe393288ff2002776b98443872e02d0063d0d1cbad31168e33c260f31120"
+    },
+    {
+      "path": "data/guide/phase6b/articles/library-catalogue-databases-ar.md",
+      "sha256": "ef89ea739882965beccf43e4e857ed7a3939415c0f1284b6181bdb3d4dfc81ee"
+    },
+    {
+      "path": "data/guide/phase6b/articles/library-catalogue-databases.md",
+      "sha256": "7026b5e7fe2a59ea95a506ca25fb9ec03a48153d310fe2a650db37cf08bac5d2"
+    },
+    {
+      "path": "data/guide/phase6b/articles/library-course-reserves.md",
+      "sha256": "da8f8324a18a633039db40948533511d4b8ef04a07a7b5900f4f8ebc4417276a"
+    },
+    {
+      "path": "data/guide/phase6b/articles/library-ill-intercampus.md",
+      "sha256": "0c75cda650e101648588e869c80161aa7177090e0d051184dfe32a54bdffc0c3"
+    },
+    {
+      "path": "data/guide/phase6b/articles/library-off-campus-ar.md",
+      "sha256": "e34e4de654829c9f851e7e5a3f448a891d9c72a67c457fdbe26fa2e0a3a09a2e"
+    },
+    {
+      "path": "data/guide/phase6b/articles/library-off-campus.md",
+      "sha256": "d912268eefb4fcbfe686da277030cfe2e0dcf3b788f9485c60ef8aef4b3307e6"
+    },
+    {
+      "path": "data/guide/phase6b/articles/library-opening-hours.md",
+      "sha256": "fd2bac250526de1c07e88dcbd1ad6a8855bae24632bd00eccfe06543f5398310"
+    },
+    {
+      "path": "data/guide/phase6b/articles/library-printing.md",
+      "sha256": "013746d0544a8250ae61d4ff75a5a4f07f779951c38e733fc57d593acf99f751"
+    },
+    {
+      "path": "data/guide/phase6b/articles/library-study-spaces-conduct.md",
+      "sha256": "521e3c2cd20bfe9ca1e99ac6edd506e48be2f04b55951aa41558fac1a7ef3bd5"
+    },
+    {
+      "path": "data/guide/phase6b/articles/library-thesis-deposit.md",
+      "sha256": "5adb22bb71e261354877ec1c1e289d7bb9cdfd77a318b1459b8858685191427a"
+    },
+    {
+      "path": "data/guide/phase6b/articles/library-training-help-ar.md",
+      "sha256": "7b65af976c81e818e4f2f093fed632f1d3620dd4c2aa7a4216679b7beeb62fab"
+    },
+    {
+      "path": "data/guide/phase6b/articles/library-training-help.md",
+      "sha256": "fc15522025ebe8b4e5ae54503e2e77fae72de5b41f2a1112cfeb916d997e53d5"
+    },
+    {
+      "path": "data/guide/phase6b/articles/moodle-access-ar.md",
+      "sha256": "daafa71820351d56c6ad397457b144a33f8456e37912b915d9aecab412aadea6"
+    },
+    {
+      "path": "data/guide/phase6b/articles/moodle-access.md",
+      "sha256": "f91d801474c2a7e5c92a5aaafb67d2b050fa241514fefceedb805b1d1b355fe5"
+    },
+    {
+      "path": "data/guide/phase6b/articles/registrar-services.md",
+      "sha256": "d49181dc6ee64368f3d5e7acc01c2f0d82f05cff720efbf86bc197cb1913574a"
+    },
+    {
+      "path": "data/guide/phase6b/articles/repeating-courses.md",
+      "sha256": "5c6c0ce63fcc6ed0540bb96e3e4440044cc1c6685f37a373c382e1ce5d85a12e"
+    },
+    {
+      "path": "data/guide/phase6b/articles/responsible-ai-use.md",
+      "sha256": "53a60d2b076d037968ffdf04dd80d4dea8498c1fa586f02098011aed753ac46e"
+    },
+    {
+      "path": "data/guide/phase6b/articles/sexual-harassment-support.md",
+      "sha256": "c411accda09f445264e6f21f2134af85061cadd11bd5dd219ed9fe9536314063"
+    },
+    {
+      "path": "data/guide/phase6b/articles/sis-access-ar.md",
+      "sha256": "08c0decb7eea6d727eb29b1860bb793a638524546904d06355302b8e0e122157"
+    },
+    {
+      "path": "data/guide/phase6b/articles/sis-access.md",
+      "sha256": "7fbf1a4d80770198011d9487269cf509b448b88f895763e2ddcd20e49fa49b4a"
+    },
+    {
+      "path": "data/guide/phase6b/articles/student-affairs.md",
+      "sha256": "d413ed1c09ddf22348de3ad919b1c7163d181473f9fa32f9550ba405f260b202"
+    },
+    {
+      "path": "data/guide/phase6b/articles/student-committees.md",
+      "sha256": "18fabeb5fa2d63ccc08192060ccc313c5510c85525f6c5ac1b14b9b962955a28"
+    },
+    {
+      "path": "data/guide/phase6b/articles/student-complaint-channels.md",
+      "sha256": "f3066f9a056af0cacfc51202135aa0aa4ad2c31fc55b473e40056e727a9abc7b"
+    },
+    {
+      "path": "data/guide/phase6b/articles/student-forms.md",
+      "sha256": "0e11366d20f4b855dd6cf4ce5a3bf34040543bab78eb6d4abab5924b98df26b6"
+    },
+    {
+      "path": "data/guide/phase6b/articles/student-housing-application-ar.md",
+      "sha256": "25cf7e02274e46f261ab411b3d2e57af20e7f16d7f70501a3d7afc93dd11d0bd"
+    },
+    {
+      "path": "data/guide/phase6b/articles/student-housing-application.md",
+      "sha256": "298eeb67699e49d159ce127ecfdf005e7d8d28c3d22bbdde2a7f9bb4d4d72a60"
+    },
+    {
+      "path": "data/guide/phase6b/articles/third-party-document-collection-ar.md",
+      "sha256": "da76315117db0b6d56624c45f7fa86ee6341150d894d7f20fa7925cf992323b2"
+    },
+    {
+      "path": "data/guide/phase6b/articles/third-party-document-collection.md",
+      "sha256": "f2b0321213e2dcac72b06fd3955e829e763cf6629da9c5dbfda3b165465c5fd4"
+    },
+    {
+      "path": "data/guide/phase6b/articles/transcript-request-ar.md",
+      "sha256": "100dd2a9d11c7b63fe0a3c9ae197b55b3239ed2d31639170a75910b62d0c971a"
+    },
+    {
+      "path": "data/guide/phase6b/articles/transcript-request.md",
+      "sha256": "5ca41c7c9554ba4b612b5cb202594f30c4355b9d8cf588a68478d4df60608a38"
+    },
+    {
+      "path": "data/guide/phase6b/articles/undergraduate-attendance.md",
+      "sha256": "ceb902fd6e366877e5325d890283176ba12af089623f7fcf4ca7a2debdb2d14c"
+    },
+    {
+      "path": "data/guide/phase6b/articles/undergraduate-credit-load.md",
+      "sha256": "5ce52a2b1c985fc9174a430e7443b1ed22a8d32d5380cc8b1afe2654a82a0233"
+    },
+    {
+      "path": "data/guide/phase6b/articles/undergraduate-grades.md",
+      "sha256": "f86c542df6b142f77542c0f78eaf34274ce7d4f8e9c52f6e1bc6dad891b6c963"
+    },
+    {
+      "path": "data/guide/phase6b/articles/undergraduate-graduation-requirements.md",
+      "sha256": "0ce0b9c59d0c7ea557a56a7272574fb9cb8b3266d28150197f60f32f30adb7c4"
+    },
+    {
+      "path": "data/guide/phase6b/articles/undergraduate-programmes.md",
+      "sha256": "8d74fb94ad5e118f6fca060206caf09d1b29794bbdc227670d4f4c1a0ec3e3ba"
+    },
+    {
+      "path": "data/guide/phase6b/articles/university-campuses.md",
+      "sha256": "11de90c4ebbdd2b212172a193e7ad60c045eec6187bd19a701a3a2705ab062e8"
+    },
+    {
+      "path": "data/guide/phase6b/articles/university-catalogue.md",
+      "sha256": "fb28b928320c6aae6aa742a9bf36b27a495dcce3f257f307de45fc4b816fbc44"
+    },
+    {
+      "path": "data/guide/phase6b/articles/university-email.md",
+      "sha256": "26e45ab9aabcf6cdb2c6c9a73dfe442edd709eeaab15bbe2e241ffa81429a3df"
+    },
+    {
+      "path": "data/guide/phase6b/articles/university-faculties.md",
+      "sha256": "989588b105c4a320853e590cdcd2e13f3dbab457e152af7f28f1b47ad6822657"
+    },
+    {
+      "path": "data/guide/phase6b/articles/university-offices.md",
+      "sha256": "db84c28dbb324740da2a466c2fcb5dcae0a66671fc91206f51c350580fbb39e8"
+    },
+    {
+      "path": "data/guide/phase6b/articles/volunteering-internship-opportunities.md",
+      "sha256": "d26c66bbfc9e3ab078acedfe956f7b6acfc52934c73354b51e7b417695b8f3ef"
+    },
+    {
+      "path": "data/guide/phase6b/publication-manifest.json",
+      "sha256": "ef6df2afcb3121d8f64429281e64951d68b8071dea9a6d044319fcb0e2fe6b34"
+    }
+  ],
+  "articleCount": 87,
+  "languages": {
+    "en": 65,
+    "ar": 22
+  },
+  "databaseConnected": false,
+  "importExecuted": false,
+  "publicationExecuted": false,
+  "indexerExecuted": false
+}
