@@ -56,11 +56,12 @@ export function readChatConfig(env: NodeJS.ProcessEnv = process.env) {
     maxOutput: bounded('AI_GENERATION_OUTPUT_TOKENS', 800, 64, 800),
     deadlineMs: bounded('AI_GENERATION_DEADLINE_MS', 45000, 1000, 45000),
     perMinute: bounded('AI_REQUESTS_PER_MINUTE', 5, 1, 5),
-    perDay: bounded('AI_REQUESTS_PER_DAY', 50, 1, 50),
+    perDay: bounded('AI_REQUESTS_PER_DAY', 50, 1, 150),
     concurrency: bounded('AI_GENERATION_CONCURRENCY', 3, 1, 3),
-    dailyCost: bounded('AI_DAILY_SPEND_MICROUSD', 500000, 1, 500000) * 1000,
+    dailyCost: bounded('AI_DAILY_SPEND_MICROUSD', 500000, 1, 1500000) * 1000,
+    // The configured lifetime ceiling includes spend already in the journal.
     cumulativeCost:
-      bounded('AI_CUMULATIVE_SPEND_MICROUSD', 2000000, 1, 2000000) * 1000,
+      bounded('AI_CUMULATIVE_SPEND_MICROUSD', 2000000, 1, 4000000) * 1000,
     maxCalls: bounded('AI_CUMULATIVE_PROVIDER_CALLS', 10000, 1, 10000),
     maxTotalInput: bounded('AI_CUMULATIVE_INPUT_TOKENS', 20000000, 1, 20000000),
     maxTotalOutput: bounded('AI_CUMULATIVE_OUTPUT_TOKENS', 4000000, 1, 4000000),
