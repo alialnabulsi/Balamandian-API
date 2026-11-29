@@ -14,9 +14,9 @@ Set these variables in the private backend `.env` or supply them to the backend 
 | `AI_GENERATION_INPUT_TOKENS`                                | `6000`, accepts `2048`–`6000`                                                                      |
 | `AI_GENERATION_OUTPUT_TOKENS`                               | `800`, accepts `64`–`800`. Includes reasoning.                                                     |
 | `AI_GENERATION_DEADLINE_MS`                                 | `45000`, accepts `1000`–`45000`                                                                    |
-| `AI_REQUESTS_PER_MINUTE`, `AI_REQUESTS_PER_DAY`             | `5` and `50` per user. Positive values up to the defaults.                                         |
+| `AI_REQUESTS_PER_MINUTE`, `AI_REQUESTS_PER_DAY`             | `5` and `50` per user. Allowed ranges are `1`–`5` and `1`–`150`.                                   |
 | `AI_GENERATION_CONCURRENCY`                                 | `3` across the backend. Accepts `1`–`3`. Each conversation allows one active attempt.              |
-| `AI_DAILY_SPEND_MICROUSD`, `AI_CUMULATIVE_SPEND_MICROUSD`   | `500000` and `2000000` ($0.50 and $2.00). Positive values up to the defaults.                      |
+| `AI_DAILY_SPEND_MICROUSD`, `AI_CUMULATIVE_SPEND_MICROUSD`   | `500000` and `2000000` ($0.50 and $2.00). Allowed maxima are `1500000` and `4000000`.              |
 | `AI_CUMULATIVE_PROVIDER_CALLS`                              | `10000`. Positive values up to the default.                                                        |
 | `AI_CUMULATIVE_INPUT_TOKENS`, `AI_CUMULATIVE_OUTPUT_TOKENS` | `20000000` and `4000000`. Positive values up to the defaults.                                      |
 
@@ -117,7 +117,7 @@ Prompt `bala-guide-v2` requires evidence for both the institutional claim and it
 
 Use `AI_GENERATION_MODEL=gpt-6.1-terra` with `AI_GENERATION_REASONING=medium`, the default pairing. The `bala-guide-v2` live comparison verified that Terra qualified the graduation follow-up and cited the general Registrar procedure. It also answered a library renewal question with both conditions intact. The two responses completed in 4.75 and 2.10 seconds. This was a two-question English sample.
 
-Under standard short-context pricing, Terra costs $1 input, $0.05 cached input, $1.25 for default 30-minute cache writes and $5 output per million tokens. Billed output includes reasoning. The journal reserves input at the cache-write rate and output at the standard rate. Keep the existing per-user limits of five turns per minute and 50 per day. About 100 turns would exceed one user's daily quota, so use multiple test identities if the session needs that volume. Keep the private journal for the full authorized demo window and enable live mode only in the demo backend process. [OpenAI model and pricing](https://developers.openai.com/api/docs/models/gpt-6.1-terra)
+Under standard short-context pricing, Terra costs $1 input, $0.05 cached input, $1.25 for default 30-minute cache writes and $5 output per million tokens. Billed output includes reasoning. The journal reserves input at the cache-write rate and output at the standard rate. Keep five turns per minute and set `AI_REQUESTS_PER_DAY` to the authorized daily per-user limit, up to 150. The journal's cumulative ceilings include all historical entries, so calculate any additional authorized allowance against the same journal. Keep live mode opt-in for the demo backend process. [OpenAI model and pricing](https://developers.openai.com/api/docs/models/gpt-6.1-terra)
 
 ## Proposed grounding regression after separate authorization
 

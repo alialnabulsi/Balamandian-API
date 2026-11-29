@@ -24,6 +24,30 @@ test('Terra defaults to medium reasoning and reserves its standard cache-write a
   assert.deepEqual(luna.rates, { input: 125, output: 500 });
 });
 
+test('private demo limits can include historical spend while live mode stays opt-in', () => {
+  const defaults = readChatConfig({});
+  assert.equal(defaults.perDay, 50);
+  assert.equal(defaults.dailyCost, 500_000_000);
+  assert.equal(defaults.cumulativeCost, 2_000_000_000);
+  const config = readChatConfig({
+    AI_REQUESTS_PER_DAY: '150',
+    AI_DAILY_SPEND_MICROUSD: '1500000',
+    AI_CUMULATIVE_SPEND_MICROUSD: '2000123',
+    AI_CUMULATIVE_PROVIDER_CALLS: '515',
+  });
+  assert.equal(config.perMinute, 5);
+  assert.equal(config.perDay, 150);
+  assert.equal(config.dailyCost, 1_500_000_000);
+  assert.equal(config.cumulativeCost, 2_000_123_000);
+  assert.equal(config.maxCalls, 515);
+  assert.equal(config.live, undefined);
+  assert.throws(() => readChatConfig({ AI_REQUESTS_PER_DAY: '151' }));
+  assert.throws(() => readChatConfig({ AI_DAILY_SPEND_MICROUSD: '1500001' }));
+  assert.throws(() =>
+    readChatConfig({ AI_CUMULATIVE_SPEND_MICROUSD: '4000001' }),
+  );
+});
+
 test('prompt separates untrusted evidence and history, preserves Arabic, and validates server citation labels', () => {
   const config = readChatConfig({});
   const chunks = [
