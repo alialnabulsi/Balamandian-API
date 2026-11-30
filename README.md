@@ -4,6 +4,8 @@ The Balamandian mobile application's backend uses Node.js 24.22.2, Express 5,
 strict TypeScript/ESM, PostgreSQL 18 and opaque bearer sessions in a modular
 monolith. SIS owns institutional passwords/data; this API owns verified
 application accounts, OTP registration and sessions. No application password exists.
+See [production deployment](docs/production-deployment.md) for Render, the
+private R2 bucket, production database grants and release verification.
 
 Authentication, profiles/social identity and the authenticated marketplace are implemented.
 The private To-do Planner backend now provides student/advisor-owned task CRUD.
@@ -42,9 +44,10 @@ The existing local PostgreSQL **18.6** database `balamandian` is on port **5433*
 Preserve its installation, roles and credentials. PostgreSQL 17 on 5432 is
 separate. See [local database notes](docs/local-database-setup.md).
 
-For a new checkout, copy `.env.example` to ignored `.env`; never overwrite an
-existing configured file. Supply database credentials, the SIS HTTPS origin and
-service key, an independent random OTP secret and Resend settings. Exported
+For a new checkout, use [the complete environment reference](.env.example)
+to create an ignored `.env`. Keep an existing configured file. Fill the
+required settings and omit unused blank entries so defaults apply. For the
+existing local PostgreSQL installation, set `PGPORT=5433`. Exported
 variables take precedence over `.env`; Node loads it natively. Never commit
 credentials. Generate an OTP secret locally:
 
@@ -67,8 +70,9 @@ for migrations. The existing local role is `postgres`; it was reused without
 creating/modifying roles. Production needs a restricted runtime role and separate
 migration role.
 
-Startup validates all configuration and verifies PostgreSQL major 18 before
-listening. Missing SIS/OTP/Resend settings fail startup. Invalid provider credentials,
+Startup validates configuration and verifies PostgreSQL major 18 before
+listening. In production it verifies required migration checksums and rejects
+privileged runtime logins. Missing SIS/OTP/Resend settings fail startup. Invalid provider credentials,
 rate limits, network failures, malformed responses and timeouts return the existing
 `503 EMAIL_UNAVAILABLE` response. Provider acceptance does not confirm recipient
 delivery. Ctrl+C or SIGINT/SIGTERM drains HTTP and ends the pool within
@@ -78,26 +82,28 @@ the existing ten-second deadline.
 
 All institutional data uses authenticated SIS-API HTTP endpoints configured by `SIS_BASE_URL`, `SIS_SERVICE_API_KEY` and `SIS_TIMEOUT_MS`. Direct SIS database access is prohibited. See [academic data](docs/academics.md) and [the endpoint handoff for Ali](docs/sis-tools-contract.md).
 
-| Variable                             | Default                        | Purpose                                                                |
-| ------------------------------------ | ------------------------------ | ---------------------------------------------------------------------- |
-| `HOST`, `PORT`                       | `127.0.0.1`, `3000`            | Validated bind address/port.                                           |
-| `NODE_ENV`                           | Express default                | Set `production` in production.                                        |
-| `PGHOST`                             | `127.0.0.1`                    | Only loopback/localhost supported.                                     |
-| `PGPORT`                             | Parser `5432`; template `5433` | Existing PostgreSQL 18 uses 5433.                                      |
-| `PGDATABASE`, `PGUSER`, `PGPASSWORD` | Required                       | Explicit connection; `DATABASE_URL` is not consumed.                   |
-| `DB_POOL_MAX`                        | `5`                            | Maximum 20 connections.                                                |
-| `DB_CONNECTION_TIMEOUT_MS`           | `5000`                         | Maximum 30000.                                                         |
-| `DB_STATEMENT_TIMEOUT_MS`            | `10000`                        | Maximum 120000; query timeout is this plus 1000.                       |
-| `SIS_BASE_URL`                       | Required                       | HTTPS origin without path, query, fragment or credentials.             |
-| `SIS_SERVICE_API_KEY`                | Required                       | Private backend service key.                                           |
-| `SIS_TIMEOUT_MS`                     | `5000`                         | Whole fetch/body timeout; maximum 15000; no retries.                   |
-| `OTP_SECRET`                         | Required                       | Independent 32 random bytes encoded as 64 hex characters.              |
-| `SESSION_LIFETIME_SECONDS`           | `604800`                       | Seven days; range 1–2592000.                                           |
-| `RESEND_API_KEY`                     | Required                       | Private sending key authorized for your Resend-verified domain.        |
-| `RESEND_FROM_EMAIL`                  | Required                       | Single sender mailbox on that verified domain, without a display name. |
-| `RESEND_TIMEOUT_MS`                  | `5000`                         | Entire SDK request and response deadline, range 1–15000 ms.            |
+| Variable                             | Default                       | Purpose                                                                |
+| ------------------------------------ | ----------------------------- | ---------------------------------------------------------------------- |
+| `HOST`, `PORT`                       | `127.0.0.1`, `3000`           | Validated bind address/port.                                           |
+| `NODE_ENV`                           | Express default               | Set `production` in production.                                        |
+| `PGHOST`                             | `127.0.0.1` locally           | Explicit DNS hostname in production.                                   |
+| `PGPORT`                             | `5432`                        | Existing local PostgreSQL 18 uses 5433.                                |
+| `PGDATABASE`, `PGUSER`, `PGPASSWORD` | Required                      | Explicit connection; `DATABASE_URL` is not consumed.                   |
+| `DB_SSL_MODE`, `DB_TLS_CA_PEM`       | Verified TLS for remote hosts | Optional CA bundle to replace the Node.js default trust list.          |
+| `TRUST_PROXY_HOPS`                   | `0` locally                   | Set to `1` only for the verified production ingress path.              |
+| `DB_POOL_MAX`                        | `5`                           | Maximum 20 connections.                                                |
+| `DB_CONNECTION_TIMEOUT_MS`           | `5000`                        | Maximum 30000.                                                         |
+| `DB_STATEMENT_TIMEOUT_MS`            | `10000`                       | Maximum 120000; query timeout is this plus 1000.                       |
+| `SIS_BASE_URL`                       | Required                      | HTTPS origin without path, query, fragment or credentials.             |
+| `SIS_SERVICE_API_KEY`                | Required                      | Private backend service key.                                           |
+| `SIS_TIMEOUT_MS`                     | `5000`                        | Whole fetch/body timeout; maximum 15000; no retries.                   |
+| `OTP_SECRET`                         | Required                      | Independent 32 random bytes encoded as 64 hex characters.              |
+| `SESSION_LIFETIME_SECONDS`           | `604800`                      | Seven days; range 1–2592000.                                           |
+| `RESEND_API_KEY`                     | Required                      | Private sending key authorized for your Resend-verified domain.        |
+| `RESEND_FROM_EMAIL`                  | Required                      | Single sender mailbox on that verified domain, without a display name. |
+| `RESEND_TIMEOUT_MS`                  | `5000`                        | Entire SDK request and response deadline, range 1–15000 ms.            |
 
-Numeric settings reject empty, nondecimal, zero and excessive values. Resend is
+Positive integer settings reject empty, nondecimal, zero and excessive values. Resend is
 the sole email provider in local development and production, through its official
 Node SDK and fixed `https://api.resend.com` destination. The key stays exclusively
 on the backend. Set a sending key restricted to your verified domain where possible.
@@ -156,7 +162,8 @@ cover user ownership, scheduling, ordering, search and concurrent mutations usin
 dedicated fictional fixtures; no development seed data is required.
 
 After full configuration, `GET /health` returns `{"status":"ok"}` for HTTP
-liveness only. On PowerShell:
+liveness. `GET /ready` checks database connectivity with a two-second deadline.
+On PowerShell:
 `curl.exe --fail http://127.0.0.1:3000/health`.
 
 ## Workflow and deployment boundaries
@@ -164,8 +171,8 @@ liveness only. On PowerShell:
 Keep strict TypeScript/NodeNext ESM, explicit `.js` relative imports and ordinary
 constructor/factory injection. Dependencies are exact-pinned with the lockfile.
 Engine restrictions and disabled dependency lifecycle scripts remain intact.
-No ORM, Redis, queue, guest login, refresh tokens, frontend changes or deployment
-infrastructure are introduced.
+The application uses no ORM, Redis, external queue, guest login or refresh
+tokens.
 
 `resend@6.37.0` is exact-pinned. Its published declarations also require
 `@types/react@19.3.0`, even for plain-text mail; no React runtime or email-rendering
@@ -173,10 +180,10 @@ package is installed. A small `resend-node.d.ts` aliases the SDK's missing globa
 `HeadersInit` to Node's existing fetch header type. Strict library checking and
 the existing server-only TypeScript configuration remain enabled.
 
-Process-local abuse counters suit single-instance development. Multi-instance
-production needs shared rate limiting, reviewed HTTPS/proxy configuration,
-least-privilege database credentials, secret management, retention/cleanup and
-redacted monitoring. Do not enable proxy trust without matching the host topology.
+Process-local abuse counters are intended for a single API instance. Use the
+reviewed HTTPS ingress and restricted runtime credentials in the deployment
+runbook. Multi-instance production needs shared rate limits and ephemeral
+state coordination.
 
 The existing audit follow-up remains: 11 moderate entries in the development lint
 dependency tree from [the minimatch advisory](https://github.com/advisories/GHSA-g3hv-75wg-m249).

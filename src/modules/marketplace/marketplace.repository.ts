@@ -2,6 +2,7 @@ import type { Pool, PoolClient } from 'pg';
 
 import type {
   Category,
+  MarketplaceImageLink,
   MarketplacePersistence,
   OpeningHour,
   PlaceDetail,
@@ -20,6 +21,7 @@ interface PlaceRow {
   slug: string;
   description: string;
   coverImageUrl: string | null;
+  coverObjectId: string | null;
   address: string;
   categoryId: string;
   categoryName: string;
@@ -50,6 +52,7 @@ interface PostRow {
   title: string;
   body: string;
   imageUrl: string | null;
+  imageObjectId: string | null;
   startsAt: Date;
   endsAt: Date | null;
   isFavoritePlace: boolean;
@@ -57,12 +60,13 @@ interface PostRow {
   placeName: string;
   placeSlug: string;
   coverImageUrl: string | null;
+  coverObjectId: string | null;
 }
 
 const activePlace = `FROM public.marketplace_place p
   JOIN public.marketplace_category c ON c.id = p.category_id`;
 const active = 'p.archived_at IS NULL AND c.archived_at IS NULL';
-const placeColumns = `p.id, p.name, p.slug, p.description, p.cover_image_url AS "coverImageUrl",
+const placeColumns = `p.id, p.name, p.slug, p.description, p.cover_image_url AS "coverImageUrl", p.cover_object_id AS "coverObjectId",
   p.address, c.id AS "categoryId", c.name AS "categoryName", c.slug AS "categorySlug",
   c.icon_key AS "iconKey", stats.average AS "averageRating", stats.count AS "ratingCount",
   mine.rating AS "myRating", (f.user_id IS NOT NULL) AS "isFavorite"`;
@@ -74,13 +78,21 @@ const placeRelations = `${activePlace}
   LEFT JOIN public.marketplace_rating mine ON mine.place_id = p.id AND mine.user_id = $1
   LEFT JOIN public.marketplace_favorite f ON f.place_id = p.id AND f.user_id = $1`;
 
-function summary(row: PlaceRow): PlaceSummary {
+function imageUrl(
+  url: string | null,
+  objectId: string | null,
+  link?: MarketplaceImageLink,
+) {
+  return objectId && link ? link(objectId) : url;
+}
+
+function summary(row: PlaceRow, link?: MarketplaceImageLink): PlaceSummary {
   return {
     id: row.id,
     name: row.name,
     slug: row.slug,
     description: row.description,
-    coverImageUrl: row.coverImageUrl,
+    coverImageUrl: imageUrl(row.coverImageUrl, row.coverObjectId, link),
     address: row.address,
     category: {
       id: row.categoryId,
@@ -95,13 +107,13 @@ function summary(row: PlaceRow): PlaceSummary {
   };
 }
 
-function post(row: PostRow): Post {
+function post(row: PostRow, link?: MarketplaceImageLink): Post {
   return {
     id: row.id,
     type: row.type,
     title: row.title,
     body: row.body,
-    imageUrl: row.imageUrl,
+    imageUrl: imageUrl(row.imageUrl, row.imageObjectId, link),
     startsAt: row.startsAt.toISOString(),
     endsAt: row.endsAt?.toISOString() ?? null,
     isFavoritePlace: row.isFavoritePlace,
@@ -109,7 +121,7 @@ function post(row: PostRow): Post {
       id: row.placeId,
       name: row.placeName,
       slug: row.placeSlug,
-      coverImageUrl: row.coverImageUrl,
+      coverImageUrl: imageUrl(row.coverImageUrl, row.coverObjectId, link),
     },
   };
 }
@@ -125,7 +137,7 @@ export class MarketplaceRepository implements MarketplacePersistence {
     return result.rows;
   }
 
-  async places(userId: string, query: PlaceQuery) {
+  async places(userId: string, query: PlaceQuery, link?: MarketplaceImageLink) {
     // The total and page share one statement snapshot, including empty pages.
     // Ratings are aggregated before any other relations can multiply rows.
     const result = await this.pool.query<PageRow<PlaceRow>>(
@@ -152,7 +164,9 @@ export class MarketplaceRepository implements MarketplacePersistence {
       ],
     );
     return {
-      items: result.rows.filter((row) => row.id !== null).map(summary),
+      items: result.rows
+        .filter((row) => row.id !== null)
+        .map((row) => summary(row, link)),
       totalItems: Number(result.rows[0]?.total ?? 0),
     };
   }
@@ -160,6 +174,7 @@ export class MarketplaceRepository implements MarketplacePersistence {
   async place(
     userId: string,
     placeId: string,
+    link?: MarketplaceImageLink,
   ): Promise<PlaceDetail | undefined> {
     return this.transaction(async (client) => {
       const result = await client.query<DetailRow>(
@@ -170,8 +185,13 @@ export class MarketplaceRepository implements MarketplacePersistence {
       );
       const row = result.rows[0];
       if (!row) return undefined;
-      const images = await client.query<PlaceImage>(
-        `SELECT id, image_url AS "imageUrl", alternative_text AS "alternativeText", sort_order AS "sortOrder"
+      const images = await client.query<
+        Omit<PlaceImage, 'imageUrl'> & {
+          imageUrl: string | null;
+          objectId: string | null;
+        }
+      >(
+        `SELECT id, image_url AS "imageUrl", image_object_id AS "objectId", alternative_text AS "alternativeText", sort_order AS "sortOrder"
          FROM public.marketplace_place_image WHERE place_id = $1 ORDER BY sort_order, id`,
         [placeId],
       );
@@ -183,7 +203,7 @@ export class MarketplaceRepository implements MarketplacePersistence {
         [placeId],
       );
       return {
-        ...summary(row),
+        ...summary(row, link),
         latitude: row.latitude === null ? null : Number(row.latitude),
         longitude: row.longitude === null ? null : Number(row.longitude),
         googleMapsUrl: row.googleMapsUrl,
@@ -191,18 +211,26 @@ export class MarketplaceRepository implements MarketplacePersistence {
         websiteUrl: row.websiteUrl,
         socialUrl: row.socialUrl,
         timezone: row.timezone,
-        images: images.rows,
+        images: images.rows.flatMap(({ objectId, imageUrl: url, ...image }) => {
+          const resolved = imageUrl(url, objectId, link);
+          return resolved === null ? [] : [{ ...image, imageUrl: resolved }];
+        }),
         openingHours: hours.rows,
       };
     }, true);
   }
 
-  async posts(userId: string, query: PostQuery, now: Date) {
+  async posts(
+    userId: string,
+    query: PostQuery,
+    now: Date,
+    link?: MarketplaceImageLink,
+  ) {
     const result = await this.pool.query<PageRow<PostRow>>(
       `WITH filtered AS (
-        SELECT post.id, post.post_type AS type, post.title, post.body, post.image_url AS "imageUrl",
+        SELECT post.id, post.post_type AS type, post.title, post.body, post.image_url AS "imageUrl", post.image_object_id AS "imageObjectId",
           post.starts_at AS "startsAt", post.ends_at AS "endsAt", (f.user_id IS NOT NULL) AS "isFavoritePlace",
-          p.id AS "placeId", p.name AS "placeName", p.slug AS "placeSlug", p.cover_image_url AS "coverImageUrl"
+          p.id AS "placeId", p.name AS "placeName", p.slug AS "placeSlug", p.cover_image_url AS "coverImageUrl", p.cover_object_id AS "coverObjectId"
         FROM public.marketplace_place_post post
         JOIN public.marketplace_place p ON p.id = post.place_id
         JOIN public.marketplace_category c ON c.id = p.category_id
@@ -224,7 +252,9 @@ export class MarketplaceRepository implements MarketplacePersistence {
       ],
     );
     return {
-      items: result.rows.filter((row) => row.id !== null).map(post),
+      items: result.rows
+        .filter((row) => row.id !== null)
+        .map((row) => post(row, link)),
       totalItems: Number(result.rows[0]?.total ?? 0),
     };
   }

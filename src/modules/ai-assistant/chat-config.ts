@@ -36,18 +36,30 @@ export function readChatConfig(env: NodeJS.ProcessEnv = process.env) {
   const enable = env.AI_LIVE_ENABLED ?? 'false';
   if (enable !== 'true' && enable !== 'false')
     throw new Error('Invalid AI_LIVE_ENABLED.');
+  const ledgerDriver = env.AI_SPEND_LEDGER_DRIVER ?? 'file';
+  if (ledgerDriver !== 'file' && ledgerDriver !== 'postgres')
+    throw new Error('Invalid AI_SPEND_LEDGER_DRIVER.');
   const ledgerPath = env.AI_SPEND_LEDGER_PATH?.trim();
   const apiKey = env.OPENAI_API_KEY?.trim();
-  if (
-    enable === 'true' &&
-    (!ledgerPath ||
-      !isAbsolute(ledgerPath) ||
-      !apiKey ||
-      /[\r\n\0]/.test(apiKey))
-  )
-    throw new Error(
-      'Live AI requires the private key and an absolute spend journal path.',
-    );
+  let live:
+    | {
+        apiKey: string;
+        ledger: { driver: 'file'; path: string } | { driver: 'postgres' };
+      }
+    | undefined;
+  if (enable === 'true') {
+    if (!apiKey || /[\r\n\0]/.test(apiKey))
+      throw new Error('Live AI requires the private OpenAI key.');
+    if (ledgerDriver === 'postgres')
+      live = { apiKey, ledger: { driver: ledgerDriver } };
+    else {
+      if (!ledgerPath || !isAbsolute(ledgerPath))
+        throw new Error(
+          'The file spend ledger requires an absolute journal path.',
+        );
+      live = { apiKey, ledger: { driver: ledgerDriver, path: ledgerPath } };
+    }
+  }
   return {
     model,
     reasoning,
@@ -65,10 +77,7 @@ export function readChatConfig(env: NodeJS.ProcessEnv = process.env) {
     maxCalls: bounded('AI_CUMULATIVE_PROVIDER_CALLS', 10000, 1, 10000),
     maxTotalInput: bounded('AI_CUMULATIVE_INPUT_TOKENS', 20000000, 1, 20000000),
     maxTotalOutput: bounded('AI_CUMULATIVE_OUTPUT_TOKENS', 4000000, 1, 4000000),
-    live:
-      enable === 'true' && ledgerPath && apiKey
-        ? { ledgerPath, apiKey }
-        : undefined,
+    live,
   };
 }
 

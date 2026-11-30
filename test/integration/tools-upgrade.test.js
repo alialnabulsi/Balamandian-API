@@ -73,7 +73,7 @@ for (const legacy of [false, true])
         [user],
       );
     const applied = await runMigrations(pool);
-    assert.equal(applied.at(-1), '0021_ai_knowledge_index.sql');
+    assert.equal(applied.at(-1), '0023_ai_spend_ledger.sql');
     assert.deepEqual(await runMigrations(pool), []);
     assert.equal(
       (await pool.query('SELECT count(*) FROM public.app_session')).rows[0]

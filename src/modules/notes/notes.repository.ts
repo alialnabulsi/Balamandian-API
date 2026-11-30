@@ -1,5 +1,6 @@
 import type { Pool, PoolClient } from 'pg';
 import { HttpError } from '../../shared/http-error.js';
+import { ManagedMedia } from '../../shared/managed-media.js';
 import { attachmentIds, type NoteDocument } from './notes.validators.js';
 export function missing(): never {
   throw new HttpError(
@@ -37,8 +38,14 @@ interface AttachmentRow {
   mediaType: string;
   size: number;
 }
+const attachmentMetadata = `a.id,a.filename,a.media_type AS "mediaType",
+  COALESCE(o.size_bytes,octet_length(a.bytes)) AS size
+  FROM public.note_attachment a LEFT JOIN public.media_object o ON o.id=a.object_id`;
 export class NotesRepository {
-  constructor(private readonly pool: Pool) {}
+  constructor(
+    private readonly pool: Pool,
+    private readonly media = new ManagedMedia(pool),
+  ) {}
   private async tx<T>(
     owner: string,
     run: (c: PoolClient, playground: string) => Promise<T>,
@@ -323,12 +330,12 @@ export class NotesRepository {
   private async attachmentsIn(c: PoolClient, owner: string, note: string) {
     return (
       await c.query<AttachmentRow>(
-        `SELECT id,filename,media_type AS "mediaType",octet_length(bytes) AS size FROM public.note_attachment WHERE user_id=$1 AND note_id=$2 ORDER BY created_at,id`,
+        `SELECT ${attachmentMetadata} WHERE a.user_id=$1 AND a.note_id=$2 ORDER BY a.created_at,a.id`,
         [owner, note],
       )
     ).rows;
   }
-  upload(
+  async upload(
     owner: string,
     note: string,
     key: string,
@@ -337,50 +344,80 @@ export class NotesRepository {
     type: string,
     bytes: Buffer,
   ) {
-    return this.tx(owner, async (c) => {
+    const check = async (c: PoolClient) => {
       await this.findIn(c, owner, note);
       const existing = (
-        await c.query<{ id: string; original_hash: string }>(
-          'SELECT id,original_hash FROM public.note_attachment WHERE user_id=$1 AND note_id=$2 AND upload_key=$3',
+        await c.query<AttachmentRow & { original_hash: string }>(
+          `SELECT a.original_hash,${attachmentMetadata} WHERE a.user_id=$1 AND a.note_id=$2 AND a.upload_key=$3`,
           [owner, note, key],
         )
       ).rows[0];
-      if (existing && existing.original_hash !== hash) conflict();
-      if (!existing) {
-        if ((await this.attachmentsIn(c, owner, note)).length >= 10)
-          throw new HttpError(
-            400,
-            'NOTES_LIMIT',
-            'A note supports at most 10 attachments, including pending uploads.',
-          );
-        await c.query(
-          'INSERT INTO public.note_attachment(user_id,note_id,upload_key,original_hash,filename,media_type,bytes) VALUES ($1,$2,$3,$4,$5,$6,$7)',
-          [owner, note, key, hash, filename, type, bytes],
-        );
+      if (existing) {
+        if (existing.original_hash !== hash) conflict();
+        return {
+          id: existing.id,
+          filename: existing.filename,
+          mediaType: existing.mediaType,
+          size: existing.size,
+        };
       }
-      return (
-        await c.query<AttachmentRow>(
-          `SELECT id,filename,media_type AS "mediaType",octet_length(bytes) AS size FROM public.note_attachment WHERE user_id=$1 AND note_id=$2 AND upload_key=$3`,
-          [owner, note, key],
-        )
-      ).rows[0];
+      if ((await this.attachmentsIn(c, owner, note)).length >= 10)
+        throw new HttpError(
+          400,
+          'NOTES_LIMIT',
+          'A note supports at most 10 attachments, including pending uploads.',
+        );
+      return undefined;
+    };
+    if (this.media.writesToObjects) {
+      const existing = await this.tx(owner, check);
+      if (existing) return existing;
+    }
+    const object = this.media.writesToObjects
+      ? await this.media.stage('note', owner, bytes, type)
+      : null;
+    return this.tx(owner, async (c) => {
+      const existing = await check(c);
+      if (existing) return existing;
+      if (object) await this.media.attach(c, object, 'note', owner);
+      const { rows } = await c.query<{ id: string }>(
+        `INSERT INTO public.note_attachment(user_id,note_id,upload_key,original_hash,filename,media_type,bytes,object_id)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id`,
+        [owner, note, key, hash, filename, type, object ? null : bytes, object],
+      );
+      return { id: rows[0]!.id, filename, mediaType: type, size: bytes.length };
     });
   }
-  attachment(owner: string, note: string, id: string) {
-    return this.tx(
+  async attachment(owner: string, note: string, id: string) {
+    const row = await this.tx(
       owner,
       async (c) =>
         (
           await c.query<{
             filename: string;
             media_type: string;
-            bytes: Buffer;
+            bytes: Buffer | null;
+            object_id: string | null;
           }>(
-            'SELECT filename,media_type,bytes FROM public.note_attachment WHERE user_id=$1 AND note_id=$2 AND id=$3',
+            'SELECT filename,media_type,bytes,object_id FROM public.note_attachment WHERE user_id=$1 AND note_id=$2 AND id=$3',
             [owner, note, id],
           )
         ).rows[0] ?? missing(),
     );
+    if (row.bytes)
+      return {
+        filename: row.filename,
+        media_type: row.media_type,
+        bytes: row.bytes,
+      };
+    if (!row.object_id) return missing();
+    const bytes = await this.media.read(row.object_id, 'note', owner);
+    const { rowCount } = await this.pool.query(
+      'SELECT 1 FROM public.note_attachment WHERE user_id=$1 AND note_id=$2 AND id=$3 AND object_id=$4',
+      [owner, note, id, row.object_id],
+    );
+    if (!rowCount) return missing();
+    return { filename: row.filename, media_type: row.media_type, bytes };
   }
   deleteAttachment(owner: string, note: string, id: string) {
     return this.tx(owner, async (c) => {

@@ -19,12 +19,22 @@ import { createTaskDependencies } from './modules/tasks/tasks.composition.js';
 import { createNotesDependencies } from './modules/notes/notes.composition.js';
 import { createProfileDependencies } from './modules/profile/profile.composition.js';
 import { SisAdapter } from './integrations/sis/sis.adapter.js';
-import { createDatabasePool, verifyDatabase } from './shared/database/pool.js';
-import { CommunityRepository } from './modules/community/community.repository.js';
 import {
-  CommunityMedia,
-  configuredStorage,
-} from './modules/community/community.media.js';
+  createDatabasePool,
+  databaseReadiness,
+  verifyDatabase,
+  verifyRuntimeRole,
+  verifyVectorExtension,
+} from './shared/database/pool.js';
+import { verifyMigrationHistory } from './shared/database/migrations.js';
+import { R2Storage, readMediaConfig } from './integrations/storage/r2.js';
+import { ManagedMedia } from './shared/managed-media.js';
+import {
+  MarketplaceMedia,
+  readMarketplaceMediaConfig,
+} from './modules/marketplace/marketplace.media.js';
+import { CommunityRepository } from './modules/community/community.repository.js';
+import { CommunityMedia } from './modules/community/community.media.js';
 import { CommunitySocial } from './modules/community/community.social.js';
 import { CommunityNotifications } from './modules/community/community.notifications.js';
 import { MessagingRepository } from './modules/messaging/messaging.repository.js';
@@ -38,27 +48,41 @@ import { createGuideDependencies } from './modules/guide/guide.composition.js';
 import { composeChat } from './modules/ai-assistant/chat-composition.js';
 
 async function startServer() {
-  const { host, port } = readServerConfig();
+  const { host, port, production, trustProxy } = readServerConfig();
   const authConfig = readAuthConfig();
-  const pool = createDatabasePool(readDatabaseConfig());
+  const databaseConfig = readDatabaseConfig();
+  const mediaConfig = readMediaConfig();
+  const marketplaceConfig = mediaConfig.r2
+    ? readMarketplaceMediaConfig(process.env)
+    : undefined;
+  const ice = callingIce();
+  const objects = mediaConfig.r2 ? new R2Storage(mediaConfig.r2) : undefined;
+  const pool = createDatabasePool(databaseConfig);
   const sisAcademics = new SisAcademicsAdapter(new SisAdapter(authConfig));
   const auth = createAuthDependencies(pool, authConfig);
-  const marketplace = createMarketplaceDependencies(pool);
+  const managedMedia = new ManagedMedia(
+    pool,
+    objects,
+    mediaConfig.driver === 'r2',
+  );
+  const marketplace = createMarketplaceDependencies(
+    pool,
+    marketplaceConfig
+      ? new MarketplaceMedia(pool, managedMedia, marketplaceConfig)
+      : undefined,
+  );
   const profile = createProfileDependencies(
     pool,
     new SisAdapter(authConfig),
     sisAcademics,
+    managedMedia,
   );
   const tasks = createTaskDependencies(pool, profile.service);
-  const notes = createNotesDependencies(pool, profile.service);
-  const media = new CommunityMedia(
-    pool,
-    configuredStorage(),
-    process.env.COMMUNITY_MEDIA_DRIVER === 'r2',
-  );
+  const notes = createNotesDependencies(pool, profile.service, managedMedia);
+  const media = new CommunityMedia(pool, objects, mediaConfig.driver === 'r2');
   const calls = new CallingRepository(pool);
   const academics = new AcademicItems(pool, media);
-  const listenerPool = createDatabasePool({ ...readDatabaseConfig(), max: 1 });
+  const listenerPool = createDatabasePool({ ...databaseConfig, max: 1 });
   const notifications = new CommunityNotifications(pool, listenerPool);
   const community = {
     repository: new CommunityRepository(pool),
@@ -66,8 +90,9 @@ async function startServer() {
     social: new CommunitySocial(pool),
     notifications,
   };
-  let cleanup: NodeJS.Timeout | undefined;
-  let callMaintenance: NodeJS.Timeout | undefined;
+  const intervals: NodeJS.Timeout[] = [];
+  const maintenance = new Set<Promise<void>>();
+  let serving = false;
   const ai = composeChat(pool);
   const server = createServer(
     { headersTimeout: 10_000, requestTimeout: 30_000 },
@@ -82,13 +107,13 @@ async function startServer() {
         presence: new MessagingPresence(),
         signals: notifications,
         academic: { spaces: new AcademicSpaces(pool), items: academics },
-        calling: { repository: calls, ice: callingIce() },
+        calling: { repository: calls, ice },
       },
       {
         tasks: tasks.service,
         notes: notes.service,
         lostFound: new LostFoundService(
-          new LostFoundRepository(pool),
+          new LostFoundRepository(pool, managedMedia),
           profile.service,
         ),
         calendar: new CalendarService(
@@ -107,6 +132,7 @@ async function startServer() {
         // AI Assistant composition slot.
         ai: ai.router,
       },
+      { trustProxy, ready: databaseReadiness(pool, () => serving) },
     ),
   );
   let shutdownPromise: Promise<void> | undefined;
@@ -114,9 +140,9 @@ async function startServer() {
   function shutdown(): Promise<void> {
     if (shutdownPromise) return shutdownPromise;
     shutdownPromise = (async () => {
+      serving = false;
       ai.shutdown();
-      clearInterval(cleanup);
-      clearInterval(callMaintenance);
+      for (const interval of intervals) clearInterval(interval);
       notifications.close();
       console.info('Stopping HTTP server and database pool.');
 
@@ -143,12 +169,14 @@ async function startServer() {
             resolve();
           });
         });
+        await Promise.allSettled(maintenance);
         await Promise.all([pool.end(), listenerPool.end()]);
         console.info('HTTP server and database pool stopped.');
       } catch {
         console.error('Database pool shutdown failed.');
         process.exitCode = 1;
       } finally {
+        objects?.close();
         clearTimeout(deadline);
         process.off('SIGINT', handleSignal);
         process.off('SIGTERM', handleSignal);
@@ -159,6 +187,26 @@ async function startServer() {
 
   function handleSignal() {
     void shutdown();
+  }
+
+  function schedule(
+    run: () => Promise<void>,
+    every: number,
+    errorMessage: string,
+  ) {
+    let active = false;
+    const interval = setInterval(() => {
+      if (active) return;
+      active = true;
+      const job = run()
+        .catch(() => console.error(errorMessage))
+        .finally(() => {
+          active = false;
+          maintenance.delete(job);
+        });
+      maintenance.add(job);
+    }, every);
+    intervals.push(interval.unref());
   }
 
   // Install before the initial connection check so startup can also be interrupted.
@@ -172,36 +220,46 @@ async function startServer() {
   });
 
   server.once('listening', () => {
+    serving = !shutdownPromise;
     const address = host.includes(':') ? `[${host}]` : host;
     console.info(`Balamandian API listening on http://${address}:${port}`);
   });
 
   try {
     await verifyDatabase(pool);
+    if (production) {
+      await verifyMigrationHistory(pool);
+      await verifyVectorExtension(pool);
+      await verifyRuntimeRole(pool);
+    }
     await media.verifyStorage();
+    await managedMedia.verifyStorage();
+    await objects?.verify();
     if (!shutdownPromise) {
       notifications.start();
-      cleanup = setInterval(() => {
-        void media
-          .cleanup()
-          .catch(() => console.error('Community media cleanup will retry.'));
-        void academics
-          .maintain()
-          .catch(() => console.error('Academic item maintenance will retry.'));
-      }, 60_000);
-      cleanup.unref();
-      let sweeping = false;
-      callMaintenance = setInterval(() => {
-        if (sweeping) return;
-        sweeping = true;
-        void calls
-          .maintain()
-          .catch(() => console.error('Call maintenance will retry.'))
-          .finally(() => {
-            sweeping = false;
-          });
-      }, 5000);
-      callMaintenance.unref();
+      schedule(
+        () => media.cleanup(),
+        60_000,
+        'Community media cleanup will retry.',
+      );
+      schedule(
+        () => academics.maintain(),
+        60_000,
+        'Academic item maintenance will retry.',
+      );
+      if (objects) {
+        schedule(
+          () => media.cleanupUnreferencedDocuments(),
+          300_000,
+          'Academic object reconciliation will retry.',
+        );
+        schedule(
+          () => managedMedia.cleanup(),
+          60_000,
+          'Managed media cleanup will retry.',
+        );
+      }
+      schedule(() => calls.maintain(), 5000, 'Call maintenance will retry.');
       server.listen(port, host);
     }
   } catch {
@@ -210,13 +268,13 @@ async function startServer() {
       return;
     }
     await shutdown();
-    throw new Error('Database initialization failed.');
+    throw new Error('Startup verification failed.');
   }
 }
 
 startServer().catch(() => {
   console.error(
-    'API startup failed. Check server/database/SIS/Resend configuration and local PostgreSQL 18 availability.',
+    'API startup failed. Check server, database, migration, media, SIS and Resend configuration.',
   );
   process.exitCode = 1;
 });

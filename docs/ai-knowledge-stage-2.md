@@ -4,7 +4,7 @@ The backend serves the authenticated API at `/api/v1/ai` on the existing port 30
 
 ## Private configuration
 
-Set these variables in the private backend `.env` or supply them to the backend process. `OPENAI_API_KEY` is the existing project key. Live mode also requires `AI_SPEND_LEDGER_PATH` to point to an initialized journal in a private, durable local directory writable by the API identity.
+Set these variables in the private backend `.env` or supply them to the backend process. Live mode requires `OPENAI_API_KEY` and a spending ledger. The default `AI_SPEND_LEDGER_DRIVER=file` requires `AI_SPEND_LEDGER_PATH` to point to an initialized journal in a private, durable directory. `AI_SPEND_LEDGER_DRIVER=postgres` uses the application database after approved migration `0023` and runtime grants. [Hosted configuration](production-deployment.md#durable-ai-spending-on-the-free-stack)
 
 | Variable                                                    | Default and allowed settings                                                                       |
 | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
@@ -28,7 +28,7 @@ Use `gpt-6-luna` at reasoning `none` for the first English and Arabic smoke test
 - Stage 1 hybrid retrieval considers a bounded follow-up query and the optional current `contextArticleId`. Instructions, untrusted evidence, bounded history and the current question are distinct in the Responses payload. The model sees source labels assigned by the backend. PostgreSQL stores the canonical Markdown and exact Guide citation revisions. A publication or revision change before commit fails the attempt. Historical citations follow the shared availability rules.
 - The response streams `start`, ordered provisional `delta` events, and a saved `done` or `error`. Idle connections receive comment heartbeats. A closed connection, explicit stop, revoked session, deadline or backend shutdown aborts active work. A client that loses the terminal event uses generation status or history. An expired attempt is reconciled when its conversation next admits a request or inspects the generation.
 - Responses uses `store: false`, standard processing and zero tools. PostgreSQL records per-user request quotas and token reservations. Each provider call also reserves its conservative bound in the journal before dispatch. Reported usage settles the reservation. An uncertain outcome retains the bound. Both query embedding and answer generation share the journal. Each reservation permits one POST attempt with zero retries. Application charges are grouped by the UTC dispatch date. Stage 1 operator CLI commands have their own authorization and are outside this journal.
-- Journal updates use an exclusive lock and a synced append. Keep the same journal through restarts and account or conversation deletions. A missing, corrupt or locked journal blocks provider calls. A leftover lock after a crash requires operator reconciliation before use. Never replace or truncate the journal to resume an existing spending allowance. A multi-host service would require one shared durable ledger before enabling paid generation across hosts.
+- File journal updates use an exclusive lock and a synced append. A missing, corrupt or locked journal blocks dispatch. The PostgreSQL ledger serializes reservations and settlements with a transaction advisory lock. It commits a reservation before dispatch, accepts an identical settlement repeat, keeps unknown outcomes at the reserved amounts and records over-bound receipts so subsequent reservations fail closed. Retain the selected ledger through process restarts and account or conversation deletion. Reconcile history when switching a shared spending authorization to another store.
 
 ## Proposed live verification after separate authorization
 
@@ -38,6 +38,7 @@ In PowerShell from the API directory, set the approved limits in the server proc
 
 ```powershell
 $env:AI_LIVE_ENABLED = 'true'
+$env:AI_SPEND_LEDGER_DRIVER = 'file'
 $env:AI_GENERATION_MODEL = 'gpt-6-luna'
 $env:AI_GENERATION_REASONING = 'none'
 $env:AI_GENERATION_INPUT_TOKENS = '6000'

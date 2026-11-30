@@ -11,6 +11,26 @@ interface Migration {
   sql: string;
 }
 
+const migrationDirectory = new URL(
+  '../../../database/migrations/',
+  import.meta.url,
+);
+
+type AppliedMigration = Pick<Migration, 'version' | 'name' | 'checksum'>;
+
+function sameMigration(
+  local: AppliedMigration | undefined,
+  applied: AppliedMigration | undefined,
+) {
+  return (
+    local &&
+    applied &&
+    local.version === applied.version &&
+    local.name === applied.name &&
+    local.checksum === applied.checksum
+  );
+}
+
 export async function readMigrations(directory: URL): Promise<Migration[]> {
   const migrations: Migration[] = [];
   const versions = new Set<number>();
@@ -38,7 +58,7 @@ export async function readMigrations(directory: URL): Promise<Migration[]> {
 
 export async function runMigrations(
   pool: Pool,
-  directory = new URL('../../../database/migrations/', import.meta.url),
+  directory = migrationDirectory,
 ) {
   // Read and hash files before opening a transaction; check history under the lock.
   const migrations = await readMigrations(directory);
@@ -56,9 +76,7 @@ export async function runMigrations(
         applied_at timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP
       )
     `);
-    let history = await client.query<
-      Pick<Migration, 'version' | 'name' | 'checksum'>
-    >(
+    let history = await client.query<AppliedMigration>(
       'SELECT version, name, checksum FROM public.schema_migrations ORDER BY version',
     );
     const legacyTables = await prepareLegacyTools(
@@ -73,13 +91,7 @@ export async function runMigrations(
         'SELECT version,name,checksum FROM public.schema_migrations ORDER BY version',
       );
     for (const [index, applied] of history.rows.entries()) {
-      const local = migrations[index];
-      if (
-        !local ||
-        local.version !== applied.version ||
-        local.name !== applied.name ||
-        local.checksum !== applied.checksum
-      ) {
+      if (!sameMigration(migrations[index], applied)) {
         throw new Error(
           'Migration history differs from local files; restore applied migrations.',
         );
@@ -105,4 +117,18 @@ export async function runMigrations(
       client.release(!committed);
     }
   }
+}
+
+export async function verifyMigrationHistory(pool: Pool) {
+  const expected = await readMigrations(migrationDirectory);
+  const { rows } = await pool.query<AppliedMigration>(
+    'SELECT version, name, checksum FROM public.schema_migrations ORDER BY version',
+  );
+  if (
+    !expected.length ||
+    !expected.every((migration, i) => sameMigration(migration, rows[i]))
+  )
+    throw new Error(
+      'The production database is missing required verified migrations.',
+    );
 }

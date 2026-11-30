@@ -15,6 +15,7 @@ import { KnowledgeRetrievalRepository } from './knowledge-retrieval.repository.j
 import { KnowledgeRetrieval } from './knowledge-retrieval.service.js';
 import { initialEmbeddingProfile } from './knowledge.types.js';
 import { SpendJournal } from './spend-journal.js';
+import { PostgresSpendLedger } from './postgres-spend-ledger.js';
 
 export function composeChat(pool: Pool) {
   let config;
@@ -35,7 +36,10 @@ export function composeChat(pool: Pool) {
           singleOpenAiPost,
         ),
         responses: new OpenAiResponses(config.live.apiKey),
-        budget: new SpendJournal(config.live.ledgerPath, config),
+        budget:
+          config.live.ledger.driver === 'postgres'
+            ? new PostgresSpendLedger(pool, config)
+            : new SpendJournal(config.live.ledger.path, config),
       };
     }
   } catch {

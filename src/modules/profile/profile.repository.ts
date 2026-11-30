@@ -1,4 +1,5 @@
 import type { Pool, PoolClient } from 'pg';
+import { ManagedMedia } from '../../shared/managed-media.js';
 import { HttpError } from '../../shared/http-error.js';
 import { persistIdentity } from './profile.identity.js';
 import { notify } from '../community/community.shared.js';
@@ -69,7 +70,10 @@ export function unavailable(): never {
 }
 
 export class ProfileRepository {
-  constructor(private readonly pool: Pool) {}
+  constructor(
+    private readonly pool: Pool,
+    private readonly media = new ManagedMedia(pool),
+  ) {}
   async academics(id: string) {
     return (
       (
@@ -172,22 +176,44 @@ export class ProfileRepository {
     if (!result.rowCount) unavailable();
   }
   async avatar(id: string, viewer = id): Promise<Buffer | undefined> {
-    const result = await this.pool.query<{ content: Buffer }>(
-      `SELECT a.content FROM public.user_avatar a WHERE a.user_id=$1 AND public.community_member_visible($2,a.user_id)`,
+    const result = await this.pool.query<{
+      content: Buffer | null;
+      object_id: string | null;
+    }>(
+      `SELECT a.content,a.object_id FROM public.user_avatar a WHERE a.user_id=$1 AND public.community_member_visible($2,a.user_id)`,
       [id, viewer],
     );
-    return result.rows[0]?.content;
+    const row = result.rows[0];
+    if (!row?.object_id) return row?.content ?? undefined;
+    const bytes = await this.media.read(row.object_id, 'avatar', id);
+    const { rowCount } = await this.pool.query(
+      `
+      SELECT 1 FROM public.user_avatar a WHERE a.user_id=$1 AND a.object_id=$3
+      AND public.community_member_visible($2,a.user_id)`,
+      [id, viewer, row.object_id],
+    );
+    return rowCount ? bytes : undefined;
   }
   async setAvatar(id: string, bytes: Buffer | null) {
-    if (bytes)
-      await this.pool.query(
-        `INSERT INTO public.user_avatar(user_id,content) VALUES ($1,$2) ON CONFLICT (user_id) DO UPDATE SET content=EXCLUDED.content, version=gen_random_uuid(), updated_at=CURRENT_TIMESTAMP`,
-        [id, bytes],
-      );
-    else
+    if (!bytes) {
       await this.pool.query('DELETE FROM public.user_avatar WHERE user_id=$1', [
         id,
       ]);
+      return;
+    }
+    const object = this.media.writesToObjects
+      ? await this.media.stage('avatar', id, bytes, 'image/webp')
+      : null;
+    await this.transaction(async (db) => {
+      if (object) await this.media.attach(db, object, 'avatar', id);
+      await db.query(
+        `
+        INSERT INTO public.user_avatar(user_id,content,object_id) VALUES ($1,$2,$3)
+        ON CONFLICT (user_id) DO UPDATE SET content=EXCLUDED.content,
+          object_id=EXCLUDED.object_id,version=gen_random_uuid(),updated_at=CURRENT_TIMESTAMP`,
+        [id, object ? null : bytes, object],
+      );
+    });
   }
   async follow(viewer: string, target: string, following: boolean) {
     return this.transaction(async (client) => {

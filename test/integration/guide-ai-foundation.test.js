@@ -127,9 +127,9 @@ test('fresh and upgraded databases agree on checksums and starter data, and fail
   }));
   assert.deepEqual(
     expected.map(({ version }) => version),
-    Array.from({ length: 21 }, (_, i) => i + 1),
+    Array.from({ length: 23 }, (_, i) => i + 1),
   );
-  assert.equal((await runMigrations(fresh)).length, 21);
+  assert.equal((await runMigrations(fresh)).length, 23);
   assert.deepEqual(await ledger(fresh), expected);
   assert.deepEqual(await runMigrations(fresh), []);
 
@@ -144,7 +144,7 @@ test('fresh and upgraded databases agree on checksums and starter data, and fail
 
   for (const { name } of files.slice(17))
     await copyFile(new URL(name, canonical), new URL(name, copy));
-  await writeFile(new URL('0022_expected_failure.sql', copy), 'SELECT 1 / 0;');
+  await writeFile(new URL('0024_expected_failure.sql', copy), 'SELECT 1 / 0;');
   await assert.rejects(runMigrations(upgrade, copy), { code: '22012' });
   assert.deepEqual(await ledger(upgrade), oldLedger);
   assert.deepEqual(
@@ -154,7 +154,7 @@ test('fresh and upgraded databases agree on checksums and starter data, and fail
     ).rows,
     [{ guide: null, vector: false }],
   );
-  assert.equal((await runMigrations(upgrade)).length, 4);
+  assert.equal((await runMigrations(upgrade)).length, 6);
   assert.deepEqual(await ledger(upgrade), expected);
   assert.deepEqual(await runMigrations(upgrade), []);
   assert.equal(

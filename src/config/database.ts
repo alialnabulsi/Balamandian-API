@@ -1,4 +1,9 @@
+import { isIP } from 'node:net';
 import process from 'node:process';
+import { createSecureContext } from 'node:tls';
+
+const loopback = new Set(['127.0.0.1', '::1', 'localhost']);
+const dnsLabel = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i;
 
 function required(environment: NodeJS.ProcessEnv, name: string) {
   const value = environment[name];
@@ -30,12 +35,46 @@ function integer(
 export function readDatabaseConfig(
   environment: NodeJS.ProcessEnv = process.env,
 ) {
-  const host = environment.PGHOST ?? '127.0.0.1';
-  if (!['127.0.0.1', '::1', 'localhost'].includes(host)) {
+  const production = environment.NODE_ENV === 'production';
+  const host = production
+    ? required(environment, 'PGHOST')
+    : (environment.PGHOST ?? '127.0.0.1');
+  const local = loopback.has(host);
+  const mode = environment.DB_SSL_MODE ?? (local ? 'disable' : 'verify-full');
+  if (
+    (!local &&
+      (host.length > 253 ||
+        isIP(host) ||
+        !host.includes('.') ||
+        !host.split('.').every((label) => dnsLabel.test(label)))) ||
+    (mode !== 'disable' && mode !== 'verify-full') ||
+    ((production || !local) && mode !== 'verify-full') ||
+    (production && local)
+  ) {
     throw new Error(
-      'PGHOST must be a loopback address or localhost for local development.',
+      'Configure a PostgreSQL DNS host and verified TLS for remote connections.',
     );
   }
+  const ca = environment.DB_TLS_CA_PEM;
+  if (ca !== undefined) {
+    try {
+      if (mode !== 'verify-full' || !ca.includes('-----BEGIN CERTIFICATE-----'))
+        throw new Error();
+      createSecureContext({ ca });
+    } catch {
+      throw new Error(
+        'DB_TLS_CA_PEM must contain a valid CA certificate for verified TLS.',
+      );
+    }
+  }
+  const ssl =
+    mode === 'verify-full'
+      ? {
+          rejectUnauthorized: true,
+          minVersion: 'TLSv1.2' as const,
+          ...(ca === undefined ? {} : { ca }),
+        }
+      : false;
 
   const statementTimeout = integer(
     environment,
@@ -62,6 +101,8 @@ export function readDatabaseConfig(
     lock_timeout: 5000,
     idle_in_transaction_session_timeout: 10_000,
     application_name: 'balamandian-api',
-    ssl: false,
+    keepAlive: true,
+    keepAliveInitialDelayMillis: 30_000,
+    ssl,
   };
 }

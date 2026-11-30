@@ -74,7 +74,7 @@ test(
     t.diagnostic(
       `Verified empty isolated PostgreSQL 18 target ${target.database} at ${target.address}:${target.port}.`,
     );
-    assert.equal((await runMigrations(pool)).length, 21);
+    assert.equal((await runMigrations(pool)).length, 23);
     assert.equal(await seedGuideStarter(pool), 8);
 
     async function account() {

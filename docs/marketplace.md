@@ -326,16 +326,20 @@ budget. Reads do not consume it. A 429 includes `Retry-After` bounded to 1–900
 seconds and a safe marketplace-specific message. Counters reset on restart.
 **Shared rate limiting is required before multi-instance production.**
 
-## Images and deferred behavior
+## Images
 
-Database cover/post image URLs remain supported and may be null. Gallery image
-rows, when present, contain the schema-required HTTPS URL. The initial Flutter
-client supplies its own local placeholder when a URL is null; the backend does
-not manufacture a URL or insert dummy data. No Flutter changes are included.
+Cover, gallery and post images keep their existing HTTPS URL fields. Existing
+external URLs remain readable. Flutter uses its local placeholder when an
+optional URL is absent.
 
-Administration/CRUD, image uploads, object storage, comments, open-now computation,
-map-provider integration and any new SIS/email behavior are explicitly deferred.
-No migration or development-seed modification is required for this module.
+In R2 mode, an authorized Marketplace API response includes a five-minute
+signed API URL for a managed image. The image download checks the signature,
+current session and place/category or post visibility again. A valid expired
+link returns `410 MARKETPLACE_IMAGE_EXPIRED`; the authenticated
+`GET /media/:id/refresh` returns `{ "data": { "imageUrl": "…" } }` for a
+currently visible image. Flutter tries this once for an expired managed URL
+on the configured API origin. Managed image publishing uses the private
+operator command in the [deployment runbook](production-deployment.md).
 
 ## Verification and references
 

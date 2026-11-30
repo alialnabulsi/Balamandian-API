@@ -1,5 +1,7 @@
 {
-  "approvalStatus": "pending-explicit-publication-approval",
+  "approvalStatus": "approved-and-published",
+  "approvedOn": "2026-11-30",
+  "approvalScope": "Publish the sealed Phase 6B manifest to the Neon production database after source, integrity and recovery checks. Paid semantic indexing is approved for these published revisions.",
   "preparedOn": "2026-11-28",
   "manifest": "data/guide/phase6b/publication-manifest.json",
   "manifestSha256": "ef6df2afcb3121d8f64429281e64951d68b8071dea9a6d044319fcb0e2fe6b34",
@@ -364,8 +366,20 @@
     "en": 65,
     "ar": 22
   },
-  "databaseConnected": false,
-  "importExecuted": false,
-  "publicationExecuted": false,
-  "indexerExecuted": false
+  "publishedOn": "2026-11-30",
+  "databaseConnected": true,
+  "importExecuted": true,
+  "publicationExecuted": true,
+  "indexerExecuted": true,
+  "indexedOn": "2026-11-30",
+  "indexing": {
+    "readyArticles": 87,
+    "lexicalChunks": 348,
+    "semanticVectors": 348,
+    "embeddingModel": "text-embedding-3-small",
+    "embeddingRequests": 87,
+    "providerReportedInputTokens": 26917,
+    "costAtStandardRateUsd": 0.00053834,
+    "verifiedRetrievalCases": ["library-renewal", "arabic-calendar"]
+  }
 }

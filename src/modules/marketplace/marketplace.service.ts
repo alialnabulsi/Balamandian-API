@@ -1,4 +1,5 @@
 import { HttpError } from '../../shared/http-error.js';
+import type { MarketplaceMedia } from './marketplace.media.js';
 import type {
   MarketplacePersistence,
   Page,
@@ -32,28 +33,49 @@ export class MarketplaceService {
   constructor(
     private readonly repository: MarketplacePersistence,
     private readonly now: () => Date = () => new Date(),
+    readonly media?: MarketplaceMedia,
   ) {}
+
+  private imageLink(session?: string) {
+    const media = this.media;
+    return media && session
+      ? (id: string) => media.url(id, session)
+      : undefined;
+  }
 
   categories() {
     return this.repository.categories();
   }
 
-  async places(userId: string, query: PlaceQuery) {
-    return page(await this.repository.places(userId, query), {
-      page: query.page,
-      limit: query.limit,
-    });
+  async places(userId: string, query: PlaceQuery, session?: string) {
+    return page(
+      await this.repository.places(userId, query, this.imageLink(session)),
+      {
+        page: query.page,
+        limit: query.limit,
+      },
+    );
   }
 
-  async place(userId: string, placeId: string) {
-    return found(await this.repository.place(userId, placeId));
+  async place(userId: string, placeId: string, session?: string) {
+    return found(
+      await this.repository.place(userId, placeId, this.imageLink(session)),
+    );
   }
 
-  async posts(userId: string, query: PostQuery) {
-    return page(await this.repository.posts(userId, query, this.now()), {
-      page: query.page,
-      limit: query.limit,
-    });
+  async posts(userId: string, query: PostQuery, session?: string) {
+    return page(
+      await this.repository.posts(
+        userId,
+        query,
+        this.now(),
+        this.imageLink(session),
+      ),
+      {
+        page: query.page,
+        limit: query.limit,
+      },
+    );
   }
 
   async favorite(userId: string, placeId: string, value: boolean) {

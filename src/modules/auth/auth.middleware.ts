@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { isIP } from 'node:net';
 
 import type { RequestHandler } from 'express';
 
@@ -27,6 +28,33 @@ export function authenticatedSession(locals: Record<string, unknown>) {
   return locals.auth as AuthenticatedSession;
 }
 
+function ipSubject(address: string | undefined) {
+  if (!address) return 'unknown';
+  const candidate = address.replace(/%.+$/, '');
+  const family = isIP(candidate);
+  if (family === 4) return candidate;
+  if (family !== 6) return 'unknown';
+  const canonical = new URL(`http://[${candidate}]`).hostname.slice(1, -1);
+  // Treat IPv4-mapped IPv6 as IPv4. Group native IPv6 by /64.
+  if (canonical.startsWith('::ffff:')) {
+    const [high, low] = canonical
+      .slice(7)
+      .split(':')
+      .map((value) => parseInt(value, 16));
+    return [high! >> 8, high! & 255, low! >> 8, low! & 255].join('.');
+  }
+  const [prefix, suffix] = canonical.split('::');
+  const leading = prefix ? prefix.split(':') : [];
+  const trailing = suffix ? suffix.split(':') : [];
+  return [
+    ...leading,
+    ...Array<string>(8 - leading.length - trailing.length).fill('0'),
+    ...trailing,
+  ]
+    .slice(0, 4)
+    .join(':');
+}
+
 export class AuthRateLimiter {
   private readonly buckets = new Map<
     string,
@@ -49,7 +77,7 @@ export class AuthRateLimiter {
           if (bucket.expiresAt <= now) this.buckets.delete(key);
         }
       }
-      let subject = request.ip ?? request.socket.remoteAddress ?? 'unknown';
+      let subject = ipSubject(request.ip ?? request.socket.remoteAddress);
       if (byIdentifier) {
         const body: unknown = request.body;
         if (

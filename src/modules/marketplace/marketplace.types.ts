@@ -101,12 +101,27 @@ export interface Page<T> {
   };
 }
 
+export type MarketplaceImageLink = (objectId: string) => string;
+
 // Narrow persistence contract keeps the service independent of PostgreSQL and Express.
 export interface MarketplacePersistence {
   categories(): Promise<Category[]>;
-  places(userId: string, query: PlaceQuery): Promise<PageRows<PlaceSummary>>;
-  place(userId: string, placeId: string): Promise<PlaceDetail | undefined>;
-  posts(userId: string, query: PostQuery, now: Date): Promise<PageRows<Post>>;
+  places(
+    userId: string,
+    query: PlaceQuery,
+    link?: MarketplaceImageLink,
+  ): Promise<PageRows<PlaceSummary>>;
+  place(
+    userId: string,
+    placeId: string,
+    link?: MarketplaceImageLink,
+  ): Promise<PlaceDetail | undefined>;
+  posts(
+    userId: string,
+    query: PostQuery,
+    now: Date,
+    link?: MarketplaceImageLink,
+  ): Promise<PageRows<Post>>;
   favorite(
     userId: string,
     placeId: string,

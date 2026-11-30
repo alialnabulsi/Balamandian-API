@@ -6,6 +6,8 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { OpenAiResponses } from '../dist/integrations/openai/response-stream.js';
 import { readChatConfig } from '../dist/modules/ai-assistant/chat-config.js';
+import { ChatService } from '../dist/modules/ai-assistant/chat-service.js';
+import { spendingUnavailable } from '../dist/modules/ai-assistant/spend-budget.js';
 import {
   buildPrompt,
   canonicalAnswer,
@@ -46,6 +48,111 @@ test('private demo limits can include historical spend while live mode stays opt
   assert.throws(() =>
     readChatConfig({ AI_CUMULATIVE_SPEND_MICROUSD: '4000001' }),
   );
+});
+
+test('live spending storage explicitly selects PostgreSQL or the legacy file', () => {
+  const env = {
+    AI_LIVE_ENABLED: 'true',
+    OPENAI_API_KEY: 'fixture-key',
+  };
+  assert.deepEqual(
+    readChatConfig({ ...env, AI_SPEND_LEDGER_DRIVER: 'postgres' }).live.ledger,
+    { driver: 'postgres' },
+  );
+  const path = join(tmpdir(), 'ledger');
+  assert.deepEqual(
+    readChatConfig({ ...env, AI_SPEND_LEDGER_PATH: path }).live.ledger,
+    { driver: 'file', path },
+  );
+  assert.throws(() => readChatConfig(env), /absolute journal path/u);
+  assert.throws(() =>
+    readChatConfig({ ...env, AI_SPEND_LEDGER_DRIVER: 'other' }),
+  );
+  assert.throws(() =>
+    readChatConfig({
+      AI_LIVE_ENABLED: 'true',
+      AI_SPEND_LEDGER_DRIVER: 'postgres',
+    }),
+  );
+});
+
+test('provider dispatch waits for the spending reservation and fails closed on ledger errors', async () => {
+  const job = {
+    generationId: 'fixture-generation',
+    text: 'How do students register for courses?',
+    locale: 'en',
+    deadline: new Date(Date.now() + 10_000),
+  };
+  let dispatched = 0;
+  const receipts = [];
+  const db = {
+    async state() {
+      return { status: 'streaming', inTime: true, sessionValid: true };
+    },
+    async validateContext() {},
+    async reserveTokens() {},
+    async settleTokens() {},
+    async context() {
+      return [];
+    },
+    async finish(_job, body) {
+      return { body, citations: [] };
+    },
+    async fail() {
+      return 'failed';
+    },
+  };
+  const execute = (reserve) =>
+    new ChatService(
+      db,
+      readChatConfig({}),
+      (provider) => ({
+        async retrieve() {
+          await provider.embed(['fixture evidence request']).catch(() => {});
+          return { evidence: [] };
+        },
+      }),
+      {
+        budget: {
+          reserve,
+          async settle(_id, usage) {
+            receipts.push(usage);
+          },
+        },
+        embedding: {
+          async embedWithUsage() {
+            dispatched++;
+            return { tokens: 2, vectors: [[1]] };
+          },
+        },
+        responses: {},
+      },
+    ).execute(
+      job,
+      new globalThis.AbortController().signal,
+      async () => {},
+      async () => {},
+    );
+
+  const entered = Promise.withResolvers();
+  const commit = Promise.withResolvers();
+  const successful = execute(() => {
+    entered.resolve();
+    return commit.promise;
+  });
+  await entered.promise;
+  assert.equal(dispatched, 0);
+  commit.resolve();
+  assert.equal((await successful).event, 'done');
+  assert.equal(dispatched, 1);
+  assert.deepEqual(receipts, [{ input: 2, output: 0, cached: null }]);
+  const failed = await execute(async () => {
+    throw spendingUnavailable();
+  });
+  assert.equal(failed.event, 'error');
+  assert.equal(failed.data.code, 'AI_BUDGET_UNAVAILABLE');
+  assert.equal(dispatched, 1);
+  assert.equal(receipts.length, 1);
 });
 
 test('prompt separates untrusted evidence and history, preserves Arabic, and validates server citation labels', () => {

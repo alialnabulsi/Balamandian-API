@@ -155,7 +155,7 @@ test(
     t.diagnostic(
       `Verified isolated target ${identity.database} at ${identity.address}:${identity.port}; empty before migrations.`,
     );
-    assert.equal((await runMigrations(pool)).length, 21);
+    assert.equal((await runMigrations(pool)).length, 23);
 
     await t.test(
       'production drafts import only here and leave the eight starter publications effective',
@@ -668,7 +668,7 @@ test(
             'SELECT count(*)::int AS n FROM public.schema_migrations',
           )
         ).rows[0].n;
-        assert.equal(migrated, 21);
+        assert.equal(migrated, 23);
         const production = JSON.parse(
           await readFile('data/guide/production/manifest.json', 'utf8'),
         );

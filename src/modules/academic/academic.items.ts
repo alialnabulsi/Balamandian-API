@@ -161,73 +161,60 @@ export class AcademicItems {
   ) {
     validateDocument(name, mime, bytes);
     const hash = createHash('sha256').update(bytes).digest('hex');
-    let staged: string | null = null;
-    try {
-      return await transaction(this.pool, async (db) => {
-        const access = await lockThread(db, viewer, thread);
-        if (access.kind !== 'study') missing();
-        if (!permitted(access, access.send_policy))
-          restricted('This study room is read-only for you.');
-        const old = (
-          await db.query<{ matches: boolean }>(
-            `SELECT conversation_id=$2 AND author_id=$3 AND kind='resource' AND filename=$4
+    const check = async (db: PoolClient) => {
+      const access = await lockThread(db, viewer, thread);
+      if (access.kind !== 'study') missing();
+      if (!permitted(access, access.send_policy))
+        restricted('This study room is read-only for you.');
+      const old = (
+        await db.query<{ matches: boolean }>(
+          `SELECT conversation_id=$2 AND author_id=$3 AND kind='resource' AND filename=$4
           AND mime=$5 AND title=$6 AND body=$7 AND file_hash=$8 AND deleted_at IS NULL AS matches FROM public.academic_item WHERE id=$1`,
-            [id, thread, viewer, name, mime, title, description, hash],
-          )
-        ).rows[0];
-        if (old) {
-          if (old.matches) return { id };
-          invalid('That document identifier has already been used.');
-        }
-        const quota = await db.query(
-          `SELECT 1 FROM public.academic_item WHERE conversation_id=$1 AND kind='resource'
+          [id, thread, viewer, name, mime, title, description, hash],
+        )
+      ).rows[0];
+      if (old) {
+        if (old.matches) return true;
+        invalid('That document identifier has already been used.');
+      }
+      const quota = await db.query(
+        `SELECT 1 FROM public.academic_item WHERE conversation_id=$1 AND kind='resource'
           AND deleted_at IS NULL OFFSET 99 LIMIT 1`,
-          [thread],
-        );
-        if (quota.rowCount)
-          restricted('This room can keep up to 100 documents.');
-        const stored = await this.media.storeDocument(bytes, mime);
-        staged = stored.key;
-        await db.query(
-          `INSERT INTO public.academic_item(id,conversation_id,author_id,kind,title,body,filename,mime,file_size,file_data,file_key,file_hash)
+        [thread],
+      );
+      if (quota.rowCount) restricted('This room can keep up to 100 documents.');
+      return false;
+    };
+    const remote = this.media.writesDocumentsToObjects;
+    if (remote && (await transaction(this.pool, check))) return { id };
+    // A remote PUT holds no transaction or room lock. Recheck access and
+    // idempotency after it. The aged-key sweep handles ambiguous commits.
+    const stored = remote
+      ? await this.media.storeDocument(bytes, mime)
+      : { key: null, bytes };
+    return transaction(this.pool, async (db) => {
+      if (await check(db)) return { id };
+      await db.query(
+        `INSERT INTO public.academic_item(id,conversation_id,author_id,kind,title,body,filename,mime,file_size,file_data,file_key,file_hash)
           VALUES($1,$2,$3,'resource',$4,$5,$6,$7,$8,$9,$10,$11)`,
-          [
-            id,
-            thread,
-            viewer,
-            title,
-            description,
-            name,
-            mime,
-            bytes.length,
-            stored.bytes,
-            stored.key,
-            hash,
-          ],
-        );
-        await this.alert(db, viewer, thread, id, 'academic_resource');
-        await touchThread(db, thread, true);
-        return { id };
-      });
-    } catch (error) {
-      if (
-        staged &&
-        !(
-          await this.pool.query(
-            'SELECT 1 FROM public.academic_item WHERE file_key=$1',
-            [staged],
-          )
-        ).rowCount
-      )
-        await this.media
-          .removeDocument(staged)
-          .catch(() =>
-            console.error(
-              'Academic storage could not remove an uncommitted document.',
-            ),
-          );
-      throw error;
-    }
+        [
+          id,
+          thread,
+          viewer,
+          title,
+          description,
+          name,
+          mime,
+          bytes.length,
+          stored.bytes,
+          stored.key,
+          hash,
+        ],
+      );
+      await this.alert(db, viewer, thread, id, 'academic_resource');
+      await touchThread(db, thread, true);
+      return { id };
+    });
   }
 
   async download(viewer: string, thread: string, id: string) {

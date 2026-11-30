@@ -153,15 +153,9 @@ If any requirement conflicts with another, report the conflict before implementa
 
 Mohammad owns `feature/guide` in both repositories.
 
-
-
 Ali owns `feature/ai-assistant` in both repositories.
 
-
-
 Both development tracks originate from the same approved foundation commits on `dev`.
-
-
 
 Neither developer may independently redesign shared components or modify functionality owned by the other developer.
 
@@ -180,11 +174,7 @@ The following changes require coordination and approval:
 
 Migrations `0001`–`0021` are immutable. Additional migration numbers must be coordinated centrally, beginning with `0022`.
 
-
-
 Mohammad owns the Flutter Markdown dependency selection. Ali must coordinate with Mohammad before introducing or changing any shared Markdown rendering dependency.
-
-
 
 Preserve the reproducibility of the original eight-article foundation seed when expanding the production Guide dataset. Content updates must follow the approved revision lifecycle.
 
@@ -192,15 +182,9 @@ Preserve the reproducibility of the original eight-article foundation seed when 
 
 The Guide must function without the AI module or OpenAI availability.
 
-
-
 The AI Assistant must function against the seeded PostgreSQL knowledge base without requiring the Guide HTTP endpoints.
 
-
-
 Cross-feature actions must follow the agreed navigation contracts and remain conditional on the corresponding destination being available.
-
-
 
 Do not introduce temporary incompatible interfaces merely to bypass unfinished work on the other branch.
 
@@ -237,15 +221,9 @@ Explicitly state when no changes affect the other development track.
 
 Merge the completed Guide feature first, then synchronize and merge the AI Assistant feature.
 
-
-
 Validate the complete knowledge import, publication, indexing, retrieval, citation and navigation lifecycle.
 
-
-
 Neither feature is considered fully integrated until the shared acceptance requirements have been verified.
-
-
 
 Do not merge either feature into `main` without separate approval."
 

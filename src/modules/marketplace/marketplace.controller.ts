@@ -13,29 +13,35 @@ export class MarketplaceController {
   };
 
   places = async (request: Request, response: Response) => {
+    const session = authenticatedSession(response.locals);
     response.json({
       data: await this.service.places(
-        authenticatedSession(response.locals).user.id,
+        session.user.id,
         validators.places(request.query),
+        session.sessionId,
       ),
     });
   };
 
   place = async (request: Request, response: Response) => {
     validators.emptyQuery(request.query);
+    const session = authenticatedSession(response.locals);
     response.json({
       data: await this.service.place(
-        authenticatedSession(response.locals).user.id,
+        session.user.id,
         validators.placeId(request.params.placeId),
+        session.sessionId,
       ),
     });
   };
 
   posts = async (request: Request, response: Response) => {
+    const session = authenticatedSession(response.locals);
     response.json({
       data: await this.service.posts(
-        authenticatedSession(response.locals).user.id,
+        session.user.id,
         validators.posts(request.query),
+        session.sessionId,
       ),
     });
   };

@@ -115,9 +115,14 @@ export function createApp(
     scheduler?: SchedulerService;
   },
   knowledge?: { guide?: Router; ai?: Router },
+  operations?: {
+    trustProxy: false | 1;
+    ready: () => Promise<boolean>;
+  },
 ) {
   const app = express();
 
+  app.set('trust proxy', operations?.trustProxy ?? false);
   app.disable('x-powered-by');
   app.disable('etag');
   app.use((_request, response, next) => {
@@ -131,6 +136,13 @@ export function createApp(
   app.get('/health', (_request, response) => {
     response.json({ status: 'ok' });
   });
+  if (operations)
+    app.get('/ready', async (_request, response) => {
+      const ready = await operations.ready();
+      response.status(ready ? 200 : 503).json({
+        status: ready ? 'ok' : 'unavailable',
+      });
+    });
 
   if (tools?.tasks)
     app.use('/api/v1/tasks', createTaskRouter(tools.tasks, authService));

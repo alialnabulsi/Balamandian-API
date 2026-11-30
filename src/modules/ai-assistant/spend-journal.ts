@@ -8,55 +8,28 @@ import {
   writeSync,
 } from 'node:fs';
 import { HttpError } from '../../shared/http-error.js';
-import type { ChatConfig } from './chat-config.js';
-
-export interface Meter {
-  input: number;
-  output: number;
-}
-export interface Rates {
-  input: number;
-  output: number;
-}
+import {
+  cost,
+  enforceSpendLimits,
+  meter,
+  record,
+  spendingUnavailable as invalid,
+  type Meter,
+  type Rates,
+  type SpendBudget,
+  type SpendLimits,
+} from './spend-budget.js';
 interface Reservation extends Meter {
   id: string;
   day: string;
   rates: Rates;
 }
-type Limits = Pick<
-  ChatConfig,
-  | 'dailyCost'
-  | 'cumulativeCost'
-  | 'maxCalls'
-  | 'maxTotalInput'
-  | 'maxTotalOutput'
->;
-
-const natural = (value: unknown): value is number =>
-  typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
-function record(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-function meter(value: unknown): value is Meter {
-  return record(value) && natural(value.input) && natural(value.output);
-}
-function cost(value: Meter, rates: Rates) {
-  return value.input * rates.input + value.output * rates.output;
-}
-function invalid() {
-  return new HttpError(
-    503,
-    'AI_BUDGET_UNAVAILABLE',
-    'The assistant spending guard is unavailable.',
-  );
-}
-
 // Single-host append journal. Incomplete writes or a leftover lock fail closed.
 // Only the API service identity should have access to the file and directory.
-export class SpendJournal {
+export class SpendJournal implements SpendBudget {
   constructor(
     private readonly path: string,
-    private readonly limits: Limits,
+    private readonly limits: SpendLimits,
   ) {}
 
   reserve(id: string, amount: Meter, rates: Rates) {
@@ -64,32 +37,24 @@ export class SpendJournal {
       if (reservations.has(id) || !meter(amount) || !meter(rates))
         throw invalid();
       const day = new Date().toISOString().slice(0, 10);
-      let daily = 0,
-        cumulative = 0,
-        input = 0,
-        output = 0;
+      let daily = 0n,
+        cumulative = 0n,
+        input = 0n,
+        output = 0n;
       for (const item of reservations.values()) {
         const accounted = settlements.get(item.id) ?? item;
         const cents = cost(accounted, item.rates);
         cumulative += cents;
-        input += accounted.input;
-        output += accounted.output;
+        input += BigInt(accounted.input);
+        output += BigInt(accounted.output);
         if (item.day === day) daily += cents;
       }
-      const next = cost(amount, rates);
-      if (
-        daily + next > this.limits.dailyCost ||
-        cumulative + next > this.limits.cumulativeCost ||
-        reservations.size >= this.limits.maxCalls ||
-        input + amount.input > this.limits.maxTotalInput ||
-        output + amount.output > this.limits.maxTotalOutput
-      )
-        throw new HttpError(
-          429,
-          'RATE_LIMITED',
-          'The assistant spending limit has been reached.',
-          60,
-        );
+      enforceSpendLimits(
+        this.limits,
+        { daily, cumulative, input, output, calls: BigInt(reservations.size) },
+        amount,
+        rates,
+      );
       return { type: 'reserve', id, day, ...amount, rates };
     });
   }

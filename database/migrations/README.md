@@ -76,6 +76,16 @@ pgvector binaries before running the migration batch. See the
 [Guide and AI contract](../../docs/guide-ai-contract.md) for Windows setup,
 backup verification and the explicit starter seed.
 
+`0022_managed_media.sql` is prepared for final approval. It adds optional
+private object references and a lifecycle ledger for profile avatars, Notes,
+Lost & Found and Marketplace. Existing inline payloads and HTTPS URLs satisfy
+the new constraints. The migration does not rewrite rows or move files.
+
+`0023_ai_spend_ledger.sql` is prepared for approval. It adds one application-wide
+ledger for AI provider call reservations and settlements. Ledger rows are
+independent of account and conversation deletion. Apply updated runtime grants
+after approval and before selecting the PostgreSQL driver.
+
 ## Original Tools development database transition
 
 Accepted migrations 0001?0011 are unchanged. Tools use 0012?0017. Before an

@@ -20,7 +20,7 @@ import {
 } from './chat-prompt.js';
 import type { ChatRepository, GenerationView, Job } from './chat-repository.js';
 import type { KnowledgeRetrieval } from './knowledge-retrieval.service.js';
-import type { Meter, Rates, SpendJournal } from './spend-journal.js';
+import type { Meter, Rates, SpendBudget } from './spend-budget.js';
 
 export interface ChatProviders {
   embedding: {
@@ -30,7 +30,7 @@ export interface ChatProviders {
     ): Promise<{ vectors: number[][]; tokens: number | null }>;
   };
   responses: GenerationProvider;
-  budget: Pick<SpendJournal, 'reserve' | 'settle'>;
+  budget: SpendBudget;
 }
 
 interface Answer {
@@ -345,10 +345,12 @@ export class ChatService {
       requestId: string | null = null;
     let journaled = false,
       dispatched = false;
+    let settlementProof: string | undefined;
     const id = `${job.generationId}:${kind}`;
     try {
       signal.throwIfAborted();
-      providers.budget.reserve(id, bound, rates);
+      const proof = await providers.budget.reserve(id, bound, rates);
+      if (typeof proof === 'string') settlementProof = proof;
       journaled = true;
       await this.check(job);
       signal.throwIfAborted();
@@ -368,7 +370,11 @@ export class ChatService {
     } finally {
       try {
         if (journaled && (!dispatched || usage))
-          providers.budget.settle(id, usage ?? { input: 0, output: 0 });
+          await providers.budget.settle(
+            id,
+            usage ?? { input: 0, output: 0 },
+            settlementProof,
+          );
       } finally {
         const used = usage
           ? usage.input + usage.output

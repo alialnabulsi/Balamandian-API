@@ -60,7 +60,7 @@ test(
     });
     assert.equal(
       (await runMigrations(pool)).at(-1),
-      '0021_ai_knowledge_index.sql',
+      '0023_ai_spend_ledger.sql',
     );
     assert.deepEqual(await runMigrations(pool), []);
     const sis = {

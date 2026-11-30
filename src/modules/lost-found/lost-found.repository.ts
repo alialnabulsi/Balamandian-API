@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { Pool, PoolClient } from 'pg';
+import { ManagedMedia } from '../../shared/managed-media.js';
 import * as v from '../../shared/tool-validation.js';
 import type { normalizePrivateUpload } from '../../shared/private-upload.js';
 import type { Submission } from './lost-found.validators.js';
@@ -19,8 +20,14 @@ interface Upload {
   mediaType: string;
   size: number;
 }
+const uploads = `u.id,u.filename,u.media_type AS "mediaType",
+  COALESCE(o.size_bytes,octet_length(u.bytes)) AS size
+  FROM public.lost_found_upload u LEFT JOIN public.media_object o ON o.id=u.object_id`;
 export class LostFoundRepository {
-  constructor(private readonly pool: Pool) {}
+  constructor(
+    private readonly pool: Pool,
+    private readonly media = new ManagedMedia(pool),
+  ) {}
   private async tx<T>(owner: string, run: (c: PoolClient) => Promise<T>) {
     const c = await this.pool.connect();
     try {
@@ -57,13 +64,13 @@ export class LostFoundRepository {
       )
     ).rows[0];
     if (!r) v.missing();
-    const uploads = (
+    const attachments = (
       await this.pool.query<Upload>(
-        `SELECT id,filename,media_type AS "mediaType",octet_length(bytes) AS size FROM public.lost_found_upload WHERE user_id=$1 AND report_id=$2 ORDER BY created_at,id`,
+        `SELECT ${uploads} WHERE u.user_id=$1 AND u.report_id=$2 ORDER BY u.created_at,u.id`,
         [owner, id],
       )
     ).rows;
-    return { ...r, uploads };
+    return { ...r, uploads: attachments };
   }
   async submit(owner: string, input: Submission) {
     return this.tx(owner, async (c) => {
@@ -159,10 +166,10 @@ export class LostFoundRepository {
     owner: string,
     file: Awaited<ReturnType<typeof normalizePrivateUpload>>,
   ) {
-    return this.tx(owner, async (c) => {
+    const check = async (c: PoolClient) => {
       const old = (
         await c.query<Upload & { content_hash: string }>(
-          `SELECT id,filename,media_type AS "mediaType",octet_length(bytes) AS size,content_hash FROM public.lost_found_upload WHERE user_id=$1 AND upload_key=$2`,
+          `SELECT u.content_hash,${uploads} WHERE u.user_id=$1 AND u.upload_key=$2`,
           [owner, file.key],
         )
       ).rows[0];
@@ -184,16 +191,32 @@ export class LostFoundRepository {
         ) >= 20
       )
         v.invalid('Remove unused uploads before adding more.');
+      return undefined;
+    };
+    if (this.media.writesToObjects) {
+      const old = await this.tx(owner, check);
+      if (old) return old;
+    }
+    const object = this.media.writesToObjects
+      ? await this.media.stage('lost_found', owner, file.bytes, file.mediaType)
+      : null;
+    return this.tx(owner, async (c) => {
+      const old = await check(c);
+      if (old) return old;
+      if (object) await this.media.attach(c, object, 'lost_found', owner);
       return (
         await c.query<Upload>(
-          `INSERT INTO public.lost_found_upload(user_id,upload_key,content_hash,filename,media_type,bytes) VALUES ($1,$2,$3,$4,$5,$6) RETURNING id,filename,media_type AS "mediaType",octet_length(bytes) AS size`,
+          `INSERT INTO public.lost_found_upload(user_id,upload_key,content_hash,filename,media_type,bytes,object_id)
+          VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING id,filename,media_type AS "mediaType",$8::integer AS size`,
           [
             owner,
             file.key,
             file.hash,
             file.filename,
             file.mediaType,
-            file.bytes,
+            object ? null : file.bytes,
+            object,
+            file.bytes.length,
           ],
         )
       ).rows[0]!;
@@ -202,16 +225,26 @@ export class LostFoundRepository {
   async download(owner: string, id: string) {
     const r = (
       await this.pool.query<{
-        bytes: Buffer;
+        bytes: Buffer | null;
+        object_id: string | null;
         filename: string;
         mediaType: string;
       }>(
-        `SELECT bytes,filename,media_type AS "mediaType" FROM public.lost_found_upload WHERE user_id=$1 AND id=$2`,
+        `SELECT bytes,object_id,filename,media_type AS "mediaType" FROM public.lost_found_upload WHERE user_id=$1 AND id=$2`,
         [owner, id],
       )
     ).rows[0];
-    if (!r) v.missing();
-    return r;
+    if (!r) return v.missing();
+    if (r.bytes)
+      return { bytes: r.bytes, filename: r.filename, mediaType: r.mediaType };
+    if (!r.object_id) return v.missing();
+    const bytes = await this.media.read(r.object_id, 'lost_found', owner);
+    const { rowCount } = await this.pool.query(
+      'SELECT 1 FROM public.lost_found_upload WHERE user_id=$1 AND id=$2 AND object_id=$3',
+      [owner, id, r.object_id],
+    );
+    if (!rowCount) return v.missing();
+    return { bytes, filename: r.filename, mediaType: r.mediaType };
   }
   async discard(owner: string, id: string) {
     if (
