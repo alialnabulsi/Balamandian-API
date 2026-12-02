@@ -86,6 +86,11 @@ ledger for AI provider call reservations and settlements. Ledger rows are
 independent of account and conversation deletion. Apply updated runtime grants
 after approval and before selecting the PostgreSQL driver.
 
+`0025_demo_reservations.sql` adds the empty synthetic-account pool and
+reservation history. Apply the updated runtime grants after the migration.
+See [expo demo reservations](../../docs/demo-reservations.md) for deployment
+and provisioning.
+
 ## Original Tools development database transition
 
 Accepted migrations 0001?0011 are unchanged. Tools use 0012?0017. Before an

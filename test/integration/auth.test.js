@@ -92,6 +92,7 @@ test('authentication integration using mocked SIS/email and a new isolated Postg
     '0022_managed_media.sql',
     '0023_ai_spend_ledger.sql',
     '0024_campus_social.sql',
+    '0025_demo_reservations.sql',
   ]);
   assert.deepEqual(await runMigrations(pool), []);
   assert.equal(

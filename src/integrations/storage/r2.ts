@@ -3,10 +3,13 @@ import {
   DeleteObjectCommand,
   GetObjectCommand,
   HeadBucketCommand,
+  HeadObjectCommand,
   ListObjectsV2Command,
   PutObjectCommand,
   S3Client,
+  S3ServiceException,
 } from '@aws-sdk/client-s3';
+import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 
 export const maxObjectBytes = 8_000_000;
 
@@ -63,7 +66,7 @@ type R2Config = NonNullable<ReturnType<typeof readMediaConfig>['r2']>;
 export class R2Storage implements ObjectStorage {
   constructor(
     private readonly config: R2Config,
-    private readonly client: Pick<S3Client, 'send' | 'destroy'> = new S3Client({
+    private readonly client = new S3Client({
       endpoint: `https://${config.accountId}.r2.cloudflarestorage.com`,
       region: 'auto',
       forcePathStyle: true,
@@ -140,6 +143,31 @@ export class R2Storage implements ObjectStorage {
     await this.client.send(
       new DeleteObjectCommand({ Bucket: this.config.bucket, Key: key }),
       { abortSignal: AbortSignal.timeout(10_000) },
+    );
+  }
+
+  async hasDownloadObject(key: string) {
+    try {
+      const result = await this.client.send(
+        new HeadObjectCommand({ Bucket: this.config.bucket, Key: key }),
+        { abortSignal: AbortSignal.timeout(3500) },
+      );
+      return (result.ContentLength ?? 0) > 0;
+    } catch (error) {
+      if (
+        error instanceof S3ServiceException &&
+        error.$metadata.httpStatusCode === 404
+      )
+        return false;
+      throw error;
+    }
+  }
+
+  signDownload(key: string, expiresIn: number) {
+    return getSignedUrl(
+      this.client,
+      new GetObjectCommand({ Bucket: this.config.bucket, Key: key }),
+      { expiresIn },
     );
   }
 

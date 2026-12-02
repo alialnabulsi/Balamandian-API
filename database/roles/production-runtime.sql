@@ -22,6 +22,7 @@ TO balamandian_runtime;
 GRANT SELECT ON TABLE
   public.schema_migrations, public.media_object, public.media_object_reference,
   public.app_user, public.app_session, public.pending_registration,
+  public.demo_account, public.demo_reservation,
   public.user_profile, public.user_avatar, public.user_follow,
   public.marketplace_category, public.marketplace_place,
   public.marketplace_place_image, public.marketplace_opening_hour,
@@ -79,6 +80,10 @@ GRANT INSERT, UPDATE, DELETE ON TABLE
 TO balamandian_runtime;
 
 GRANT UPDATE (revision) ON public.community_visibility_revision TO balamandian_runtime;
+GRANT UPDATE (queue_position) ON public.demo_account TO balamandian_runtime;
+GRANT INSERT (user_id, visitor_hash, reserved_at, expires_at),
+  UPDATE (released_at, used_at) ON public.demo_reservation TO balamandian_runtime;
+GRANT USAGE ON SEQUENCE public.demo_queue_position_seq TO balamandian_runtime;
 -- PostgreSQL requires one UPDATE-able column for SELECT FOR UPDATE / FOR SHARE.
 GRANT UPDATE (updated_at) ON public.app_user TO balamandian_runtime;
 GRANT UPDATE (name) ON public.marketplace_place, public.marketplace_category, public.academic_course TO balamandian_runtime;

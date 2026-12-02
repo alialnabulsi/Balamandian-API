@@ -61,7 +61,10 @@ export class AuthRateLimiter {
     { count: number; expiresAt: number }
   >();
 
-  constructor(private readonly now: () => number = Date.now) {}
+  constructor(
+    private readonly now: () => number = Date.now,
+    private readonly message = 'Too many authentication requests. Try again later.',
+  ) {}
 
   middleware(
     scope: string,
@@ -95,12 +98,7 @@ export class AuthRateLimiter {
       let bucket = this.buckets.get(key);
       if (!bucket || bucket.expiresAt <= now) {
         if (!bucket && this.buckets.size >= 10_000) {
-          throw new HttpError(
-            429,
-            'RATE_LIMITED',
-            'Too many authentication requests. Try again later.',
-            60,
-          );
+          throw new HttpError(429, 'RATE_LIMITED', this.message, 60);
         }
         bucket = { count: 0, expiresAt: now + windowMs };
         this.buckets.set(key, bucket);
@@ -109,7 +107,7 @@ export class AuthRateLimiter {
         throw new HttpError(
           429,
           'RATE_LIMITED',
-          'Too many authentication requests. Try again later.',
+          this.message,
           Math.ceil((bucket.expiresAt - now) / 1000),
         );
       }

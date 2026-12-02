@@ -222,7 +222,7 @@ export class AuthService {
       // Identity is matched only by canonical SIS id. Email changes are never linked automatically.
       await tx.saveIdentity(user.id, identity);
       const session = this.newSession(this.now());
-      await tx.createSession(user.id, session.stored);
+      await tx.createLoginSession(user.id, session.stored);
       return this.authResponse(user, session);
     });
   }

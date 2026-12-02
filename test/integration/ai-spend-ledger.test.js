@@ -57,7 +57,10 @@ test(
       ),
       unavailable,
     );
-    assert.equal((await runMigrations(owner)).at(-1), '0024_campus_social.sql');
+    assert.equal(
+      (await runMigrations(owner)).at(-1),
+      '0025_demo_reservations.sql',
+    );
     await verifyMigrationHistory(owner);
     assert.deepEqual(await runMigrations(owner), []);
     await owner.query(

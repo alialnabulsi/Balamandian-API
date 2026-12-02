@@ -1,4 +1,5 @@
 import type { Pool, PoolClient } from 'pg';
+import { consumeDemoLogin } from '../demo/demo.repository.js';
 import { persistIdentity } from '../profile/profile.identity.js';
 
 import type {
@@ -20,7 +21,10 @@ const pendingColumns = `id, sis_user_id AS "sisUserId", institutional_email AS "
   identity_snapshot AS "identitySnapshot"`;
 
 export class AuthTransaction {
-  constructor(private readonly client: PoolClient) {}
+  constructor(
+    private readonly client: PoolClient,
+    private readonly demoEnabled: boolean,
+  ) {}
 
   async findUser(sisUserId: string) {
     const result = await this.client.query<AppUser>(
@@ -96,13 +100,21 @@ export class AuthTransaction {
     );
   }
 
+  async createLoginSession(userId: string, session: NewSession) {
+    await consumeDemoLogin(this.client, userId, this.demoEnabled);
+    await this.createSession(userId, session);
+  }
+
   async saveIdentity(userId: string, identity: SisIdentity) {
     await persistIdentity(this.client, userId, identity);
   }
 }
 
 export class AuthRepository {
-  constructor(private readonly pool: Pool) {}
+  constructor(
+    private readonly pool: Pool,
+    private readonly demoEnabled = false,
+  ) {}
 
   async withIdentity<T>(
     sisUserId: string,
@@ -118,7 +130,9 @@ export class AuthRepository {
         'SELECT pg_advisory_xact_lock(hashtextextended($1, 18022027))',
         [sisUserId],
       );
-      const result = await operation(new AuthTransaction(client));
+      const result = await operation(
+        new AuthTransaction(client, this.demoEnabled),
+      );
       await client.query('COMMIT');
       committed = true;
       return result;
@@ -166,8 +180,9 @@ export class AuthRepository {
         s.id AS "sessionId", s.expires_at AS "expiresAt"
        FROM public.app_session s JOIN public.app_user u ON u.id = s.user_id
        WHERE s.token_hash = $1 AND s.revoked_at IS NULL AND s.expires_at > $2
-         AND u.status = 'active' AND u.email_verified_at IS NOT NULL`,
-      [tokenHash, now],
+         AND u.status = 'active' AND u.email_verified_at IS NOT NULL
+         AND ($3 OR NOT EXISTS (SELECT 1 FROM public.demo_account d WHERE d.user_id = u.id))`,
+      [tokenHash, now, this.demoEnabled],
     );
     const row = result.rows[0];
     if (!row) return undefined;

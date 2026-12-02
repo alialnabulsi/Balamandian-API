@@ -62,7 +62,10 @@ test('Calendar privacy, dates and reminder persistence in isolated PostgreSQL', 
     (await pool.query('SELECT current_database() AS name')).rows[0].name,
     database,
   );
-  assert.equal((await runMigrations(pool)).at(-1), '0024_campus_social.sql');
+  assert.equal(
+    (await runMigrations(pool)).at(-1),
+    '0025_demo_reservations.sql',
+  );
   assert.deepEqual(await runMigrations(pool), []);
   async function account(label, roles) {
     const id = (

@@ -12,8 +12,10 @@ import process from 'node:process';
 import { createApp } from './app.js';
 import { readAuthConfig } from './config/auth.js';
 import { readDatabaseConfig } from './config/database.js';
+import { readDemoConfig } from './config/demo.js';
 import { readServerConfig } from './config/server.js';
 import { createAuthDependencies } from './modules/auth/auth.composition.js';
+import { createDemoDependencies } from './modules/demo/demo.composition.js';
 import { createMarketplaceDependencies } from './modules/marketplace/marketplace.composition.js';
 import { createTaskDependencies } from './modules/tasks/tasks.composition.js';
 import { createNotesDependencies } from './modules/notes/notes.composition.js';
@@ -52,6 +54,7 @@ async function startServer() {
   const { host, port, production, trustProxy } = readServerConfig();
   const authConfig = readAuthConfig();
   const databaseConfig = readDatabaseConfig();
+  const demoConfig = readDemoConfig();
   const mediaConfig = readMediaConfig();
   const marketplaceConfig = mediaConfig.r2
     ? readMarketplaceMediaConfig(process.env)
@@ -60,7 +63,8 @@ async function startServer() {
   const objects = mediaConfig.r2 ? new R2Storage(mediaConfig.r2) : undefined;
   const pool = createDatabasePool(databaseConfig);
   const sisAcademics = new SisAcademicsAdapter(new SisAdapter(authConfig));
-  const auth = createAuthDependencies(pool, authConfig);
+  const auth = createAuthDependencies(pool, authConfig, demoConfig.enabled);
+  const demo = createDemoDependencies(pool, demoConfig, objects);
   const managedMedia = new ManagedMedia(
     pool,
     objects,
@@ -136,6 +140,7 @@ async function startServer() {
         ai: ai.router,
       },
       { trustProxy, ready: databaseReadiness(pool, () => serving) },
+      demo,
     ),
   );
   let shutdownPromise: Promise<void> | undefined;
