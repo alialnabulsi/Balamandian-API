@@ -12,8 +12,10 @@ import process from 'node:process';
 import { createApp } from './app.js';
 import { readAuthConfig } from './config/auth.js';
 import { readDatabaseConfig } from './config/database.js';
+import { readDemoConfig } from './config/demo.js';
 import { readServerConfig } from './config/server.js';
 import { createAuthDependencies } from './modules/auth/auth.composition.js';
+import { createDemoDependencies } from './modules/demo/demo.composition.js';
 import { createMarketplaceDependencies } from './modules/marketplace/marketplace.composition.js';
 import { createTaskDependencies } from './modules/tasks/tasks.composition.js';
 import { createNotesDependencies } from './modules/notes/notes.composition.js';
@@ -46,11 +48,13 @@ import { CallingRepository } from './modules/calling/calling.repository.js';
 import { callingIce } from './modules/calling/calling.routes.js';
 import { createGuideDependencies } from './modules/guide/guide.composition.js';
 import { composeChat } from './modules/ai-assistant/chat-composition.js';
+import { CampusSocialRepository } from './modules/campus-social/campus-social.repository.js';
 
 async function startServer() {
   const { host, port, production, trustProxy } = readServerConfig();
   const authConfig = readAuthConfig();
   const databaseConfig = readDatabaseConfig();
+  const demoConfig = readDemoConfig();
   const mediaConfig = readMediaConfig();
   const marketplaceConfig = mediaConfig.r2
     ? readMarketplaceMediaConfig(process.env)
@@ -59,7 +63,8 @@ async function startServer() {
   const objects = mediaConfig.r2 ? new R2Storage(mediaConfig.r2) : undefined;
   const pool = createDatabasePool(databaseConfig);
   const sisAcademics = new SisAcademicsAdapter(new SisAdapter(authConfig));
-  const auth = createAuthDependencies(pool, authConfig);
+  const auth = createAuthDependencies(pool, authConfig, demoConfig.enabled);
+  const demo = createDemoDependencies(pool, demoConfig, objects);
   const managedMedia = new ManagedMedia(
     pool,
     objects,
@@ -81,6 +86,7 @@ async function startServer() {
   const notes = createNotesDependencies(pool, profile.service, managedMedia);
   const media = new CommunityMedia(pool, objects, mediaConfig.driver === 'r2');
   const calls = new CallingRepository(pool);
+  const campus = new CampusSocialRepository(pool);
   const academics = new AcademicItems(pool, media);
   const listenerPool = createDatabasePool({ ...databaseConfig, max: 1 });
   const notifications = new CommunityNotifications(pool, listenerPool);
@@ -108,6 +114,7 @@ async function startServer() {
         signals: notifications,
         academic: { spaces: new AcademicSpaces(pool), items: academics },
         calling: { repository: calls, ice },
+        campus,
       },
       {
         tasks: tasks.service,
@@ -133,6 +140,7 @@ async function startServer() {
         ai: ai.router,
       },
       { trustProxy, ready: databaseReadiness(pool, () => serving) },
+      demo,
     ),
   );
   let shutdownPromise: Promise<void> | undefined;
@@ -260,6 +268,11 @@ async function startServer() {
         );
       }
       schedule(() => calls.maintain(), 5000, 'Call maintenance will retry.');
+      schedule(
+        () => campus.prune(),
+        60_000,
+        'Campus sharing cleanup will retry.',
+      );
       server.listen(port, host);
     }
   } catch {

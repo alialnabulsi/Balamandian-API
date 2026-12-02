@@ -1,0 +1,21 @@
+# Campus location and messaging
+
+Migration `0024_campus_social.sql` adds `campus_location_share`, one current row per account, and optional `chat_message.campus` metadata. The mobile geography remains in the application catalog. The server allowlist in `src/modules/campus-social/campus-catalog.ts` is generated from the 56 destination IDs, names and categories in `assets/maps/campus/destinations.geojson`. A place is shareable as a current area when its destination ID has a non-restricted approach in `entrances.geojson`. Sync that allowlist with any future mobile catalog release.
+
+Apply the migration with the migration owner, then apply `database/roles/production-runtime.sql` from the same release. The runtime role needs SELECT, INSERT, UPDATE and DELETE on `campus_location_share`. Messaging inbox and history queries also require the new `chat_message.campus` column. Run the updated backend only after those database steps complete.
+
+All routes require existing bearer sessions and use the normal success and error envelopes. Campus responses use `Cache-Control: no-store`.
+
+| Path under `/api/v1/messaging`                      | Operation                                                                                                                                                                                    |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /campus`                                       | Owner’s current consent and visible current members with their public identities, place ID, update time and visibility deadline.                                                             |
+| `GET /campus/audience?q=`                           | Search active inbound followers and identify mutual followers.                                                                                                                               |
+| `PUT /campus/sharing`                               | Explicitly set `audience` (`mutual`, `approved`, `selected`), `recipients`, and `minutes` (`15`, `60`, `480`). Creates a new lease.                                                          |
+| `PATCH /campus/sharing/:lease`                      | Replace the current area with an allowlisted `placeId`, or pass `null` to clear it.                                                                                                          |
+| `DELETE /campus/sharing`                            | Remove the current lease and area immediately.                                                                                                                                               |
+| `PUT /conversations/:id/messages/:message`          | Add optional `campus: {kind,placeId,time}`. `kind` is `place` or `meetup`. A meetup may include a UTC timestamp and up to 240 characters in `text`. Existing message UUID retry rules apply. |
+| `PATCH /conversations/:id/messages/:message/meetup` | Set `action` to `accepted`, `declined` or `canceled`. The recipient answers and the sender cancels.                                                                                          |
+
+The backend checks current approved follow edges, bilateral blocks and account status on every location read. Approved followers are individually selected inbound followers. Selected friends are individually selected mutual followers. The `mutual` audience applies to current mutual followers only after explicit activation. Locations disappear after 90 seconds without updates or when the lease ends, whichever comes first. A periodic task removes expired leases and clears stale areas. An old lease cannot publish after a replacement or stop. The server validates the public place ID and does not independently attest physical presence.
+
+Place cards respect existing conversation visibility, membership, send policy and request rules. Meetups require an accepted direct conversation with a mutual follower. Responses serialize with conversation membership changes. An account can send up to 10 invitations per hour and have one outstanding sent invitation per conversation. Campus messages share public destinations only.

@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { Buffer } from 'node:buffer';
 import { Readable } from 'node:stream';
 import test from 'node:test';
+import { URL } from 'node:url';
+import { S3ServiceException } from '@aws-sdk/client-s3';
 import sharp from 'sharp';
 import { createApp } from '../dist/app.js';
 import { R2Storage, readMediaConfig } from '../dist/integrations/storage/r2.js';
@@ -91,6 +93,40 @@ test('private S3 adapter probes the bucket, reads bounded bytes and never reques
   );
   assert.equal(commands[1][1].ContentType, 'image/webp');
   assert.equal(commands[1][1].ContentLength, bytes.length);
+});
+
+test('private APK downloads are presigned without requesting the bytes from R2', async () => {
+  const key = 'demo/expo-v1.apk';
+  const config = readMediaConfig(credentials).r2;
+  const storage = new R2Storage(config);
+  try {
+    const url = new URL(await storage.signDownload(key, 30));
+    assert.equal(url.protocol, 'https:');
+    assert.equal(
+      url.hostname,
+      `${credentials.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
+    );
+    assert.equal(url.pathname, `/${credentials.R2_BUCKET}/${key}`);
+    assert.equal(url.searchParams.get('X-Amz-Expires'), '30');
+    assert.match(url.searchParams.get('X-Amz-Signature'), /^[a-f0-9]{64}$/u);
+    assert.ok(!url.href.includes(credentials.R2_SECRET_ACCESS_KEY));
+  } finally {
+    storage.close();
+  }
+
+  const missing = new R2Storage(config, {
+    async send(command, options) {
+      assert.equal(command.constructor.name, 'HeadObjectCommand');
+      assert.equal(command.input.Key, key);
+      assert.ok(options.abortSignal);
+      throw new S3ServiceException({
+        name: 'NotFound',
+        $fault: 'client',
+        $metadata: { httpStatusCode: 404 },
+      });
+    },
+  });
+  assert.equal(await missing.hasDownloadObject(key), false);
 });
 
 test('media HTTP authorization rejects inaccessible reads before or after fetching private bytes', async (t) => {

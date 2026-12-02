@@ -22,6 +22,7 @@ TO balamandian_runtime;
 GRANT SELECT ON TABLE
   public.schema_migrations, public.media_object, public.media_object_reference,
   public.app_user, public.app_session, public.pending_registration,
+  public.demo_account, public.demo_reservation,
   public.user_profile, public.user_avatar, public.user_follow,
   public.marketplace_category, public.marketplace_place,
   public.marketplace_place_image, public.marketplace_opening_hour,
@@ -32,7 +33,7 @@ GRANT SELECT ON TABLE
   public.community_preferences, public.community_notification,
   public.community_notification_event, public.community_report,
   public.community_saved, public.community_visibility_revision,
-  public.chat_conversation, public.chat_member, public.chat_message,
+  public.chat_conversation, public.chat_member, public.chat_message, public.campus_location_share,
   public.chat_message_hidden, public.chat_preferences, public.chat_reaction, public.chat_receipt,
   public.academic_department, public.academic_course, public.academic_course_department,
   public.academic_item, public.academic_reminder,
@@ -75,10 +76,14 @@ GRANT INSERT, UPDATE, DELETE ON TABLE
   public.user_avatar, public.marketplace_rating, public.community_media, public.community_mute,
   public.community_notification, public.chat_reaction, public.user_task, public.note_folder,
   public.personal_note, public.lost_found_upload, public.calendar_event, public.calendar_reminder,
-  public.scheduler_draft, public.ai_conversation, public.ai_feedback
+  public.scheduler_draft, public.ai_conversation, public.ai_feedback, public.campus_location_share
 TO balamandian_runtime;
 
 GRANT UPDATE (revision) ON public.community_visibility_revision TO balamandian_runtime;
+GRANT UPDATE (queue_position) ON public.demo_account TO balamandian_runtime;
+GRANT INSERT (user_id, visitor_hash, reserved_at, expires_at),
+  UPDATE (released_at, used_at) ON public.demo_reservation TO balamandian_runtime;
+GRANT USAGE ON SEQUENCE public.demo_queue_position_seq TO balamandian_runtime;
 -- PostgreSQL requires one UPDATE-able column for SELECT FOR UPDATE / FOR SHARE.
 GRANT UPDATE (updated_at) ON public.app_user TO balamandian_runtime;
 GRANT UPDATE (name) ON public.marketplace_place, public.marketplace_category, public.academic_course TO balamandian_runtime;

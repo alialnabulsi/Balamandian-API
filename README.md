@@ -6,6 +6,8 @@ monolith. SIS owns institutional passwords/data; this API owns verified
 application accounts, OTP registration and sessions. No application password exists.
 See [production deployment](docs/production-deployment.md) for Render, the
 private R2 bucket, production database grants and release verification.
+See [expo demo reservations](docs/demo-reservations.md) for the public website
+API, private APK distribution and separate synthetic account provisioning.
 
 Authentication, profiles/social identity and the authenticated marketplace are implemented.
 The private To-do Planner backend now provides student/advisor-owned task CRUD.

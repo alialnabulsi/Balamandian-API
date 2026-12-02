@@ -6,10 +6,14 @@ import { SisAdapter } from '../../integrations/sis/sis.adapter.js';
 import { AuthRepository } from './auth.repository.js';
 import { AuthService } from './auth.service.js';
 
-export function createAuthDependencies(pool: Pool, config: AuthConfig) {
+export function createAuthDependencies(
+  pool: Pool,
+  config: AuthConfig,
+  demoEnabled = false,
+) {
   const mailer = new ResendMailer(config);
   const service = new AuthService(
-    new AuthRepository(pool),
+    new AuthRepository(pool, demoEnabled),
     new SisAdapter(config),
     mailer,
     config,

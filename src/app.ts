@@ -119,6 +119,7 @@ export function createApp(
     trustProxy: false | 1;
     ready: () => Promise<boolean>;
   },
+  demo?: Router,
 ) {
   const app = express();
 
@@ -172,6 +173,7 @@ export function createApp(
   if (knowledge?.ai)
     app.use('/api/v1/ai', sessionAuthentication(authService), knowledge.ai);
   app.use('/api/v1/auth', createAuthRouter(authService));
+  if (demo) app.use('/api/v1/demo', demo);
   if (community)
     app.use('/api/v1/community', createCommunityRouter(community, authService));
   if (messaging)

@@ -1,5 +1,10 @@
 # Demo deployment on Render Free and Neon
 
+For the Android expo website, see the [reservation rollout](demo-reservations.md#rollout-and-provisioning-handoff).
+Apply migration 0025 and the updated runtime grants before rolling out the
+backend revision. Keep `DEMO_ENABLED=false` through initial configuration and
+enable it after the separate synthetic account seeding task and APK upload.
+
 Use one Render Free Node Web Service, the dedicated Neon Free PostgreSQL 18.7
 database in Frankfurt, and the existing private Cloudflare R2 Standard buckets.
 Select Frankfurt for the Render service. Use the existing SIS HTTPS integration.

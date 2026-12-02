@@ -23,6 +23,7 @@ import { CommunityMedia } from '../../dist/modules/community/community.media.js'
 import { MessagingRepository } from '../../dist/modules/messaging/messaging.repository.js';
 import { MessagingGroups } from '../../dist/modules/messaging/messaging.groups.js';
 import { MessagingPresence } from '../../dist/modules/messaging/messaging.presence.js';
+import { CampusSocialRepository } from '../../dist/modules/campus-social/campus-social.repository.js';
 import { AcademicSpaces } from '../../dist/modules/academic/academic.spaces.js';
 import { AcademicItems } from '../../dist/modules/academic/academic.items.js';
 import { syncCatalog } from '../../dist/modules/academic/academic.catalog.js';
@@ -60,7 +61,7 @@ test(
     });
     assert.equal(
       (await runMigrations(pool)).at(-1),
-      '0023_ai_spend_ledger.sql',
+      '0025_demo_reservations.sql',
     );
     assert.deepEqual(await runMigrations(pool), []);
     const sis = {
@@ -95,6 +96,7 @@ test(
           signals: notifications,
           academic: { spaces: new AcademicSpaces(pool), items: academics },
           calling: { repository: calls, ice: callingIce({}) },
+          campus: new CampusSocialRepository(pool),
         },
       ),
     );
@@ -188,6 +190,164 @@ test(
     const download = (who, id, status = 200) =>
       api(who, `media/${id}`, { prefix: 'community', status });
     let dm;
+
+    await t.test(
+      'campus sharing and campus cards obey real bearer, follow and chat policy',
+      async () => {
+        const [owner, friend, unrelated] = await Promise.all(
+          ['mapowner', 'mapfriend', 'mapstranger'].map(user),
+        );
+        const placeId = 'uob-survey-b09-place';
+        await api(null, 'campus', { status: 401 });
+        assert.deepEqual(await api(owner, 'campus'), {
+          sharing: null,
+          friends: [],
+        });
+        await pool.query(
+          'INSERT INTO public.user_follow(follower_id,following_id) VALUES($1,$2),($2,$1)',
+          [owner.id, friend.id],
+        );
+        assert.equal(
+          (await api(owner, 'campus/audience')).members[0].member.id,
+          friend.id,
+        );
+        await put(
+          owner,
+          'campus/sharing',
+          { audience: 'selected', recipients: [unrelated.id], minutes: 15 },
+          400,
+        );
+        let lease = await put(owner, 'campus/sharing', {
+          audience: 'selected',
+          recipients: [friend.id],
+          minutes: 15,
+        });
+        const path = () => `campus/sharing/${lease.id}`;
+        await patch(owner, path(), { placeId, latitude: 34.36 }, 400);
+        await patch(owner, path(), { placeId: 'invalid-place' }, 400);
+        await patch(friend, path(), { placeId }, 404);
+        await patch(owner, path(), { placeId });
+        const [shown] = (await api(friend, 'campus')).friends;
+        assert.equal(shown.member.id, owner.id);
+        assert.equal(shown.placeId, placeId);
+        assert.deepEqual(Object.keys(shown).sort(), [
+          'member',
+          'placeId',
+          'updatedAt',
+          'visibleUntil',
+        ]);
+        assert.equal((await api(unrelated, 'campus')).friends.length, 0);
+        await pool.query(
+          'DELETE FROM public.user_follow WHERE follower_id=$1 AND following_id=$2',
+          [owner.id, friend.id],
+        );
+        assert.equal((await api(friend, 'campus')).friends.length, 0);
+        lease = await put(owner, 'campus/sharing', {
+          audience: 'approved',
+          recipients: [friend.id],
+          minutes: 60,
+        });
+        await patch(owner, path(), { placeId });
+        assert.equal((await api(friend, 'campus')).friends.length, 1);
+        await pool.query(
+          `UPDATE public.campus_location_share SET updated_at=now()-interval '2 minutes' WHERE user_id=$1`,
+          [owner.id],
+        );
+        assert.equal((await api(friend, 'campus')).friends.length, 0);
+        await patch(owner, path(), { placeId });
+        await api(owner, 'campus/sharing', { method: 'DELETE' });
+        await patch(owner, path(), { placeId }, 404);
+        assert.equal((await api(friend, 'campus')).friends.length, 0);
+        lease = await put(owner, 'campus/sharing', {
+          audience: 'approved',
+          recipients: [friend.id],
+          minutes: 480,
+        });
+        await patch(owner, path(), { placeId });
+        await pool.query(
+          `UPDATE public.campus_location_share SET expires_at=now()-interval '1 second' WHERE user_id=$1`,
+          [owner.id],
+        );
+        assert.equal((await api(friend, 'campus')).friends.length, 0);
+        await new CampusSocialRepository(pool).prune();
+        assert.equal(
+          (
+            await pool.query(
+              'SELECT 1 FROM public.campus_location_share WHERE user_id=$1',
+              [owner.id],
+            )
+          ).rowCount,
+          0,
+        );
+
+        await pool.query(
+          'INSERT INTO public.user_follow(follower_id,following_id) VALUES($1,$2)',
+          [owner.id, friend.id],
+        );
+        const { id: thread } = await api(owner, `direct/${friend.id}`, {
+          method: 'PUT',
+        });
+        const card = { campus: { kind: 'place', placeId } };
+        const sentPlace = await send(owner, thread, card);
+        const readMessage = async (id) =>
+          (await api(friend, `${c(thread)}/messages`)).items.find(
+            (message) => message.id === id,
+          );
+        const placeMessage = await readMessage(sentPlace.id);
+        assert.equal(placeMessage.campus.placeId, placeId);
+        assert.equal(placeMessage.campus.category, 'Library');
+        const { id: pending } = await api(owner, `direct/${unrelated.id}`, {
+          method: 'PUT',
+        });
+        await send(
+          owner,
+          pending,
+          { ...card, text: 'Campus' },
+          randomUUID(),
+          403,
+        );
+        const invitation = {
+          campus: { kind: 'meetup', placeId },
+          text: 'See you there',
+        };
+        const id = randomUUID();
+        assert.deepEqual(
+          await send(owner, thread, invitation, id),
+          await send(owner, thread, invitation, id),
+        );
+        assert.equal((await readMessage(id)).campus.state, 'pending');
+        const answer = (who, mid, action, status) =>
+          patch(who, `${c(thread)}/messages/${mid}/meetup`, { action }, status);
+        await answer(owner, id, 'accepted', 403);
+        await answer(unrelated, id, 'accepted', 404);
+        await answer(friend, id, 'accepted');
+        assert.equal((await answer(owner, id, 'canceled')).state, 'canceled');
+        const second = randomUUID();
+        await send(owner, thread, invitation, second);
+        assert.equal(
+          (await answer(friend, second, 'declined')).state,
+          'declined',
+        );
+        const history = await api(friend, `${c(thread)}/messages`);
+        assert.equal(
+          history.items.find((message) => message.id === second).campus.state,
+          'declined',
+        );
+        lease = await put(owner, 'campus/sharing', {
+          audience: 'mutual',
+          recipients: [],
+          minutes: 15,
+        });
+        await patch(owner, path(), { placeId });
+        assert.equal((await api(friend, 'campus')).friends.length, 1);
+        await api(friend, `relationships/${owner.id}/block`, {
+          prefix: 'community',
+          method: 'PUT',
+        });
+        assert.equal((await api(friend, 'campus')).friends.length, 0);
+        await api(friend, `${c(thread)}/messages`, { status: 404 });
+      },
+    );
 
     await t.test(
       'group voice reserves four places and invalidates removed members',

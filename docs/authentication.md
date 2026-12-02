@@ -208,6 +208,7 @@ upstream messages are never echoed:
 | 401  | `UNAUTHENTICATED`                                     | Missing, malformed, expired, revoked or otherwise unusable bearer session.              |
 | 403  | `REGISTRATION_REQUIRED`                               | SIS identity has no application account.                                                |
 | 403  | `EMAIL_NOT_VERIFIED`, `ACCOUNT_DISABLED`              | Existing application account is unverified/disabled.                                    |
+| 403  | `DEMO_RESERVATION_REQUIRED`                           | A synthetic demo account requires a live reservation before its first login.            |
 | 404  | `NOT_FOUND`                                           | Unknown route.                                                                          |
 | 409  | `ACCOUNT_EXISTS`                                      | Registration conflicts with an existing application account.                            |
 | 409  | `OTP_UNAVAILABLE`                                     | Email submission has not been accepted successfully.                                    |

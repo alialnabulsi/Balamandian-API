@@ -59,7 +59,7 @@ test(
     );
     assert.equal(
       (await runMigrations(owner)).at(-1),
-      '0023_ai_spend_ledger.sql',
+      '0025_demo_reservations.sql',
     );
     await verifyMigrationHistory(owner);
     assert.deepEqual(await runMigrations(owner), []);

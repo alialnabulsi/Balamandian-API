@@ -57,7 +57,10 @@ test('Lost & Found private lifecycle and uploads in isolated PostgreSQL', async 
     (await pool.query('SELECT current_database() AS name')).rows[0].name,
     database,
   );
-  assert.equal((await runMigrations(pool)).at(-1), '0023_ai_spend_ledger.sql');
+  assert.equal(
+    (await runMigrations(pool)).at(-1),
+    '0025_demo_reservations.sql',
+  );
   assert.deepEqual(await runMigrations(pool), []);
   async function account(label, roles) {
     const id = (
