@@ -21,6 +21,7 @@ const messageProjection = `m.id,m.seq::text,m.body,m.sender_id AS "senderId",
   m.forwarded,m.pinned,m.section,m.system_event AS "systemEvent",
   CASE WHEN p.user_id IS NOT NULL THEN ${identity('p', 'a')} END AS sender,
   CASE WHEN m.deleted_at IS NULL THEN m.reference_kind END AS "referenceKind",
+  CASE WHEN m.deleted_at IS NULL THEN m.campus END AS campus,
   CASE WHEN e.id IS NOT NULL AND m.deleted_at IS NULL AND public.community_entry_visible($1,e) THEN e.id END AS "referenceId",
   CASE WHEN e.id IS NOT NULL AND m.deleted_at IS NULL AND public.community_entry_visible($1,e) THEN
     jsonb_build_object('author', (SELECT p1.first_name||' '||p1.last_name FROM public.user_profile p1 WHERE p1.user_id=e.author_id),
@@ -83,7 +84,7 @@ const threadProjection = `c.id,c.kind,c.title,c.description,c.request_state AS "
       AND m.deleted_at IS NULL AND m.system_event IS NULL AND public.chat_message_visible($1,m)) END AS unread,
   (SELECT count(*)::int FROM public.chat_member cm WHERE cm.conversation_id=c.id AND cm.state='active') AS "memberCount",
   (SELECT jsonb_build_object('text',left(m.body,120),'image',EXISTS(SELECT 1 FROM public.community_media WHERE chat_message_id=m.id),
-    'referenceKind',m.reference_kind,'systemEvent',m.system_event,'mine',m.sender_id=$1,'seq',m.seq::text,'section',m.section)
+    'referenceKind',m.reference_kind,'campusKind',m.campus->>'kind','systemEvent',m.system_event,'mine',m.sender_id=$1,'seq',m.seq::text,'section',m.section)
    FROM public.chat_message m WHERE m.conversation_id=c.id AND m.deleted_at IS NULL
      AND m.seq>=own.first_seq AND public.chat_message_visible($1,m) ORDER BY m.seq DESC LIMIT 1) AS latest,
   (SELECT COALESCE(max(cm.delivered_seq),0)::text FROM public.chat_member cm
@@ -154,7 +155,7 @@ export class MessagingQueries {
         AND ($4='' OR m.deleted_at IS NULL AND m.system_event IS NULL AND to_tsvector('simple',m.body) @@ plainto_tsquery('simple',$4))
         AND ($5::text IS NULL OR m.deleted_at IS NULL AND CASE $5
           WHEN 'images' THEN EXISTS(SELECT 1 FROM public.community_media WHERE chat_message_id=m.id)
-          WHEN 'shares' THEN m.reference_kind IS NOT NULL WHEN 'pinned' THEN m.pinned
+          WHEN 'shares' THEN m.reference_kind IS NOT NULL OR m.campus IS NOT NULL WHEN 'pinned' THEN m.pinned
           WHEN 'links' THEN m.body ~* 'https?://' ELSE false END)
         AND ($6::bigint IS NULL OR m.seq<=$6)
         AND ($7::text IS NULL OR m.section=$7)

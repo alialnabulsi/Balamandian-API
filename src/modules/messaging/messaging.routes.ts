@@ -9,6 +9,11 @@ import { ProfileRateLimiter, jsonType } from '../profile/profile.middleware.js';
 import { body, invalid, text, uuid } from '../community/community.shared.js';
 import type { CommunityNotifications } from '../community/community.notifications.js';
 import { HttpError } from '../../shared/http-error.js';
+import { createCampusSocialRouter } from '../campus-social/campus-social.routes.js';
+import {
+  campusPlace,
+  type CampusSocialRepository,
+} from '../campus-social/campus-social.repository.js';
 import {
   audiences,
   categories,
@@ -40,6 +45,7 @@ export interface MessagingServices {
   signals: CommunityNotifications;
   academic?: AcademicServices;
   calling?: CallingServices;
+  campus?: CampusSocialRepository;
 }
 
 const payload = [
@@ -64,6 +70,7 @@ export function createMessagingRouter(
     signals,
     academic,
     calling,
+    campus,
   }: MessagingServices,
   auth: AuthService,
 ) {
@@ -78,6 +85,7 @@ export function createMessagingRouter(
   if (academic) router.use('/academic', createAcademicRouter(academic));
   if (calling)
     router.use('/calls', createCallingRouter(calling, signals, auth));
+  if (campus) router.use('/campus', createCampusSocialRouter(campus));
   router.get('/conversations', async (req, res) => {
     send(
       res,
@@ -277,9 +285,24 @@ export function createMessagingRouter(
         'referenceKind',
         'forwardId',
         'section',
+        'campus',
       ]);
       const referenceId = optUuid(input.referenceId);
       if (!referenceId && input.referenceKind != null) invalid();
+      let campusCard;
+      if (input.campus !== undefined) {
+        const card = body(input.campus, ['placeId', 'kind', 'time']);
+        const kind = selected(card.kind, ['place', 'meetup']);
+        const time = card.time == null ? null : text(card.time, 35, 1);
+        if (
+          time !== null &&
+          (kind !== 'meetup' ||
+            !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?Z$/.test(time) ||
+            !Number.isFinite(Date.parse(time)))
+        )
+          invalid('Choose a valid meeting time.');
+        campusCard = { ...campusPlace(card.placeId), kind, time };
+      }
       send(
         res,
         await repo.send(
@@ -295,10 +318,31 @@ export function createMessagingRouter(
               ? selected(input.referenceKind, ['post', 'story'])
               : null,
             forwardId: optUuid(input.forwardId),
+            ...(campusCard ? { campus: campusCard } : {}),
             ...(input.section === undefined || input.section === 'discussion'
               ? {}
               : { section: selected(input.section, sections) }),
           },
+        ),
+      );
+    },
+  );
+  router.patch(
+    '/conversations/:id/messages/:message/meetup',
+    mutation,
+    ...payload,
+    async (req, res) => {
+      send(
+        res,
+        await repo.respondToMeetup(
+          actor(res),
+          uuid(req.params.id),
+          uuid(req.params.message),
+          selected(body(req.body, ['action']).action, [
+            'accepted',
+            'declined',
+            'canceled',
+          ]),
         ),
       );
     },

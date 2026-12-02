@@ -46,6 +46,7 @@ import { CallingRepository } from './modules/calling/calling.repository.js';
 import { callingIce } from './modules/calling/calling.routes.js';
 import { createGuideDependencies } from './modules/guide/guide.composition.js';
 import { composeChat } from './modules/ai-assistant/chat-composition.js';
+import { CampusSocialRepository } from './modules/campus-social/campus-social.repository.js';
 
 async function startServer() {
   const { host, port, production, trustProxy } = readServerConfig();
@@ -81,6 +82,7 @@ async function startServer() {
   const notes = createNotesDependencies(pool, profile.service, managedMedia);
   const media = new CommunityMedia(pool, objects, mediaConfig.driver === 'r2');
   const calls = new CallingRepository(pool);
+  const campus = new CampusSocialRepository(pool);
   const academics = new AcademicItems(pool, media);
   const listenerPool = createDatabasePool({ ...databaseConfig, max: 1 });
   const notifications = new CommunityNotifications(pool, listenerPool);
@@ -108,6 +110,7 @@ async function startServer() {
         signals: notifications,
         academic: { spaces: new AcademicSpaces(pool), items: academics },
         calling: { repository: calls, ice },
+        campus,
       },
       {
         tasks: tasks.service,
@@ -260,6 +263,11 @@ async function startServer() {
         );
       }
       schedule(() => calls.maintain(), 5000, 'Call maintenance will retry.');
+      schedule(
+        () => campus.prune(),
+        60_000,
+        'Campus sharing cleanup will retry.',
+      );
       server.listen(port, host);
     }
   } catch {

@@ -27,6 +27,13 @@ export interface MessageInput {
   referenceKind: 'post' | 'story' | null;
   forwardId: string | null;
   section?: ChatSection;
+  campus?: {
+    placeId: string;
+    name: string;
+    category: string;
+    kind: 'place' | 'meetup';
+    time: string | null;
+  };
 }
 
 type VisibleMessage = {
@@ -39,6 +46,7 @@ type VisibleMessage = {
   system_event: string | null;
   section: ChatSection;
   created_at: Date;
+  campus: (NonNullable<MessageInput['campus']> & { state?: string }) | null;
 };
 
 export async function attachImages(
@@ -198,11 +206,51 @@ export class MessagingRepository {
           input.images.length ||
           input.replyId ||
           input.forwardId ||
+          input.campus ||
           input.referenceKind === 'post'
         )
           restricted(
             'A request can contain one text message or a story reply. Wait for acceptance before sending more.',
           );
+      }
+      const campus = input.campus;
+      if (
+        campus &&
+        (input.referenceId ||
+          input.forwardId ||
+          input.images.length ||
+          section !== 'discussion')
+      )
+        invalid();
+      if (campus?.kind === 'meetup') {
+        if (!peer || access.request_state !== 'accepted')
+          restricted('Choose a friend in an accepted direct chat.');
+        if ([...input.text].length > 240)
+          invalid('Keep the meeting note within 240 characters.');
+        if (
+          campus.time !== null &&
+          (Date.parse(campus.time) <= Date.now() ||
+            Date.parse(campus.time) > Date.now() + 30 * 86_400_000)
+        )
+          invalid('Choose a time within the next 30 days.');
+        const eligible = await db.query(
+          `SELECT 1 FROM public.user_follow f JOIN public.user_follow r
+          ON r.follower_id=f.following_id AND r.following_id=f.follower_id
+          WHERE f.follower_id=$1 AND f.following_id=$2`,
+          [viewer, peer],
+        );
+        if (!eligible.rowCount)
+          restricted('Meetup invitations are available to mutual followers.');
+        const limit = await db.query<{ recent: number; pending: boolean }>(
+          `SELECT
+          count(*) FILTER (WHERE created_at>clock_timestamp()-interval '1 hour')::int AS recent,
+          COALESCE(bool_or(conversation_id=$2 AND deleted_at IS NULL AND campus->>'state'='pending'
+            AND (campus->>'time' IS NULL OR (campus->>'time')::timestamptz>clock_timestamp())),false) AS pending
+          FROM public.chat_message WHERE sender_id=$1 AND campus->>'kind'='meetup'`,
+          [viewer, thread],
+        );
+        if (limit.rows[0]!.recent >= 10 || limit.rows[0]!.pending)
+          restricted('Resolve the current invitation or try again later.');
       }
       let content = input.text;
       let reference = input.referenceId;
@@ -223,6 +271,7 @@ export class MessagingRepository {
           original.deleted_at ||
           original.system_event ||
           original.reference_kind === 'story' ||
+          original.campus ||
           (!original.body && !original.reference_id)
         )
           restricted('This message cannot be forwarded.');
@@ -240,7 +289,7 @@ export class MessagingRepository {
         if (kind === 'story' && (peer !== author || !content))
           restricted('Reply to the story in a direct chat with its author.');
       }
-      if (!content && !reference && !input.images.length)
+      if (!content && !reference && !campus && !input.images.length)
         invalid('Add a message or photo.');
       const allocation = await db.query<{ seq: string }>(
         'UPDATE public.chat_conversation SET last_seq=last_seq+1 WHERE id=$1 RETURNING last_seq::text AS seq',
@@ -248,8 +297,8 @@ export class MessagingRepository {
       );
       const seq = allocation.rows[0]!.seq;
       const added = await db.query(
-        `INSERT INTO public.chat_message(id,conversation_id,seq,sender_id,body,reply_id,reference_id,reference_kind,forwarded,payload_hash,section)
-        VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) ON CONFLICT(id) DO NOTHING RETURNING id`,
+        `INSERT INTO public.chat_message(id,conversation_id,seq,sender_id,body,reply_id,reference_id,reference_kind,forwarded,payload_hash,section,campus)
+        VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) ON CONFLICT(id) DO NOTHING RETURNING id`,
         [
           id,
           thread,
@@ -262,6 +311,9 @@ export class MessagingRepository {
           input.forwardId !== null,
           hash,
           section,
+          campus?.kind === 'meetup'
+            ? { ...campus, state: 'pending' }
+            : (campus ?? null),
         ],
       );
       if (!added.rowCount)
@@ -315,6 +367,52 @@ export class MessagingRepository {
       [viewer, id],
     );
     return result.rows[0] ?? missing();
+  }
+
+  async respondToMeetup(
+    viewer: string,
+    thread: string,
+    id: string,
+    action: 'accepted' | 'declined' | 'canceled',
+  ) {
+    return transaction(this.pool, async (db) => {
+      const { rows } = await db.query<{
+        direct_low: string;
+        direct_high: string;
+      }>(
+        `SELECT direct_low,direct_high FROM public.chat_conversation WHERE id=$1 AND kind='direct' AND $2 IN (direct_low,direct_high)`,
+        [thread, viewer],
+      );
+      const direct = rows[0] ?? missing();
+      await lockMembers(db, direct.direct_low, direct.direct_high);
+      const access = await lockThread(db, viewer, thread);
+      const message = await visibleMessage(db, viewer, id, thread);
+      if (
+        message.deleted_at ||
+        message.campus?.kind !== 'meetup' ||
+        access.request_state !== 'accepted'
+      )
+        missing();
+      const mine = message.sender_id === viewer;
+      if (mine !== (action === 'canceled'))
+        restricted('This response is unavailable.');
+      const state = message.campus.state;
+      if (state === action) return { state };
+      if (state !== 'pending' && !(mine && state === 'accepted'))
+        restricted('This invitation has already been answered.');
+      if (
+        action === 'accepted' &&
+        message.campus.time !== null &&
+        Date.parse(message.campus.time) <= Date.now()
+      )
+        restricted('The meeting time has passed.');
+      await db.query(
+        `UPDATE public.chat_message SET campus=jsonb_set(campus,'{state}',to_jsonb($2::text)) WHERE id=$1`,
+        [id, action],
+      );
+      await touchThread(db, thread);
+      return { state: action };
+    });
   }
 
   async request(viewer: string, thread: string, accept: boolean) {

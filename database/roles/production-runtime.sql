@@ -32,7 +32,7 @@ GRANT SELECT ON TABLE
   public.community_preferences, public.community_notification,
   public.community_notification_event, public.community_report,
   public.community_saved, public.community_visibility_revision,
-  public.chat_conversation, public.chat_member, public.chat_message,
+  public.chat_conversation, public.chat_member, public.chat_message, public.campus_location_share,
   public.chat_message_hidden, public.chat_preferences, public.chat_reaction, public.chat_receipt,
   public.academic_department, public.academic_course, public.academic_course_department,
   public.academic_item, public.academic_reminder,
@@ -75,7 +75,7 @@ GRANT INSERT, UPDATE, DELETE ON TABLE
   public.user_avatar, public.marketplace_rating, public.community_media, public.community_mute,
   public.community_notification, public.chat_reaction, public.user_task, public.note_folder,
   public.personal_note, public.lost_found_upload, public.calendar_event, public.calendar_reminder,
-  public.scheduler_draft, public.ai_conversation, public.ai_feedback
+  public.scheduler_draft, public.ai_conversation, public.ai_feedback, public.campus_location_share
 TO balamandian_runtime;
 
 GRANT UPDATE (revision) ON public.community_visibility_revision TO balamandian_runtime;

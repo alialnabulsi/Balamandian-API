@@ -146,6 +146,7 @@ test('private tasks persist with roles and ownership in an isolated PostgreSQL 1
         '0021_ai_knowledge_index.sql',
         '0022_managed_media.sql',
         '0023_ai_spend_ledger.sql',
+        '0024_campus_social.sql',
       ]);
       assert.deepEqual(await runMigrations(pool), []);
       const historyAfter = (

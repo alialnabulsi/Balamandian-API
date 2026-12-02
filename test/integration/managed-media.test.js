@@ -152,6 +152,7 @@ test(
     assert.deepEqual(await runMigrations(admin), [
       '0022_managed_media.sql',
       '0023_ai_spend_ledger.sql',
+      '0024_campus_social.sql',
     ]);
     assert.deepEqual(await runMigrations(admin), []);
     assert.deepEqual(
