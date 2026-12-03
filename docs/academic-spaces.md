@@ -4,7 +4,7 @@ Apply `0009_academic_spaces.sql` and `0010_platform_moderation.sql` with `npm ru
 
 For a local SIS checkout, start that API with its configured institutional database, then run `npm run academic:sync -- --local-sis http://127.0.0.1:5000` with the appropriate local port and matching existing service key. The override applies only to this CLI invocation and accepts loopback HTTP origins. An empty course catalog leaves room creation without available courses until the SIS publishes records. Official channel provisioning can still use imported departments.
 
-The SIS checkout contains the [catalog seed and Render rollout commands](../../SIS-API/README.md#academic-catalog-seed-and-render-rollout). A Balamandian database maintainer can retrieve the synced IDs for channel provisioning with `SELECT id, code, name FROM public.academic_department WHERE active ORDER BY name;`. Use the returned department ID when invoking `moderation.channel` from a named operator connection. This preserves the separation between catalog maintenance and platform moderation.
+The SIS checkout contains the [SIS catalog seed](https://github.com/alialnabulsi/SIS-API/blob/main/database/seeds/uob-academic-catalog.sql). A Balamandian database maintainer can retrieve the synced IDs for channel provisioning with `SELECT id, code, name FROM public.academic_department WHERE active ORDER BY name;`. Use the returned department ID when invoking `moderation.channel` from a named operator connection. This preserves the separation between catalog maintenance and platform moderation.
 
 ## Member routes
 

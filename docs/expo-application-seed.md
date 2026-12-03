@@ -25,7 +25,6 @@ Use the approved application PostgreSQL target, verified TLS and the seeding dat
 Run these commands from PowerShell after loading the database, SIS and R2 configuration. Reuse the existing Render demo encryption key. The member key prompt expects the derived base64url manifest key from the SIS handoff.
 
 ```powershell
-Set-Location 'C:\Users\user\Desktop\Projects\Balamandian-API'
 $env:NODE_ENV = 'production'
 $env:DEMO_ENABLED = 'false'
 $env:COMMUNITY_MEDIA_DRIVER = 'r2'

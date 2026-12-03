@@ -7,7 +7,7 @@ file URL, matching/contact flow, or OSA administration screen.
 
 ## Persistence and HTTP
 
-Migration `0006_lost_found.sql` adds `lost_found_report`, `lost_found_upload`, and
+Migration `0014_lost_found.sql` adds `lost_found_report`, `lost_found_upload`, and
 `lost_found_event`. UUIDs/timestamps/owners are server assigned. Reports and their
 submission/withdrawal events change in one transaction. Owner row locks serialize
 submissions/uploads. Events stay **pending**: no OSA recipient or delivery worker

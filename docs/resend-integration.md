@@ -39,7 +39,7 @@ All existing required database, SIS and OTP variables remain: `PGDATABASE`,
 `PGUSER`, `PGPASSWORD`, `SIS_BASE_URL`, `SIS_SERVICE_API_KEY`, and `OTP_SECRET`.
 Keep the local `PGHOST`/`PGPORT` pointing to PostgreSQL 18 on port 5433. Existing
 optional bind, pool, SIS timeout and session settings are unchanged; see the
-[complete configuration table](../README.md#configuration). `SMTP_*` variables
+[complete configuration table](../README.md#local-setup). `SMTP_*` variables
 are no longer consumed and were removed from the example configuration.
 
 The local ignored `.env` already contains Resend variables, but its current
@@ -125,7 +125,6 @@ Modified:
 - `docs/authentication.md`
 - `docs/architecture.md`
 - `docs/local-database-setup.md`
-- `docs/authentication-implementation-report.md` (mark original SMTP report historical)
 
 Changes remain unstaged/uncommitted on `dev`: 15 modified files, one removed file
 and four new files. No deployment, commit or push was performed. `.env` remains

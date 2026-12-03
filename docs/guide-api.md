@@ -2,7 +2,7 @@
 
 The Guide router implements the Guide portion of [the shared contract](guide-ai-contract.md). It is supplied through `knowledge.guide` in `src/server.ts`; `createApp` applies the existing session authentication. Composition constructs dependencies only: it does not seed, import, publish or index content. Guide requires PostgreSQL, but has no OpenAI or AI Assistant dependency.
 
-See [the Phase 4 implementation report](guide-api-phase4-report.md) for verified responses, test results, file preservation and review limitations. The shared contract remains authoritative.
+Use the [Guide and AI contract](guide-ai-contract.md) for shared publication, privacy and API conventions.
 
 ## Requests and responses
 
@@ -90,7 +90,7 @@ git diff --check
 `npm run check` has the accepted pre-existing formatting failure in `docs/guide-ai-contract.md`. Keep that shared file unchanged. Check this phase's files separately:
 
 ```powershell
-node node_modules/prettier/bin/prettier.cjs --check src/modules/guide/guide.composition.ts src/modules/guide/guide.controller.ts src/modules/guide/guide.cursors.ts src/modules/guide/guide.repository.ts src/modules/guide/guide.routes.ts src/modules/guide/guide.service.ts src/modules/guide/guide.types.ts src/modules/guide/guide.validators.ts test/guide-api.test.js test/integration/guide-api.test.js docs/guide-api.md docs/guide-api-phase4-report.md
+node node_modules/prettier/bin/prettier.cjs --check src/modules/guide/guide.composition.ts src/modules/guide/guide.controller.ts src/modules/guide/guide.cursors.ts src/modules/guide/guide.repository.ts src/modules/guide/guide.routes.ts src/modules/guide/guide.service.ts src/modules/guide/guide.types.ts src/modules/guide/guide.validators.ts test/guide-api.test.js test/integration/guide-api.test.js docs/guide-api.md
 ```
 
 The PostgreSQL integration file requires an explicitly provisioned **empty disposable database**, with these dedicated environment variables:

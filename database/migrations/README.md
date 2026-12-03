@@ -71,20 +71,24 @@ for that invocation (maximum 120000); do not disable timeouts.
 - `0015_calendar.sql`: published/private events, owner reminder opt-ins, trusted-operation audit and verified 2026-2027 date seed.
 - `0016_scheduler.sql`: authoritative semester configuration, versioned academic caches and private proposals. No academic fixtures are seeded.
 
+- `0017_academic_profile_cache.sql`: private per-profile academic results and synchronization time.
+
 The Guide and AI foundation adds `0018`–`0021`. Install the PostgreSQL 18
 pgvector binaries before running the migration batch. See the
 [Guide and AI contract](../../docs/guide-ai-contract.md) for Windows setup,
 backup verification and the explicit starter seed.
 
-`0022_managed_media.sql` is prepared for final approval. It adds optional
+`0022_managed_media.sql` is the migration for optional
 private object references and a lifecycle ledger for profile avatars, Notes,
 Lost & Found and Marketplace. Existing inline payloads and HTTPS URLs satisfy
 the new constraints. The migration does not rewrite rows or move files.
 
-`0023_ai_spend_ledger.sql` is prepared for approval. It adds one application-wide
+`0023_ai_spend_ledger.sql` is the migration for one application-wide
 ledger for AI provider call reservations and settlements. Ledger rows are
 independent of account and conversation deletion. Apply updated runtime grants
-after approval and before selecting the PostgreSQL driver.
+before selecting the PostgreSQL driver for the target.
+
+`0024_campus_social.sql` adds campus sharing state and social map data.
 
 `0025_demo_reservations.sql` adds the empty synthetic-account pool and
 reservation history. Apply the updated runtime grants after the migration.
@@ -93,8 +97,8 @@ and provisioning.
 
 ## Original Tools development database transition
 
-Accepted migrations 0001?0011 are unchanged. Tools use 0012?0017. Before an
-existing original Tools 0001?0009 database runs `npm run db:migrate`, stop its
+Accepted migrations 0001–0011 are unchanged. Tools use 0012–0017. Before an
+existing original Tools 0001–0009 database runs `npm run db:migrate`, stop its
 API and make a private `pg_dump` backup. Use the normal migration command.
 The runner recognizes only the exact checksum-verified original history, retained
 in `database/legacy-tools/`. Within the migration transaction it archives the
@@ -106,3 +110,5 @@ are preserved. A mismatch rolls back the whole transition. The archive remains
 as a recovery checkpoint; it is never used by the app. Do not relabel ledger
 rows, remove the archive manually, disable checksums or reset the database.
 Fresh and accepted Community databases follow the ordinary forward-only path.
+
+The local PostgreSQL 18.6 regression fixture for the original Tools checkpoint currently rolls back on a note_attachment schema mismatch after the managed-media migration changes that table. Fresh installs and the accepted Community checkpoint pass the corresponding integration checks. Verify legacy compatibility on a disposable restore before attempting this transition on an existing original Tools database.

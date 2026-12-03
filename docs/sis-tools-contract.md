@@ -1,7 +1,6 @@
-# SIS academic HTTP handoff for Ali
+# SIS academic HTTP contract
 
-Status: proposed client contract, awaiting Ali's confirmation and SIS-API implementation.
-No SIS branch, server, schema or deployed database is changed by this checkpoint.
+SIS-API implements the authenticated catalog and academic read endpoints. Balamandian-API consumes them through its institutional HTTP adapter. [SIS endpoint reference](https://github.com/alialnabulsi/SIS-API/blob/main/docs/academic-endpoints.md)
 
 ## Mandatory boundary
 
@@ -28,8 +27,7 @@ members' data. Missing implementations are integration unavailability, not empty
 | `/members/:userId/academics/results`                        | `{userId:string,studentRecord:boolean,grades:Grade[]}` for that member; at most 10000 completed/failed records.           |
 | `/members/:userId/academics/semesters/:semesterId/snapshot` | `{userId:string,semesterId:number,semester:Semester,member:MemberAcademic,offerings:Offerings}` for that member and term. |
 
-The two catalog routes already have a consumer in the accepted Community code but
-are absent from the inspected original SIS checkout. Keep their existing shapes:
+The catalog routes support the Community academic index. Their response constraints are:
 80 records per page, opaque next cursor at most 20 characters, no repeated cursor,
 positive integer department IDs, code length at most 20, department name at most
 150, faculty code at most 20, course name at most 200. Empty departments must not
@@ -151,10 +149,6 @@ normalizes through the existing validators, computes stable cache versions from
 validated content and uses retrieval time as syncedAt. Neither wrong-owner data
 nor malformed/failed responses may overwrite saved caches.
 
-## Coordination
-
-The endpoint proposal is assigned to Ali in [SIS-API issue 1](https://github.com/alialnabulsi/SIS-API/issues/1). Confirmation, implementation and rollout remain pending. No branch or deployment is changed by this handoff.
-
 ## Existing features and data ownership
 
 The current member identity/academic profile route `/members/:userId` remains
@@ -162,4 +156,4 @@ unchanged. Personal tasks, notes, Lost and Found reports, personal calendar even
 app-published calendar content, reminder preferences and schedule proposals remain
 in Balamandian-API's database. There is no SIS database adapter or URL fallback.
 Empty SIS source data is accepted as data unavailability; no development seed is
-required. Ali owns endpoint implementation and any shared deployment coordination.
+required to accept an empty response.

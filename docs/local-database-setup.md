@@ -1,24 +1,6 @@
-# Existing local PostgreSQL setup
+# Local PostgreSQL and verification
 
-Verified on 2026-11-02 using the ignored local environment:
-
-- PostgreSQL **18.6**, loopback port **5433**.
-- Application database **balamandian**.
-- Existing configured role **postgres**, with credentials reused privately.
-- Node **24.22.2** installed through fnm; system shell may still select Node 22.
-
-No development databases or roles need provisioning. Do not change PostgreSQL
-installations or create roles for this feature. PostgreSQL 17 on 5432 is separate.
-
-```powershell
-fnm env --shell powershell | Out-String | Invoke-Expression
-fnm use 24.22.2
-node --version
-npm --version
-```
-
-Keep `.env` ignored and do not print it. Explicitly set `PGPORT=5433`; the
-preserved parser defaults to 5432. `DATABASE_URL` is not consumed.
+Use Node.js 24.22.2, npm 11.19.1 and a dedicated PostgreSQL 18 database with pgvector installed. The API reads the explicit PGHOST, PGPORT, PGDATABASE, PGUSER and PGPASSWORD settings. Match PGPORT to the local database listener and use an ignored .env file. DATABASE_URL is outside this service's configuration interface. [Environment template](../.env.example)
 
 ## Migrations
 

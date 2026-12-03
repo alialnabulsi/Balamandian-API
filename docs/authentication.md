@@ -273,7 +273,7 @@ request never reports success; retry after cooldown. Automated tests mock provid
 responses and never send real email. Manual registration with configured local
 credentials uses the same real Resend API as a future production instance.
 
-See [README configuration](../README.md#configuration) for required variables and
+See [README configuration](../README.md#local-setup) for required variables and
 [architecture](architecture.md) for database constraints, cleanup requirements
 and current production limits. Real SIS and Resend smoke tests require the actual
 private keys, HTTPS access and verified sender; mocked test success is
