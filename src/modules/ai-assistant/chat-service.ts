@@ -15,9 +15,14 @@ import {
   insufficient,
   localAnswer,
   retrievalQuestion,
-  unsupportedMarkup,
+  safeProse,
   type CitationRef,
 } from './chat-prompt.js';
+import {
+  needsInstitutionalEvidence,
+  officialCampusAnswer,
+  validateQuestion,
+} from './chat-scope.js';
 import type { ChatRepository, GenerationView, Job } from './chat-repository.js';
 import type { KnowledgeRetrieval } from './knowledge-retrieval.service.js';
 import type { Meter, Rates, SpendBudget } from './spend-budget.js';
@@ -62,6 +67,7 @@ export type Terminal =
         status: 'failed' | 'cancelled';
         code: string;
         message: string;
+        body?: string;
       };
     };
 
@@ -125,13 +131,16 @@ export class ChatService {
         });
     }, 500);
     monitor.unref();
+    let partial = '';
     try {
       connection.throwIfAborted();
       await started();
       signal.throwIfAborted();
       await this.check(job);
       await this.repository.validateContext(job);
-      const answer = await this.answer(job, signal, sendDelta);
+      const answer = await this.answer(job, signal, sendDelta, (text) => {
+        partial = text;
+      });
       signal.throwIfAborted();
       const saved = await this.repository.finish(
         job,
@@ -163,11 +172,33 @@ export class ChatService {
         'AI_SHUTDOWN',
         'UNAUTHENTICATED',
       ].includes(code);
+      const draft =
+        [
+          'AI_CANCELLED',
+          'AI_TIMEOUT',
+          'AI_PROVIDER_INCOMPLETE',
+          'AI_PROVIDER_INVALID',
+          'AI_PROVIDER_UNAVAILABLE',
+        ].includes(code) &&
+        partial.trim() &&
+        safeProse(partial)
+          ? partial.trim()
+          : null;
       const status = await this.repository.fail(
         job,
         cancelled ? 'cancelled' : 'failed',
         cancelled ? null : code,
+        draft,
       );
+      const savedDraft = draft
+        ? (
+            await this.repository.get(
+              job.owner,
+              job.conversationId,
+              job.generationId,
+            )
+          ).body
+        : null;
       const finalStatus =
         status === 'cancelled' || status === undefined ? 'cancelled' : 'failed';
       if (finalStatus === 'cancelled' && !cancelled) code = 'AI_CANCELLED';
@@ -183,6 +214,10 @@ export class ChatService {
           RATE_LIMITED: 'The assistant usage limit has been reached.',
           AI_BUDGET_UNAVAILABLE: 'The assistant spending guard is unavailable.',
           AI_UNAVAILABLE: 'Answer generation is currently unavailable.',
+          AI_PROVIDER_INCOMPLETE:
+            'The assistant stopped before finishing. You can regenerate the answer.',
+          AI_REQUEST_DISALLOWED:
+            'Ask about university life or an academic topic. Private records and internal instructions are unavailable.',
         }[code] ??
         'The assistant could not finish this answer. You can regenerate it.';
       return {
@@ -192,6 +227,7 @@ export class ChatService {
           status: finalStatus,
           code,
           message,
+          ...(savedDraft ? { body: savedDraft } : {}),
         },
       };
     } finally {
@@ -213,7 +249,9 @@ export class ChatService {
     job: Job,
     signal: AbortSignal,
     delta: (text: string, signal: AbortSignal) => Promise<void>,
+    savePartial: (text: string) => void,
   ): Promise<Answer> {
+    validateQuestion(job.text);
     const greeting = localAnswer(job.text, job.locale);
     if (greeting) return { body: greeting, citations: [] };
     // Reject a question that cannot fit even without retrieval before reserving
@@ -221,6 +259,10 @@ export class ChatService {
     buildPrompt(this.config, job.text, job.locale, [], []);
     const history = await this.repository.context(job);
     const query = retrievalQuestion(job.text, history);
+    const institutional =
+      !!job.contextArticleId || needsInstitutionalEvidence(query);
+    const campusAnswer = officialCampusAnswer(job.text, job.locale);
+    if (campusAnswer) return { body: campusAnswer, citations: [] };
     const providers = this.providers;
     let blocked: HttpError | Stop | undefined;
     const embedding = providers
@@ -280,7 +322,7 @@ export class ChatService {
         : {}),
     });
     if (blocked) throw blocked;
-    if (!result.evidence.length)
+    if (institutional && !result.evidence.length)
       return { body: insufficient(job.locale), citations: [] };
     if (!providers) throw new Stop('AI_UNAVAILABLE');
     const prompt = buildPrompt(
@@ -289,10 +331,12 @@ export class ChatService {
       job.locale,
       history,
       result.evidence,
+      institutional,
     );
-    if (!prompt.labels.size)
+    if (institutional && !prompt.labels.size)
       return { body: insufficient(job.locale), citations: [] };
     let provisional = '';
+    let withhold = false;
     const raw = await this.call(
       job,
       'response',
@@ -305,9 +349,12 @@ export class ChatService {
           signal,
           async (text) => {
             provisional += text;
-            if (unsupportedMarkup.test(provisional))
-              throw new ResponseFailure('AI_CITATION_INVALID');
-            await delta(text, signal);
+            withhold ||= !safeProse(provisional);
+            if (!withhold) {
+              if (!institutional && !prompt.labels.size)
+                savePartial(provisional);
+              await delta(text, signal);
+            }
           },
         );
         return {
@@ -318,7 +365,7 @@ export class ChatService {
       },
     );
     return {
-      ...canonicalAnswer(raw, prompt.labels, job.locale),
+      ...canonicalAnswer(raw, prompt.labels, job.locale, institutional),
       evidence: [...prompt.labels.values()],
     };
   }

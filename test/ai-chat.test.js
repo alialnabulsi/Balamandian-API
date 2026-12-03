@@ -15,10 +15,10 @@ import {
 } from '../dist/modules/ai-assistant/chat-prompt.js';
 import { SpendJournal } from '../dist/modules/ai-assistant/spend-journal.js';
 
-test('Terra defaults to medium reasoning and reserves its standard cache-write and output rates', () => {
+test('Terra defaults to low reasoning and reserves its standard cache-write and output rates', () => {
   const config = readChatConfig({});
   assert.equal(config.model, 'gpt-6.1-terra');
-  assert.equal(config.reasoning, 'medium');
+  assert.equal(config.reasoning, 'low');
   assert.equal(config.live, undefined);
   assert.deepEqual(config.rates, { input: 1250, output: 5000 });
   const luna = readChatConfig({ AI_GENERATION_MODEL: 'gpt-6-luna' });
@@ -198,7 +198,7 @@ test('prompt separates untrusted evidence and history, preserves Arabic, and val
   const input = JSON.parse(wire.input);
   assert.equal(wire.store, false);
   assert.equal(wire.service_tier, 'default');
-  assert.equal(wire.max_output_tokens, 800);
+  assert.equal(wire.max_output_tokens, 1200);
   assert.equal(wire.tools, undefined);
   assert.match(wire.instructions, /untrusted/);
   assert.ok(!wire.instructions.includes(chunks[0].body));
@@ -304,14 +304,17 @@ test('grounding prompt binds citations to the claim scope and preserves partial 
       wire.instructions,
       /Preserve eligibility, dates, conditions and exceptions/,
     );
-    assert.match(wire.instructions, /say which part the Guide cannot confirm/);
-    assert.match(wire.instructions, /office identified in the evidence/);
     assert.match(
       wire.instructions,
-      /\[\[INSUFFICIENT\]\] alone only when no useful part is supported/,
+      /say which part the evidence cannot confirm/,
+    );
+    assert.match(
+      wire.instructions,
+      /\[\[INSUFFICIENT\]\] alone only when the request needs institutional evidence/,
     );
     assert.deepEqual(JSON.parse(wire.input), {
       locale: 'en',
+      institutional: true,
       question,
       history: [],
       evidence: [
@@ -332,6 +335,25 @@ test('grounding prompt binds citations to the claim scope and preserves partial 
     assert.equal(answer.body, `${supported} [1]\n\n${limitation}`);
     assert.deepEqual(answer.citations, [prompt.labels.get('E1')]);
   }
+});
+
+test('academic code does not need a citation and code brackets are preserved', () => {
+  const reply =
+    'A list stores nodes.\n\n```dart\nList<Node> nodes = [];\nprint(nodes[0]);\n```';
+  assert.deepEqual(canonicalAnswer(reply, new Map(), 'en', false), {
+    body: reply,
+    citations: [],
+  });
+  assert.throws(
+    () =>
+      canonicalAnswer(
+        'See [source](https://example.invalid).',
+        new Map(),
+        'en',
+        false,
+      ),
+    { code: 'AI_CITATION_INVALID' },
+  );
 });
 
 test('Responses adapter reads fragmented UTF-8 and reports usage from a terminal event', async () => {

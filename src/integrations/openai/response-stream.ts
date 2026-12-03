@@ -263,8 +263,8 @@ export class OpenAiResponses implements GenerationProvider {
       }
       throw new ResponseFailure('AI_PROVIDER_INCOMPLETE', null, requestId);
     } catch (error) {
-      signal.throwIfAborted();
       if (error instanceof ResponseFailure) throw error;
+      signal.throwIfAborted();
       throw new ResponseFailure(
         response ? 'AI_PROVIDER_INVALID' : 'AI_PROVIDER_UNAVAILABLE',
         null,

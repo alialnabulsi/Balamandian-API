@@ -29,8 +29,7 @@ export function readChatConfig(env: NodeJS.ProcessEnv = process.env) {
   )
     throw new Error('AI generation model has no verified price configuration.');
   const reasoning =
-    env.AI_GENERATION_REASONING ??
-    (model === 'gpt-6.1-terra' ? 'medium' : 'none');
+    env.AI_GENERATION_REASONING ?? (model === 'gpt-6.1-terra' ? 'low' : 'none');
   if (reasoning !== 'none' && reasoning !== 'low' && reasoning !== 'medium')
     throw new Error('Invalid AI_GENERATION_REASONING.');
   const enable = env.AI_LIVE_ENABLED ?? 'false';
@@ -65,7 +64,7 @@ export function readChatConfig(env: NodeJS.ProcessEnv = process.env) {
     reasoning,
     rates: prices[model],
     maxInput: bounded('AI_GENERATION_INPUT_TOKENS', 6000, 2048, 6000),
-    maxOutput: bounded('AI_GENERATION_OUTPUT_TOKENS', 800, 64, 800),
+    maxOutput: bounded('AI_GENERATION_OUTPUT_TOKENS', 1200, 64, 1600),
     deadlineMs: bounded('AI_GENERATION_DEADLINE_MS', 45000, 1000, 45000),
     perMinute: bounded('AI_REQUESTS_PER_MINUTE', 5, 1, 5),
     perDay: bounded('AI_REQUESTS_PER_DAY', 50, 1, 150),

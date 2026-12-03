@@ -563,11 +563,21 @@ export class ChatRepository {
     });
   }
 
-  async fail(job: Job, status: 'failed' | 'cancelled', code: string | null) {
+  async fail(
+    job: Job,
+    status: 'failed' | 'cancelled',
+    code: string | null,
+    partial: string | null = null,
+  ) {
     await this.pool.query(
-      `UPDATE public.ai_generation g SET status=$2,failure_code=$3,finished_at=clock_timestamp()
-      FROM public.ai_conversation c WHERE g.conversation_id=c.id AND c.user_id=$4 AND g.id=$1 AND g.status='streaming'`,
-      [job.generationId, status, code, job.owner],
+      `WITH ended AS (
+        UPDATE public.ai_generation g SET status=$2,failure_code=$3,finished_at=clock_timestamp()
+        FROM public.ai_conversation c WHERE g.conversation_id=c.id AND c.user_id=$4 AND g.id=$1 AND g.status='streaming'
+        RETURNING g.assistant_message_id
+      )
+      UPDATE public.ai_message m SET body=$5 FROM ended
+      WHERE m.id=ended.assistant_message_id AND $5::text IS NOT NULL`,
+      [job.generationId, status, code, job.owner, partial],
     );
     return (await this.state(job))?.status;
   }

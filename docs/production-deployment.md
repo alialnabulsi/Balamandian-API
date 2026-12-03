@@ -269,18 +269,18 @@ For local development, the HTTP bind defaults to `127.0.0.1:3000`. Set
 for a custom HTTP port outside Render, from 1 to 65535. PostgreSQL defaults
 to port 5432. The existing local setup uses `PGPORT=5433`.
 
-| Setting                                                                           | Default and supported values                                                                                                 |
-| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `SESSION_LIFETIME_SECONDS`                                                        | 604800 seconds. Integer 1–2592000.                                                                                           |
-| `DB_TLS_CA_PEM`                                                                   | Node trust store by default. Optional multiline trusted CA PEM with verified TLS.                                            |
-| `DB_POOL_MAX`                                                                     | 5 pooled connections. Integer 1–20. The notification listener uses a separate connection.                                    |
-| `DB_CONNECTION_TIMEOUT_MS`                                                        | 5000 ms by default. Integer 1–30000. The Render profile uses 10000 for Neon cold starts.                                     |
-| `DB_STATEMENT_TIMEOUT_MS`                                                         | 10000 ms. Integer 1–120000. Client query timeout is 1000 ms higher.                                                          |
-| `SIS_TIMEOUT_MS`, `RESEND_TIMEOUT_MS`                                             | 5000 ms each. Integers 1–15000. Include response body consumption.                                                           |
-| `AI_GENERATION_INPUT_TOKENS`, `AI_GENERATION_OUTPUT_TOKENS`                       | 6000 and 800 tokens. Integers 2048–6000 and 64–800 respectively.                                                             |
-| `AI_GENERATION_DEADLINE_MS`                                                       | 45000 ms. Integer 1000–45000.                                                                                                |
-| `AI_EMBEDDING_TIMEOUT_MS`                                                         | 15000 ms per request. Integer 1–30000.                                                                                       |
-| `AI_EMBEDDING_BATCH_SIZE`, `AI_EMBEDDING_CONCURRENCY`, `AI_EMBEDDING_MAX_RETRIES` | Indexer defaults 16, 2 and 2. Ranges 1–64, 1–8 and 0–3. The live Assistant uses one input per call and zero adapter retries. |
+| Setting                                                                           | Default and supported values                                                                                                      |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `SESSION_LIFETIME_SECONDS`                                                        | 604800 seconds. Integer 1–2592000.                                                                                                |
+| `DB_TLS_CA_PEM`                                                                   | Node trust store by default. Optional multiline trusted CA PEM with verified TLS.                                                 |
+| `DB_POOL_MAX`                                                                     | 5 pooled connections. Integer 1–20. The notification listener uses a separate connection.                                         |
+| `DB_CONNECTION_TIMEOUT_MS`                                                        | 5000 ms by default. Integer 1–30000. The Render profile uses 10000 for Neon cold starts.                                          |
+| `DB_STATEMENT_TIMEOUT_MS`                                                         | 10000 ms. Integer 1–120000. Client query timeout is 1000 ms higher.                                                               |
+| `SIS_TIMEOUT_MS`, `RESEND_TIMEOUT_MS`                                             | 5000 ms each. Integers 1–15000. Include response body consumption.                                                                |
+| `AI_GENERATION_INPUT_TOKENS`, `AI_GENERATION_OUTPUT_TOKENS`                       | Defaults 6000 and 1200 tokens. Integers 2048–6000 and 64–1600 respectively. The hosted example explicitly sets 800 output tokens. |
+| `AI_GENERATION_DEADLINE_MS`                                                       | 45000 ms. Integer 1000–45000.                                                                                                     |
+| `AI_EMBEDDING_TIMEOUT_MS`                                                         | 15000 ms per request. Integer 1–30000.                                                                                            |
+| `AI_EMBEDDING_BATCH_SIZE`, `AI_EMBEDDING_CONCURRENCY`, `AI_EMBEDDING_MAX_RETRIES` | Indexer defaults 16, 2 and 2. Ranges 1–64, 1–8 and 0–3. The live Assistant uses one input per call and zero adapter retries.      |
 
 Use the AI budget and voice references for runtime defaults, accepted model
 and reasoning values, and relay setup. Admin allowlists accept comma-separated

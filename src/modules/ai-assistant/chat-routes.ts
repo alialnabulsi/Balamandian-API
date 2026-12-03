@@ -5,6 +5,7 @@ import { HttpError } from '../../shared/http-error.js';
 import { authenticatedSession } from '../auth/auth.middleware.js';
 import type { Begin, Job } from './chat-repository.js';
 import type { ChatService } from './chat-service.js';
+import { validateQuestion } from './chat-scope.js';
 
 const uuidShape = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 function invalid() {
@@ -290,6 +291,7 @@ export function createChatRouter(service: ChatService) {
           ? null
           : id(input.contextArticleId),
     } as const;
+    validateQuestion(body.text);
     await send(req, res, {
       ...body,
       key: id(req.get('Idempotency-Key')),
