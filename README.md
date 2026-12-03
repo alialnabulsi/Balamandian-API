@@ -7,7 +7,8 @@ application accounts, OTP registration and sessions. No application password exi
 See [production deployment](docs/production-deployment.md) for Render, the
 private R2 bucket, production database grants and release verification.
 See [expo demo reservations](docs/demo-reservations.md) for the public website
-API, private APK distribution and separate synthetic account provisioning.
+API and private APK distribution. See the [Expo application seeder](docs/expo-application-seed.md)
+for member provisioning, catalog sync and demonstration content.
 
 Authentication, profiles/social identity and the authenticated marketplace are implemented.
 The private To-do Planner backend now provides student/advisor-owned task CRUD.

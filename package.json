@@ -14,6 +14,7 @@
     "start": "node --env-file-if-exists=.env --enable-source-maps dist/server.js",
     "build": "tsc --project tsconfig.json",
     "db:migrate": "npm run build && node --env-file-if-exists=.env --enable-source-maps dist/scripts/migrate.js",
+    "seed:expo": "node --env-file-if-exists=.env dist/scripts/seed-expo.js",
     "guide:seed": "npm run build && node --env-file-if-exists=.env --enable-source-maps dist/scripts/seed-guide.js",
     "ai:index": "npm run build && node --env-file-if-exists=.env --enable-source-maps dist/scripts/index-guide.js index",
     "ai:status": "npm run build && node --env-file-if-exists=.env --enable-source-maps dist/scripts/index-guide.js status",

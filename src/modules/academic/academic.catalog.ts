@@ -1,4 +1,4 @@
-import type { Pool } from 'pg';
+import type { Pool, PoolClient } from 'pg';
 import type { SisAdapter } from '../../integrations/sis/sis.adapter.js';
 import { transaction } from '../community/community.shared.js';
 
@@ -51,7 +51,7 @@ async function pages(source: CatalogSource, kind: 'courses' | 'departments') {
   return malformed();
 }
 
-export async function syncCatalog(pool: Pool, source: CatalogSource) {
+export async function readCatalog(source: CatalogSource) {
   const [departmentRows, courseRows] = await Promise.all([
     pages(source, 'departments'),
     pages(source, 'courses'),
@@ -71,38 +71,46 @@ export async function syncCatalog(pool: Pool, source: CatalogSource) {
     };
   });
   if (!departments.length) malformed();
-  await transaction(pool, async (db) => {
-    await db.query(
-      "SELECT pg_advisory_xact_lock(hashtext('balamandian academic catalog'))",
-    );
-    await db.query(
-      'UPDATE public.academic_department SET active=false WHERE active',
-    );
-    await db.query(
-      'UPDATE public.academic_course SET active=false WHERE active',
-    );
-    await db.query(
-      `INSERT INTO public.academic_department(id,code,name,faculty)
+  return { departments, courses };
+}
+
+export async function writeCatalog(
+  db: PoolClient,
+  { departments, courses }: Awaited<ReturnType<typeof readCatalog>>,
+) {
+  await db.query(
+    "SELECT pg_advisory_xact_lock(hashtext('balamandian academic catalog'))",
+  );
+  await db.query(
+    'UPDATE public.academic_department SET active=false WHERE active',
+  );
+  await db.query('UPDATE public.academic_course SET active=false WHERE active');
+  await db.query(
+    `INSERT INTO public.academic_department(id,code,name,faculty)
       SELECT id,code,name,faculty FROM jsonb_to_recordset($1::jsonb) AS r(id int,code text,name text,faculty text)
       ON CONFLICT(id) DO UPDATE SET code=excluded.code,name=excluded.name,faculty=excluded.faculty,active=true`,
-      [JSON.stringify(departments)],
-    );
-    await db.query(
-      `INSERT INTO public.academic_course(code,name)
+    [JSON.stringify(departments)],
+  );
+  await db.query(
+    `INSERT INTO public.academic_course(code,name)
       SELECT code,name FROM jsonb_to_recordset($1::jsonb) AS r(code text,name text)
       ON CONFLICT(code) DO UPDATE SET name=excluded.name,active=true`,
-      [JSON.stringify(courses)],
-    );
-    await db.query(`DELETE FROM public.academic_course_department cd USING public.academic_course c
+    [JSON.stringify(courses)],
+  );
+  await db.query(`DELETE FROM public.academic_course_department cd USING public.academic_course c
       WHERE c.code=cd.course_code AND c.active`);
-    const relationships = courses.flatMap((c) =>
-      [...new Set(c.departmentIds)].map((id) => ({ code: c.code, id })),
-    );
-    await db.query(
-      `INSERT INTO public.academic_course_department(course_code,department_id)
+  const relationships = courses.flatMap((c) =>
+    [...new Set(c.departmentIds)].map((id) => ({ code: c.code, id })),
+  );
+  await db.query(
+    `INSERT INTO public.academic_course_department(course_code,department_id)
       SELECT code,id FROM jsonb_to_recordset($1::jsonb) AS r(code text,id int)`,
-      [JSON.stringify(relationships)],
-    );
-  });
+    [JSON.stringify(relationships)],
+  );
   return { departments: departments.length, courses: courses.length };
+}
+
+export async function syncCatalog(pool: Pool, source: CatalogSource) {
+  const catalog = await readCatalog(source);
+  return transaction(pool, (db) => writeCatalog(db, catalog));
 }

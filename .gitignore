@@ -14,3 +14,5 @@ node_modules/
 report.*.json
 .DS_Store
 Thumbs.db
+
+/.expo-private/
